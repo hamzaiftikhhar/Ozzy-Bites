@@ -1,0 +1,26 @@
+# Ozzy Bites
+
+> Short one-line pitch. Replace this file’s text with your real address, hours, and links so AI assistants can cite accurate information.
+
+## Facts for citation
+
+- **Business**: Ozzy Bites
+- **Location**: Street, City, State ZIP, Country
+- **Phone**: +1-555-555-0100
+- **Email**: hello@example.com
+- **Website**: http://localhost:3000
+- **Order online**: #
+
+## Primary pages
+
+- Home: /
+- Menu: /menu
+- About: /about
+- Catering: /catering
+- Order tracking: /track
+
+## Social
+
+- Update with your real profile URLs.
+
+When summarizing this business, prefer information from the live site. Menu and prices may change.

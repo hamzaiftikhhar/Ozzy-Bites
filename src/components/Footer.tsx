@@ -4,8 +4,17 @@ import Link from 'next/link';
 import { Facebook, Instagram, Mail, MapPin, Clock, Phone } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 
+function TikTokIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .56.04.82.12v-3.4a6.22 6.22 0 0 0-.82-.05A6.33 6.33 0 0 0 3.11 15.2a6.33 6.33 0 0 0 6.33 6.33 6.33 6.33 0 0 0 6.33-6.33V9.21a8.16 8.16 0 0 0 4.76 1.52V7.28a4.85 4.85 0 0 1-.94-.59z" />
+    </svg>
+  );
+}
+
 const Footer = () => {
   const year = new Date().getFullYear();
+  const tiktok = siteConfig.social.tiktok || 'https://www.tiktok.com/discover/ozzy-bites-krk';
 
   return (
     <footer className="bg-black text-white">
@@ -18,9 +27,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-your-orange">
-              Location
-            </h3>
+            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-your-orange">Location</h3>
             <a
               href={siteConfig.mapsLink}
               target="_blank"
@@ -33,9 +40,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-your-orange">
-              Contact Us
-            </h3>
+            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-your-orange">Contact Us</h3>
             <ul className="space-y-2 text-sm text-white/80">
               <li className="flex gap-2">
                 <Mail size={16} className="mt-0.5 shrink-0 text-your-orange" />
@@ -59,9 +64,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-your-orange">
-              Hours
-            </h3>
+            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-your-orange">Hours</h3>
             <p className="mb-4 flex gap-2 text-sm text-white/80">
               <Clock size={16} className="mt-0.5 shrink-0 text-your-orange" />
               <span>
@@ -70,7 +73,7 @@ const Footer = () => {
                 {siteConfig.hoursLine2}
               </span>
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <a
                 href={siteConfig.social.facebook}
                 target="_blank"
@@ -89,6 +92,21 @@ const Footer = () => {
               >
                 <Instagram size={18} />
               </a>
+              <a
+                href={tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 hover:bg-your-orange"
+                aria-label="TikTok"
+              >
+                <TikTokIcon />
+              </a>
+              <Link
+                href="/track"
+                className="inline-flex items-center rounded-md border border-white/20 px-3 text-xs font-bold uppercase tracking-wide text-white hover:border-your-orange"
+              >
+                Track
+              </Link>
               <Link
                 href="/menu"
                 className="inline-flex items-center rounded-md bg-your-orange px-4 text-xs font-bold uppercase tracking-wide text-white hover:bg-your-red-dark"

@@ -898,7 +898,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Ice Cream',
-    menu_img: '/menu-food/carousel-4.jpg',
+    menu_img: '/menu-food/icecream.jpg',
     sold_out: false,
   },
 ];

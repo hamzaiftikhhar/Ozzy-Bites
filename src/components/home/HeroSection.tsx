@@ -40,14 +40,10 @@ const HeroSection = () => {
   }, []);
 
   const slide = SLIDES[index];
-  const orderHref =
-    siteConfig.orderUrl && siteConfig.orderUrl !== '#'
-      ? siteConfig.orderUrl
-      : `https://wa.me/${siteConfig.whatsappDigits}`;
 
   return (
-    <section className="relative w-full overflow-hidden bg-black pt-[118px] md:pt-[72px]">
-      <div className="relative h-[70vh] min-h-[420px] w-full max-h-[720px] md:h-[78vh]">
+    <section className="relative w-full overflow-hidden bg-black pt-14 md:pt-[72px]">
+      <div className="relative h-[58vh] min-h-[340px] max-h-[520px] w-full md:h-[78vh] md:min-h-[420px] md:max-h-[720px]">
         {SLIDES.map((s, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -60,39 +56,36 @@ const HeroSection = () => {
           />
         ))}
 
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/25 md:bg-gradient-to-r md:from-black/80 md:via-black/45 md:to-black/20" />
 
-        <div className="relative z-10 flex h-full w-full flex-col justify-end px-5 pb-10 pt-16 sm:px-8 md:justify-center md:px-12 lg:px-16">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-your-orange">
+        <div className="relative z-10 flex h-full w-full flex-col justify-end px-4 pb-8 pt-10 md:justify-center md:px-12 lg:px-16">
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-your-orange md:mb-2 md:text-sm">
             {siteConfig.businessName}
           </p>
           <h1
             key={slide.title}
-            className="max-w-2xl text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+            className="max-w-2xl text-[1.75rem] font-bold leading-tight text-white sm:text-4xl md:text-6xl lg:text-7xl"
           >
             {slide.title}
           </h1>
-          <p className="mt-3 max-w-lg text-base text-white/85 md:text-lg">{slide.subtitle}</p>
+          <p className="mt-2 max-w-lg text-sm text-white/85 md:mt-3 md:text-lg">{slide.subtitle}</p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap md:mt-6 md:gap-3">
             <Link
               href="/menu"
-              className="inline-flex rounded-md bg-your-orange px-7 py-3 text-sm font-semibold text-white transition hover:bg-your-red-dark"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-your-orange px-6 py-3 text-sm font-bold text-white active:bg-your-red-dark"
             >
               View Menu
             </Link>
-            <a
-              href={orderHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex rounded-md border border-white/80 px-7 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-your-black"
+            <Link
+              href="/menu"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-white/80 px-6 py-3 text-sm font-bold text-white active:bg-white active:text-your-black"
             >
-              Order Now
-            </a>
+              Start Order
+            </Link>
           </div>
 
-          <div className="mt-8 flex items-center gap-2" aria-label="Hero slides">
+          <div className="mt-5 flex items-center gap-2 md:mt-8" aria-label="Hero slides">
             {SLIDES.map((s, i) => (
               <button
                 key={s.src}
@@ -100,7 +93,7 @@ const HeroSection = () => {
                 onClick={() => setIndex(i)}
                 aria-label={`Show slide ${i + 1}`}
                 className={`h-1.5 rounded-full transition-all ${
-                  i === index ? 'w-8 bg-your-orange' : 'w-2.5 bg-white/50 hover:bg-white/80'
+                  i === index ? 'w-7 bg-your-orange' : 'w-2 bg-white/50'
                 }`}
               />
             ))}

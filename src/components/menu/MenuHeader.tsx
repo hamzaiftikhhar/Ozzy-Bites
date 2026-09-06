@@ -2,13 +2,13 @@
 
 export default function MenuHeader() {
   return (
-    <section className="bg-white pt-24">
-      <div className="mx-auto max-w-[1100px] px-4 py-10 md:px-6">
-        <p className="font-display text-sm tracking-[0.25em] text-your-orange">COMPLETE MENU</p>
-        <h1 className="mt-2 font-display text-5xl tracking-wide text-your-black md:text-6xl">
-          EXPLORE OUR MENU
+    <section className="bg-white pt-14 md:pt-24">
+      <div className="mx-auto max-w-[1100px] px-4 py-6 md:px-6 md:py-10">
+        <p className="text-xs font-semibold tracking-[0.2em] text-your-orange md:text-sm">COMPLETE MENU</p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight text-your-black md:mt-2 md:text-6xl">
+          Explore our menu
         </h1>
-        <p className="mt-3 max-w-xl text-your-ink">
+        <p className="mt-2 max-w-xl text-sm text-your-ink md:mt-3 md:text-base">
           Bold flavors, fresh bites — starters, burgers, platters, pizza and more.
         </p>
       </div>

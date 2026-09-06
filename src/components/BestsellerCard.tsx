@@ -28,7 +28,7 @@ export default function BestsellerCard({
   const handleAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
     addItem({
-      id: id || Math.abs(title.split('').reduce((a, c) => a + c.charCodeAt(0), 0)),
+      id: String(id || title),
       name: title,
       price: parsePrice(price),
       image: imageSrc,

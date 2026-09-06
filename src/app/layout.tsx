@@ -11,6 +11,8 @@ const structuredDataGraph = getStructuredDataGraph();
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
   themeColor: siteConfig.themeColor,
 };
 

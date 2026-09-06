@@ -45,27 +45,27 @@ const FEATURES = [
 
 export default function PopularCategorySection() {
   return (
-    <section className="relative overflow-hidden bg-white py-16 md:py-20">
-      <BurgerSketch className="pointer-events-none absolute -left-8 top-8 h-48 w-48 text-black/[0.04] md:h-64 md:w-64" />
-      <PizzaSketch className="pointer-events-none absolute -right-6 bottom-4 h-48 w-48 text-black/[0.04] md:h-64 md:w-64" />
+    <section className="relative overflow-hidden bg-white py-10 md:py-20">
+      <BurgerSketch className="pointer-events-none absolute -left-8 top-8 h-32 w-32 text-black/[0.04] md:h-64 md:w-64" />
+      <PizzaSketch className="pointer-events-none absolute -right-6 bottom-4 h-32 w-32 text-black/[0.04] md:h-64 md:w-64" />
 
       <div className="relative mx-auto max-w-[1100px] px-4 text-center md:px-6">
-        <p className="mb-3 font-display text-sm tracking-[0.2em] text-your-orange md:text-base">
+        <p className="mb-2 text-xs font-semibold tracking-[0.18em] text-your-orange md:mb-3 md:text-base">
           POPULAR FOOD CATEGORY
         </p>
-        <h2 className="mx-auto max-w-3xl font-display text-3xl leading-none tracking-wide text-your-black md:text-5xl">
-          WE SERVE FRESH, FLAVORFUL FOOD MADE TO SATISFY EVERY CRAVING
+        <h2 className="mx-auto max-w-3xl text-2xl font-bold leading-tight tracking-tight text-your-black md:text-5xl md:leading-none">
+          Fresh, flavorful food made to satisfy every craving
         </h2>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
           {FEATURES.map((f) => (
             <article
               key={f.title}
-              className="rounded-kfc border border-transparent bg-white p-8 text-center shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(0,0,0,0.1)]"
+              className="rounded-xl bg-white p-5 text-center shadow-[0_8px_30px_rgba(0,0,0,0.06)] md:p-8"
             >
-              <div className="mb-5 flex justify-center">{f.icon}</div>
-              <h3 className="font-display text-xl tracking-wide text-your-black">{f.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-your-ink">{f.desc}</p>
+              <div className="mb-3 flex justify-center md:mb-5">{f.icon}</div>
+              <h3 className="text-lg font-bold tracking-wide text-your-black md:text-xl">{f.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-your-ink md:mt-3">{f.desc}</p>
             </article>
           ))}
         </div>

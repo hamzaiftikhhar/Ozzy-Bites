@@ -46,10 +46,11 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
 
   return (
     <>
-      <article className="flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)]">
+      {/* Mobile: horizontal list row · md+: vertical card */}
+      <article className="flex overflow-hidden rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] md:h-full md:flex-col">
         <button
           type="button"
-          className="relative aspect-[4/3] w-full overflow-hidden bg-white text-left"
+          className="relative h-24 w-24 shrink-0 overflow-hidden bg-gray-50 text-left sm:h-28 sm:w-28 md:aspect-[4/3] md:h-auto md:w-full"
           onClick={openModal}
         >
           {imageLoading && <div className="absolute inset-0 animate-pulse bg-gray-100" />}
@@ -64,26 +65,26 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
           />
         </button>
 
-        <div className="flex flex-1 flex-col gap-3 p-4">
-          <div className="min-w-0 flex-1">
-            <h3 className="text-lg font-bold leading-tight text-your-black">{item.name}</h3>
-            <p className="mt-1 line-clamp-2 text-sm leading-snug text-your-ink">{item.description}</p>
+        <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-3 md:gap-3 md:p-4">
+          <div className="min-w-0">
+            <h3 className="text-[15px] font-bold leading-tight text-your-black md:text-lg">{item.name}</h3>
+            <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-your-ink md:mt-1 md:text-sm">
+              {item.description}
+            </p>
           </div>
 
-          <div className="flex items-end justify-between gap-3">
+          <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-lg font-bold text-your-black">{cardPriceLabel}</p>
+              <p className="text-sm font-bold text-your-black md:text-lg">{cardPriceLabel}</p>
               {hasVariants && (
-                <p className="mt-0.5 text-xs text-your-ink">
-                  {item.variants!.length} sizes available
-                </p>
+                <p className="text-[10px] text-your-ink md:text-xs">{item.variants!.length} sizes</p>
               )}
             </div>
             <button
               type="button"
               disabled={item.sold_out}
               onClick={openModal}
-              className="shrink-0 rounded-md bg-your-orange px-3.5 py-2.5 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-your-red-dark disabled:bg-gray-300"
+              className="min-h-[40px] shrink-0 rounded-md bg-your-orange px-3 py-2 text-[11px] font-bold uppercase tracking-wide text-white active:bg-your-red-dark disabled:bg-gray-300 md:px-3.5 md:text-xs"
             >
               {item.sold_out ? 'Sold out' : hasVariants ? 'Select' : '+ Add'}
             </button>
@@ -103,25 +104,25 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white"
+              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white"
               aria-label="Close"
             >
               <X size={18} strokeWidth={2.5} />
             </button>
 
-            <div className="relative aspect-[16/10] w-full bg-gray-50">
+            <div className="relative aspect-[16/10] w-full shrink-0 bg-gray-50">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={imageUrl} alt={item.name} className="h-full w-full object-cover" />
             </div>
 
-            <div className="flex flex-1 flex-col overflow-y-auto p-5">
-              <h2 className="text-2xl font-bold text-your-black">{item.name}</h2>
+            <div className="flex flex-1 flex-col overflow-y-auto p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-5">
+              <h2 className="text-xl font-bold text-your-black md:text-2xl">{item.name}</h2>
               <p className="mt-2 text-sm leading-relaxed text-your-ink">{item.description}</p>
 
               {hasVariants && (
-                <div className="mt-5">
+                <div className="mt-4">
                   <p className="mb-2 text-sm font-semibold text-your-black">Choose size</p>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  <div className="grid grid-cols-2 gap-2">
                     {item.variants!.map((v, i) => {
                       const active = i === variantIndex;
                       return (
@@ -129,10 +130,10 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
                           key={v.label}
                           type="button"
                           onClick={() => setVariantIndex(i)}
-                          className={`rounded-lg border px-3 py-3 text-left transition ${
+                          className={`min-h-[52px] rounded-lg border px-3 py-2.5 text-left ${
                             active
                               ? 'border-your-orange bg-your-orange/5 ring-1 ring-your-orange'
-                              : 'border-gray-200 hover:border-gray-300'
+                              : 'border-gray-200'
                           }`}
                         >
                           <span className="block text-sm font-semibold text-your-black">{v.label}</span>
@@ -146,11 +147,11 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
                 </div>
               )}
 
-              <div className="mt-6 flex items-center justify-between gap-4">
+              <div className="mt-5 flex items-center justify-between gap-4">
                 <div className="inline-flex items-center overflow-hidden rounded-lg border border-gray-200">
                   <button
                     type="button"
-                    className="px-3 py-2.5 hover:bg-gray-50"
+                    className="px-4 py-3 active:bg-gray-50"
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                     aria-label="Decrease quantity"
                   >
@@ -159,7 +160,7 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
                   <span className="min-w-[2.5rem] text-center text-base font-bold">{qty}</span>
                   <button
                     type="button"
-                    className="px-3 py-2.5 hover:bg-gray-50"
+                    className="px-4 py-3 active:bg-gray-50"
                     onClick={() => setQty((q) => q + 1)}
                     aria-label="Increase quantity"
                   >
@@ -174,10 +175,10 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
               <button
                 type="button"
                 onClick={handleAddToBucket}
-                className="mt-5 flex w-full items-center justify-between gap-3 rounded-full bg-your-orange px-5 py-3.5 text-white transition hover:bg-your-red-dark"
+                className="mt-4 flex min-h-[52px] w-full items-center justify-between gap-3 rounded-full bg-your-orange px-5 py-3.5 text-white active:bg-your-red-dark"
               >
                 <span className="text-base font-bold">{formatRs(lineTotal)}</span>
-                <span className="text-base font-bold uppercase tracking-wide">Add to Bucket</span>
+                <span className="text-sm font-bold uppercase tracking-wide">Add to Bucket</span>
               </button>
             </div>
           </div>

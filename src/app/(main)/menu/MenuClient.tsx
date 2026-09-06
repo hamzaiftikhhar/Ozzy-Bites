@@ -5,24 +5,21 @@ import { AnimatePresence } from 'framer-motion';
 import MenuItemCard from '@/components/menu/MenuItemCard';
 import { Search, ChevronDown } from 'lucide-react';
 import { menuItems, MENU_CATEGORIES, getFromPrice } from '@/data/menuData';
-import type { MenuItem } from '@/data/menuData';
 
 export default function MenuClient() {
   const [searchTerm, setSearchTerm] = useState('');
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
-  
-  // Filter states
-  const [vegetarianOnly, setVegetarianOnly] = useState(false);
+  const [dealsOnly, setDealsOnly] = useState(false);
   const [spicyOnly, setSpicyOnly] = useState(false);
   const [under500Only, setUnder500Only] = useState(false);
+  const [activeChip, setActiveChip] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Dynamically get categories from menu items in flyer order
   const categories = useMemo(() => {
     if (!menuItems || menuItems.length === 0) return [];
-    const uniqueCategories = [...new Set(menuItems.map(item => item.category))];
+    const uniqueCategories = [...new Set(menuItems.map((item) => item.category))];
     const categoryOrder = [...MENU_CATEGORIES];
-    
+
     return uniqueCategories.sort((a, b) => {
       const aIndex = categoryOrder.indexOf(a as (typeof MENU_CATEGORIES)[number]);
       const bIndex = categoryOrder.indexOf(b as (typeof MENU_CATEGORIES)[number]);
@@ -33,150 +30,135 @@ export default function MenuClient() {
     });
   }, []);
 
-  // Filter menu items based on search and special filters
   const filteredMenuItems = useMemo(() => {
     let filtered = menuItems;
-    
+
     if (searchTerm) {
       const term = searchTerm.toLowerCase();
-      filtered = filtered.filter(item => 
-        item.name.toLowerCase().includes(term) ||
-        item.description.toLowerCase().includes(term) ||
-        item.category.toLowerCase().includes(term)
+      filtered = filtered.filter(
+        (item) =>
+          item.name.toLowerCase().includes(term) ||
+          item.description.toLowerCase().includes(term) ||
+          item.category.toLowerCase().includes(term),
       );
     }
-    
-    if (vegetarianOnly) {
-      filtered = filtered.filter(item => item.isvegetarian);
-    }
-    
-    if (spicyOnly) {
-      filtered = filtered.filter(item => item.isspicy);
-    }
-    
-    if (under500Only) {
-      filtered = filtered.filter(item => getFromPrice(item) < 500);
-    }
-    
-    return filtered;
-  }, [searchTerm, vegetarianOnly, spicyOnly, under500Only]);
 
-  // Initialize open categories when categories are available
+    if (dealsOnly) filtered = filtered.filter((item) => item.category === 'Deals');
+    if (spicyOnly) filtered = filtered.filter((item) => item.isspicy);
+    if (under500Only) filtered = filtered.filter((item) => getFromPrice(item) < 500);
+
+    return filtered;
+  }, [searchTerm, dealsOnly, spicyOnly, under500Only]);
+
   useEffect(() => {
     if (categories.length > 0 && openCategories.size === 0) {
       setOpenCategories(new Set(categories));
     }
   }, [categories, openCategories.size]);
 
-  const handleSearch = useCallback((searchTerm: string) => {
-    setSearchTerm(searchTerm);
-  }, []);
-
   const toggleCategory = useCallback((category: string) => {
-    setOpenCategories(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(category)) {
-        newSet.delete(category);
-      } else {
-        newSet.add(category);
-      }
-      return newSet;
+    setOpenCategories((prev) => {
+      const next = new Set(prev);
+      if (next.has(category)) next.delete(category);
+      else next.add(category);
+      return next;
     });
   }, []);
 
-  // Memoized search input handler
-  const handleSearchInput = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    handleSearch(e.target.value);
-  }, [handleSearch]);
+  const jumpToCategory = (category: string) => {
+    setActiveChip(category);
+    setOpenCategories((prev) => new Set(prev).add(category));
+    const el = document.getElementById(`cat-${category.replace(/\s+/g, '-')}`);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
-    <div className="overflow-x-hidden bg-white">
+    <div className="overflow-x-hidden bg-white pb-28 md:pb-8">
       <div className="mx-auto w-full max-w-[1200px]">
-        {/* Search and Filter Section */}
-        <div className="mb-8">
-          {/* Filter Pills and Search Bar Row */}
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-4">
-            {/* Filter Pills - Left Side */}
-            <div className="flex flex-wrap items-center gap-2 flex-1">
-              <button
-                onClick={() => setVegetarianOnly(prev => !prev)}
-                className={`rounded-btn px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
-                  vegetarianOnly
-                    ? 'bg-green-600 text-white shadow-md'
-                    : 'border border-gray-300 bg-white text-gray-700 hover:border-your-orange'
-                }`}
-              >
-                Vegetarian
-              </button>
-              <button
-                onClick={() => setSpicyOnly(prev => !prev)}
-                className={`rounded-btn px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
-                  spicyOnly
-                    ? 'bg-your-orange text-white shadow-md'
-                    : 'border border-gray-300 bg-white text-gray-700 hover:border-your-orange'
-                }`}
-              >
-                Spicy
-              </button>
-              <button
-                onClick={() => setUnder500Only(prev => !prev)}
-                className={`rounded-btn px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
-                  under500Only
-                    ? 'bg-your-orange text-white shadow-md'
-                    : 'border border-gray-300 bg-white text-gray-700 hover:border-your-orange'
-                }`}
-              >
-                Under Rs. 500
-              </button>
-            </div>
+        {/* Sticky search + category chips on mobile */}
+        <div className="sticky top-14 z-30 -mx-4 mb-4 border-b border-gray-100 bg-white/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:mb-8 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
+          <div className="relative mb-3">
+            <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+            <input
+              ref={searchInputRef}
+              type="search"
+              placeholder="Search menu…"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-base outline-none focus:border-your-orange"
+            />
+          </div>
 
-            {/* Search Bar - Right Side */}
-            <div className="relative w-full lg:w-80">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <input
-                ref={searchInputRef}
-                type="text"
-                placeholder="Search for dishes..."
-                value={searchTerm}
-                onChange={handleSearchInput}
-                className="w-full rounded-btn border-2 border-gray-200 bg-white py-3 pl-10 pr-4 shadow-sm transition-all duration-200 hover:shadow-md focus:border-your-orange focus:ring-2 focus:ring-your-orange"
-              />
-            </div>
+          <div className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {categories.map((cat) => {
+              const count = filteredMenuItems.filter((i) => i.category === cat).length;
+              if (!count) return null;
+              const active = activeChip === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => jumpToCategory(cat)}
+                  className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold uppercase tracking-wide ${
+                    active ? 'bg-your-orange text-white' : 'bg-[#F3F4F6] text-your-black'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-2 flex gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap">
+            {[
+              { key: 'deals', label: 'Deals', on: dealsOnly, toggle: () => setDealsOnly((p) => !p) },
+              { key: 'spicy', label: 'Spicy', on: spicyOnly, toggle: () => setSpicyOnly((p) => !p) },
+              { key: '500', label: 'Under 500', on: under500Only, toggle: () => setUnder500Only((p) => !p) },
+            ].map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                onClick={f.toggle}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase ${
+                  f.on ? 'bg-your-orange text-white' : 'border border-gray-200 text-gray-700'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Menu Items by Category */}
-        <div className="divide-y divide-gray-200 bg-transparent rounded-none shadow-none border-none">
+        <div className="divide-y divide-gray-100">
           <AnimatePresence>
             {categories.map((category) => {
-              const categoryItems = filteredMenuItems.filter(item => item.category === category);
+              const categoryItems = filteredMenuItems.filter((item) => item.category === category);
               if (categoryItems.length === 0) return null;
+              const id = `cat-${category.replace(/\s+/g, '-')}`;
 
               return (
-                <div key={category} className="border-0 rounded-none">
+                <div key={category} id={id} className="scroll-mt-36 md:scroll-mt-28">
                   <button
+                    type="button"
                     onClick={() => toggleCategory(category)}
-                    className="w-full text-center font-display font-bold py-1 md:py-2 px-0 text-base md:text-xl bg-transparent no-underline flex items-center justify-between hover:bg-gray-50 transition-colors"
+                    className="flex w-full items-center justify-between py-3 text-left active:bg-gray-50 md:py-4"
                   >
-                    <span className="flex-1 text-left font-display text-xl font-bold uppercase tracking-tight text-black md:text-2xl">{category}</span>
-                    <span className="text-sm text-gray-500 mr-2">({categoryItems.length})</span>
-                    <ChevronDown 
-                      className={`w-5 h-5 transition-transform ${
+                    <span className="text-lg font-bold uppercase tracking-tight text-black md:text-2xl">
+                      {category}
+                    </span>
+                    <span className="mr-2 text-xs text-gray-500">({categoryItems.length})</span>
+                    <ChevronDown
+                      className={`h-5 w-5 transition-transform ${
                         openCategories.has(category) ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   <AnimatePresence>
                     {openCategories.has(category) && (
-                      <div className="px-0 pb-6 pt-2">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                          {categoryItems.map(item => (
-                            <MenuItemCard
-                              key={item.id}
-                              item={item}
-                            />
-                          ))}
-                        </div>
+                      <div className="grid grid-cols-1 gap-3 pb-5 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 md:gap-5">
+                        {categoryItems.map((item) => (
+                          <MenuItemCard key={item.id} item={item} />
+                        ))}
                       </div>
                     )}
                   </AnimatePresence>
@@ -186,18 +168,18 @@ export default function MenuClient() {
           </AnimatePresence>
         </div>
 
-        {/* No Results Message */}
         {filteredMenuItems.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-gray-500 text-lg">No items found matching your search.</p>
+          <div className="py-12 text-center">
+            <p className="text-gray-500">No items found.</p>
             <button
+              type="button"
               onClick={() => {
                 setSearchTerm('');
-                setVegetarianOnly(false);
+                setDealsOnly(false);
                 setSpicyOnly(false);
                 setUnder500Only(false);
               }}
-              className="mt-4 px-6 py-2 bg-your-orange text-white rounded-lg hover:bg-your-orange/90 transition-colors"
+              className="mt-4 rounded-lg bg-your-orange px-6 py-3 text-white"
             >
               Clear Filters
             </button>

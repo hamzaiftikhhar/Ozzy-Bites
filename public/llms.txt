@@ -15,9 +15,9 @@
 
 - Home: /
 - Menu: /menu
-- About: /about
-- Catering: /catering
+- Checkout: /checkout
 - Order tracking: /track
+- Order detail: /order/[id]
 
 ## Social
 

@@ -112,7 +112,7 @@ const CateringAndEvents = () => {
           className="mt-12 text-center"
         >
           <a
-            href="/catering"
+            href="/menu"
             className="inline-flex items-center justify-center px-8 py-4 bg-your-orange hover:bg-your-orange/90 text-white rounded-full 
               font-medium transition-all shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
           >

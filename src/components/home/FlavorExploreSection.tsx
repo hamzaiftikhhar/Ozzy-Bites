@@ -74,13 +74,13 @@ export default function FlavorExploreSection() {
   const [active, setActive] = useState('Deals');
 
   return (
-    <section className="bg-white py-14 md:py-16">
+    <section className="bg-white py-10 md:py-16">
       <div className="mx-auto max-w-[1100px] px-4 md:px-6">
-        <h2 className="text-center font-display text-3xl tracking-wide text-your-black md:text-5xl">
-          EXPLORE THE FLAVORS OF OZZY BITES
+        <h2 className="text-center text-2xl font-bold tracking-tight text-your-black md:text-5xl">
+          Explore the flavors
         </h2>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-10 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
           {CATEGORIES.map((cat) => {
             const isActive = active === cat.id;
             return (
@@ -89,14 +89,14 @@ export default function FlavorExploreSection() {
                 href={`/menu?category=${encodeURIComponent(cat.id)}`}
                 onMouseEnter={() => setActive(cat.id)}
                 onFocus={() => setActive(cat.id)}
-                className={`flex flex-col items-center gap-3 rounded-kfc border bg-white px-3 py-6 text-center transition duration-150 ${
+                className={`flex flex-col items-center gap-2 rounded-xl border bg-white px-2 py-4 text-center active:scale-[0.98] md:gap-3 md:px-3 md:py-6 ${
                   isActive
                     ? 'border-your-orange text-your-orange'
-                    : 'border-gray-200 text-your-orange hover:border-your-orange'
+                    : 'border-gray-200 text-your-orange'
                 }`}
               >
                 {cat.icon}
-                <span className="font-display text-sm tracking-wide text-your-black md:text-base">
+                <span className="text-[10px] font-bold tracking-wide text-your-black md:text-base">
                   {cat.label}
                 </span>
               </Link>

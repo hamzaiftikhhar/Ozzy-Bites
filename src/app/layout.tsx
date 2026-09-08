@@ -45,13 +45,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: [
       {
-        url: `${SITE_URL}/Truck/truck-4.jpg`,
+        url: `${SITE_URL}/ozzy-bites-logo.png`,
         width: 1200,
         height: 630,
         alt: `${siteConfig.businessName} - food`,
       },
       {
-        url: `${SITE_URL}/Food/foodtable.webp`,
+        url: `${SITE_URL}/menu-food/burger.jpg`,
         width: 1200,
         height: 630,
         alt: `Menu and food at ${siteConfig.businessName}`,
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.businessName} | ${siteConfig.titleSuffix}`,
     description: siteConfig.description,
-    images: [`${SITE_URL}/Truck/truck-4.jpg`],
+    images: [`${SITE_URL}/ozzy-bites-logo.png`],
     creator: siteConfig.twitterCreator,
   },
   robots: {
@@ -99,14 +99,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredDataGraph) }}
-        />
-        <script
-          src={`https://maps.googleapis.com/maps/api/js?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&libraries=places&v=beta&loading=async`}
-          async
-        />
-        <script
-          src="https://unpkg.com/@googlemaps/places-autocomplete-element@latest/dist/index.min.js"
-          async
         />
       </head>
       <body className={openSans.className}>

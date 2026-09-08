@@ -14,9 +14,9 @@ export function getStructuredDataGraph() {
     name: siteConfig.businessName,
     description: siteConfig.description,
     image: [
-      `${SITE_URL}/Truck/truck-4.jpg`,
-      `${SITE_URL}/Truck/truck-3.jpg`,
-      `${SITE_URL}/Food/foodtable.webp`,
+      `${SITE_URL}/ozzy-bites-logo.png`,
+      `${SITE_URL}/menu-food/burger.jpg`,
+      `${SITE_URL}/menu-food/pizza.jpg`,
     ],
     url: SITE_URL,
     telephone: siteConfig.phoneE164,
@@ -48,11 +48,11 @@ export function getStructuredDataGraph() {
     hasMap: googleMapsSearchUrl(),
     openingHours: [siteConfig.openingHoursSchema],
     servesCuisine: siteConfig.servesCuisine,
-    priceRange: '$$',
+    priceRange: 'Rs',
     paymentAccepted: siteConfig.paymentAccepted,
     hasMenu: `${SITE_URL}/menu`,
     acceptsReservations: false,
-    currenciesAccepted: 'USD',
+    currenciesAccepted: 'PKR',
     sameAs: sameAsSocial,
   };
 

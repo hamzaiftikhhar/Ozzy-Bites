@@ -10,6 +10,7 @@ const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/menu', label: 'Menu' },
   { href: '/track', label: 'Track Order' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export default function SideMenu() {

@@ -1,3 +1,129 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .mobile-cart-pill {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .food-prep-scene {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    overflow: visible;
+  }
+
+  .food-prep-plate {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #fff, #f5eee7 70%, #e7dcc8 100%);
+    box-shadow: inset 0 5px 12px rgba(255, 255, 255, 0.9), 0 8px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  .food-prep-burger {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    width: 38px;
+    transform: translateX(-50%);
+    animation: floatFood 3.2s ease-in-out infinite;
+  }
+
+  .bun-top {
+    display: block;
+    height: 10px;
+    border-radius: 999px 999px 10px 10px;
+    background: linear-gradient(180deg, #f6d29a, #e6ae56);
+    box-shadow: inset 0 -3px 0 rgba(131, 80, 18, 0.15);
+  }
+
+  .lettuce {
+    display: block;
+    height: 7px;
+    margin-top: 2px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #7acb65, #54a93d);
+    box-shadow: 0 0 0 3px rgba(96, 176, 71, 0.2);
+  }
+
+  .patty {
+    display: block;
+    height: 8px;
+    margin-top: 2px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #6b3f27, #472512);
+  }
+
+  .bun-bottom {
+    display: block;
+    height: 9px;
+    margin-top: 2px;
+    border-radius: 8px 8px 12px 12px;
+    background: linear-gradient(180deg, #f3c77a, #d78d3e);
+  }
+
+  .food-prep-pizza {
+    position: absolute;
+    right: 12px;
+    top: 14px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #f3d181, #d68842);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+    animation: floatPizza 4s ease-in-out infinite 0.4s;
+  }
+
+  .pizza-slice {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+  }
+
+  .pizza-slice.slice-1 { transform: rotate(25deg); }
+  .pizza-slice.slice-2 { transform: rotate(110deg); }
+  .pizza-slice.slice-3 { transform: rotate(205deg); }
+
+  .steam {
+    position: absolute;
+    bottom: 30px;
+    width: 8px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0));
+    filter: blur(2px);
+    opacity: 0;
+    animation: steamRise 2.8s ease-in-out infinite;
+  }
+
+  .steam-1 { left: 18px; animation-delay: 0.2s; }
+  .steam-2 { left: 31px; animation-delay: 1.1s; }
+  .steam-3 { left: 44px; animation-delay: 1.8s; }
+
+  @keyframes steamRise {
+    0% { transform: translateY(10px) scale(0.8); opacity: 0; }
+    20% { opacity: 0.7; }
+    60% { opacity: 0.5; }
+    100% { transform: translateY(-18px) scale(1.3); opacity: 0; }
+  }
+
+  @keyframes floatFood {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-4px); }
+  }
+
+  @keyframes floatPizza {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+}

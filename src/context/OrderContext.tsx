@@ -9,9 +9,10 @@ import React, {
   useState,
 } from 'react';
 import type { CartItem } from '@/context/CartContext';
+import { calcDeliveryFee } from '@/config/ordering';
 
 export type Fulfillment = 'delivery' | 'dinein';
-export type PaymentMethod = 'cash' | 'card' | 'jazzcash' | 'easypaisa';
+export type PaymentMethod = 'cash' | 'jazzcash' | 'easypaisa' | 'card';
 export type OrderStatus =
   | 'placed'
   | 'confirmed'
@@ -25,7 +26,9 @@ export type CustomerInfo = {
   name: string;
   phone: string;
   email: string;
+  area: string;
   address: string;
+  allergies: string;
   notes: string;
 };
 
@@ -41,6 +44,7 @@ export type PlacedOrder = {
   status: OrderStatus;
   createdAt: string;
   statusHistory: { status: OrderStatus; at: string }[];
+  sentViaWhatsApp?: boolean;
 };
 
 type OrderContextValue = {
@@ -55,8 +59,13 @@ type OrderContextValue = {
   closeSideMenu: () => void;
   toggleSideMenu: () => void;
   orders: PlacedOrder[];
-  placeOrder: (items: CartItem[], subtotal: number) => PlacedOrder;
+  placeOrder: (
+    items: CartItem[],
+    subtotal: number,
+    opts?: { sentViaWhatsApp?: boolean },
+  ) => PlacedOrder;
   getOrder: (id: string) => PlacedOrder | undefined;
+  updateOrderStatus: (id: string, status: OrderStatus) => void;
   advanceOrderDemo: (id: string) => void;
 };
 
@@ -69,7 +78,9 @@ const emptyCustomer: CustomerInfo = {
   name: '',
   phone: '',
   email: '',
+  area: '',
   address: '',
+  allergies: '',
   notes: '',
 };
 
@@ -137,8 +148,8 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const placeOrder = useCallback(
-    (items: CartItem[], subtotal: number) => {
-      const deliveryFee = fulfillment === 'delivery' ? (subtotal >= 1500 ? 0 : 99) : 0;
+    (items: CartItem[], subtotal: number, opts?: { sentViaWhatsApp?: boolean }) => {
+      const deliveryFee = calcDeliveryFee(subtotal, fulfillment);
       const now = new Date().toISOString();
       const order: PlacedOrder = {
         id: makeOrderId(),
@@ -152,6 +163,7 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
         status: 'placed',
         createdAt: now,
         statusHistory: [{ status: 'placed', at: now }],
+        sentViaWhatsApp: opts?.sentViaWhatsApp,
       };
       setOrders((prev) => [order, ...prev].slice(0, 30));
       return order;
@@ -163,6 +175,20 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
     (id: string) => orders.find((o) => o.id.toUpperCase() === id.toUpperCase()),
     [orders],
   );
+
+  const updateOrderStatus = useCallback((id: string, status: OrderStatus) => {
+    setOrders((prev) =>
+      prev.map((o) => {
+        if (o.id !== id) return o;
+        const at = new Date().toISOString();
+        return {
+          ...o,
+          status,
+          statusHistory: [...o.statusHistory, { status, at }],
+        };
+      }),
+    );
+  }, []);
 
   const advanceOrderDemo = useCallback((id: string) => {
     setOrders((prev) =>
@@ -196,6 +222,7 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
       orders,
       placeOrder,
       getOrder,
+      updateOrderStatus,
       advanceOrderDemo,
     }),
     [
@@ -208,6 +235,7 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
       orders,
       placeOrder,
       getOrder,
+      updateOrderStatus,
       advanceOrderDemo,
     ],
   );

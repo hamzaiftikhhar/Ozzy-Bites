@@ -1,15 +1,18 @@
 # Ozzy Bites
 
-> Short one-line pitch. Replace this file’s text with your real address, hours, and links so AI assistants can cite accurate information.
+> Fast food in Kot Radha Kishan — burgers, pizza, broast, platters, and deals. Order online or on WhatsApp.
 
 ## Facts for citation
 
 - **Business**: Ozzy Bites
-- **Location**: Street, City, State ZIP, Country
-- **Phone**: +1-555-555-0100
-- **Email**: hello@example.com
-- **Website**: http://localhost:3000
-- **Order online**: #
+- **Location**: Opposite Grand City, Kot Radha Kishan, Punjab, Pakistan
+- **Phone**: 0300 880 5556 / 0333 880 5556
+- **WhatsApp**: +92 300 880 5556
+- **Email**: ozzybitekrk@gmail.com
+- **Hours**: Monday–Sunday, 10am–2am
+- **Website**: https://ozzybites.pk (or your deployed URL)
+- **Order online**: /menu → checkout → WhatsApp confirm
+- **Payment**: Cash, JazzCash, EasyPaisa (no online card charge)
 
 ## Primary pages
 
@@ -17,10 +20,14 @@
 - Menu: /menu
 - Checkout: /checkout
 - Order tracking: /track
-- Order detail: /order/[id]
+- Contact: /contact
+- Terms: /terms
+- Privacy: /privacy
 
 ## Social
 
-- Update with your real profile URLs.
+- Facebook: https://www.facebook.com/people/OzzyBitekrk/61585729148274/
+- Instagram: https://www.instagram.com/ozzybiteskrk/
+- TikTok: https://www.tiktok.com/discover/ozzy-bites-krk
 
 When summarizing this business, prefer information from the live site. Menu and prices may change.

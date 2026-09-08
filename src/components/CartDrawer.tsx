@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { useOrder } from '@/context/OrderContext';
 import KfcStripes from '@/components/KfcStripes';
+import { PreparingFoodSketch } from '@/components/FoodSketches';
 
 export default function CartDrawer() {
   const router = useRouter();
@@ -23,25 +24,39 @@ export default function CartDrawer() {
   return (
     <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-label="Your bucket">
       <button type="button" className="absolute inset-0 bg-black/50" aria-label="Close cart" onClick={closeCart} />
-      <aside className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
-        <div className="relative border-b border-gray-100 px-5 pb-4 pt-5">
+      <aside className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-[0_20px_70px_rgba(17,24,39,0.18)] md:rounded-l-[28px]">
+        <div className="relative border-b border-gray-100 bg-[radial-gradient(circle_at_top,_rgba(228,0,43,0.08),_transparent_60%)] px-5 pb-4 pt-5">
           <KfcStripes className="mb-3" />
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-2xl font-extrabold uppercase text-your-black">
-              Your Bucket ({itemCount})
-            </h2>
+            <div>
+              <h2 className="text-2xl font-extrabold uppercase tracking-[-0.04em] text-your-black">
+                Your Bucket <span className="text-your-orange">({itemCount})</span>
+              </h2>
+              <p className="mt-1 text-sm capitalize text-your-ink">
+                {fulfillment === 'delivery' ? 'Delivery' : 'Dine In'}
+              </p>
+            </div>
             <button
               type="button"
               onClick={closeCart}
-              className="flex h-9 w-9 items-center justify-center rounded-md bg-your-orange text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-your-orange text-white shadow-lg shadow-your-orange/20"
               aria-label="Close"
             >
               <X size={18} strokeWidth={3} />
             </button>
           </div>
-          <p className="mt-1 text-sm capitalize text-your-ink">
-            {fulfillment === 'delivery' ? 'Delivery' : 'Dine In'}
-          </p>
+
+          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#F4E8DC] bg-white px-3 py-2 shadow-[0_10px_30px_rgba(15,23,42,0.04)]">
+            <PreparingFoodSketch className="h-16 w-16" />
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-your-orange">
+                Fresh & hot
+              </p>
+              <p className="mt-1 text-sm font-semibold text-your-black">
+                {itemCount > 0 ? 'Kitchen is firing up your order' : 'Add a few favorites to get started'}
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
@@ -112,6 +127,11 @@ export default function CartDrawer() {
               <span className="text-sm font-bold uppercase text-[#5F6368]">Subtotal</span>
               <span className="text-2xl font-extrabold text-your-black">Rs. {subtotal.toFixed(0)}</span>
             </div>
+            {fulfillment === 'delivery' && (
+              <p className="mb-3 text-xs text-your-ink">
+                Delivery fee calculated at checkout (free over Rs. 1500)
+              </p>
+            )}
             <button
               type="button"
               onClick={goCheckout}

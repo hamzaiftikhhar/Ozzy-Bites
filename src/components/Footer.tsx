@@ -24,6 +24,23 @@ const Footer = () => {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/ozzy-bites-logo.png" alt="Ozzy Bites" className="h-16 w-auto object-contain" />
             <p className="mt-3 text-sm text-white/70">Good Food, Good Mood</p>
+            <nav className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-wide text-white/60">
+              <Link href="/menu" className="hover:text-white">
+                Menu
+              </Link>
+              <Link href="/track" className="hover:text-white">
+                Track
+              </Link>
+              <Link href="/contact" className="hover:text-white">
+                Contact
+              </Link>
+              <Link href="/terms" className="hover:text-white">
+                Terms
+              </Link>
+              <Link href="/privacy" className="hover:text-white">
+                Privacy
+              </Link>
+            </nav>
           </div>
 
           <div>

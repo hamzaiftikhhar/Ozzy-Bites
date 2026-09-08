@@ -3,18 +3,20 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Check } from 'lucide-react';
+import { ArrowLeft, Check, MessageCircle } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useOrder, type PaymentMethod } from '@/context/OrderContext';
+import {
+  DELIVERY_AREAS,
+  FREE_DELIVERY_MIN,
+  MIN_DELIVERY_ORDER,
+  PAYMENT_OPTIONS,
+  calcDeliveryFee,
+} from '@/config/ordering';
+import { openOrderWhatsApp } from '@/lib/orderWhatsApp';
+import { siteConfig } from '@/config/site';
 
 type Step = 'details' | 'payment' | 'review';
-
-const PAYMENTS: { id: PaymentMethod; label: string; hint: string }[] = [
-  { id: 'cash', label: 'Cash on delivery / counter', hint: 'Pay when you receive' },
-  { id: 'jazzcash', label: 'JazzCash', hint: 'Demo only — no real charge' },
-  { id: 'easypaisa', label: 'EasyPaisa', hint: 'Demo only — no real charge' },
-  { id: 'card', label: 'Card', hint: 'Demo only — no real charge' },
-];
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -30,9 +32,12 @@ export default function CheckoutPage() {
   } = useOrder();
   const [step, setStep] = useState<Step>('details');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const deliveryFee = fulfillment === 'delivery' ? (subtotal >= 1500 ? 0 : 99) : 0;
+  const deliveryFee = calcDeliveryFee(subtotal, fulfillment);
   const total = subtotal + deliveryFee;
+  const belowMin =
+    fulfillment === 'delivery' && subtotal > 0 && subtotal < MIN_DELIVERY_ORDER;
 
   const steps = useMemo(
     () =>
@@ -49,7 +54,10 @@ export default function CheckoutPage() {
       <div className="mx-auto flex min-h-[50vh] max-w-lg flex-col items-center justify-center px-4 pt-20 text-center md:pt-24">
         <h1 className="text-2xl font-bold text-your-black">Your bucket is empty</h1>
         <p className="mt-2 text-your-ink">Add items from the menu to checkout.</p>
-        <Link href="/menu" className="mt-6 rounded-md bg-your-orange px-6 py-3 text-sm font-bold uppercase text-white">
+        <Link
+          href="/menu"
+          className="mt-6 rounded-md bg-your-orange px-6 py-3 text-sm font-bold uppercase text-white"
+        >
           Browse Menu
         </Link>
       </div>
@@ -61,8 +69,14 @@ export default function CheckoutPage() {
     if (!customer.phone.trim() || customer.phone.replace(/\D/g, '').length < 10) {
       return 'Enter a valid phone number';
     }
-    if (fulfillment === 'delivery' && !customer.address.trim()) {
-      return 'Enter your delivery address';
+    if (fulfillment === 'delivery') {
+      if (!customer.area.trim()) return 'Select your delivery area';
+      if (!customer.address.trim() || customer.address.trim().length < 8) {
+        return 'Enter a full delivery address (house / street)';
+      }
+      if (subtotal < MIN_DELIVERY_ORDER) {
+        return `Minimum delivery order is Rs. ${MIN_DELIVERY_ORDER}`;
+      }
     }
     return '';
   };
@@ -80,7 +94,6 @@ export default function CheckoutPage() {
     }
     if (step === 'payment') {
       setStep('review');
-      return;
     }
   };
 
@@ -91,9 +104,19 @@ export default function CheckoutPage() {
     else router.push('/menu');
   };
 
-  const confirm = () => {
-    const order = placeOrder(items, subtotal);
+  const finish = (viaWhatsApp: boolean) => {
+    const err = validateDetails();
+    if (err) {
+      setError(err);
+      setStep('details');
+      return;
+    }
+    setSubmitting(true);
+    const order = placeOrder(items, subtotal, { sentViaWhatsApp: viaWhatsApp });
     clearCart();
+    if (viaWhatsApp) {
+      openOrderWhatsApp(order);
+    }
     router.push(`/order/${order.id}`);
   };
 
@@ -109,8 +132,8 @@ export default function CheckoutPage() {
         </button>
 
         <h1 className="text-3xl font-bold text-your-black">Checkout</h1>
-        <p className="mt-1 text-sm capitalize text-your-ink">
-          {fulfillment === 'delivery' ? 'Delivery' : 'Dine In'} · demo flow (no backend)
+        <p className="mt-1 text-sm text-your-ink">
+          {fulfillment === 'delivery' ? 'Delivery' : 'Dine In'} · Confirm on WhatsApp after placing
         </p>
 
         <div className="mt-6 flex gap-2">
@@ -149,7 +172,9 @@ export default function CheckoutPage() {
                     type="button"
                     onClick={() => setFulfillment('delivery')}
                     className={`flex-1 rounded-lg border py-3 text-sm font-bold uppercase ${
-                      fulfillment === 'delivery' ? 'border-your-orange text-your-orange' : 'border-gray-200'
+                      fulfillment === 'delivery'
+                        ? 'border-your-orange text-your-orange'
+                        : 'border-gray-200'
                     }`}
                   >
                     Delivery
@@ -158,12 +183,21 @@ export default function CheckoutPage() {
                     type="button"
                     onClick={() => setFulfillment('dinein')}
                     className={`flex-1 rounded-lg border py-3 text-sm font-bold uppercase ${
-                      fulfillment === 'dinein' ? 'border-your-orange text-your-orange' : 'border-gray-200'
+                      fulfillment === 'dinein'
+                        ? 'border-your-orange text-your-orange'
+                        : 'border-gray-200'
                     }`}
                   >
                     Dine In
                   </button>
                 </div>
+
+                {fulfillment === 'delivery' && (
+                  <p className="rounded-lg bg-[#FAFAFA] px-3 py-2 text-xs text-your-ink">
+                    Delivery Rs. 99 · Free over Rs. {FREE_DELIVERY_MIN} · Min order Rs.{' '}
+                    {MIN_DELIVERY_ORDER}. We deliver in {siteConfig.areaServedCity} & nearby.
+                  </p>
+                )}
 
                 <label className="block">
                   <span className="mb-1 block text-sm font-semibold">Name</span>
@@ -172,6 +206,7 @@ export default function CheckoutPage() {
                     value={customer.name}
                     onChange={(e) => setCustomer({ name: e.target.value })}
                     placeholder="Your name"
+                    autoComplete="name"
                   />
                 </label>
                 <label className="block">
@@ -181,6 +216,8 @@ export default function CheckoutPage() {
                     value={customer.phone}
                     onChange={(e) => setCustomer({ phone: e.target.value })}
                     placeholder="03XX XXX XXXX"
+                    inputMode="tel"
+                    autoComplete="tel"
                   />
                 </label>
                 <label className="block">
@@ -190,20 +227,51 @@ export default function CheckoutPage() {
                     value={customer.email}
                     onChange={(e) => setCustomer({ email: e.target.value })}
                     placeholder="you@email.com"
+                    type="email"
+                    autoComplete="email"
                   />
                 </label>
+
                 {fulfillment === 'delivery' && (
-                  <label className="block">
-                    <span className="mb-1 block text-sm font-semibold">Delivery address</span>
-                    <textarea
-                      className="w-full rounded-lg border border-gray-200 px-3 py-3 outline-none focus:border-your-orange"
-                      rows={3}
-                      value={customer.address}
-                      onChange={(e) => setCustomer({ address: e.target.value })}
-                      placeholder="House / street, area"
-                    />
-                  </label>
+                  <>
+                    <label className="block">
+                      <span className="mb-1 block text-sm font-semibold">Delivery area</span>
+                      <select
+                        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-3 outline-none focus:border-your-orange"
+                        value={customer.area}
+                        onChange={(e) => setCustomer({ area: e.target.value })}
+                      >
+                        <option value="">Select area</option>
+                        {DELIVERY_AREAS.map((a) => (
+                          <option key={a} value={a}>
+                            {a}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block text-sm font-semibold">Full address</span>
+                      <textarea
+                        className="w-full rounded-lg border border-gray-200 px-3 py-3 outline-none focus:border-your-orange"
+                        rows={3}
+                        value={customer.address}
+                        onChange={(e) => setCustomer({ address: e.target.value })}
+                        placeholder="House no., street, landmark"
+                        autoComplete="street-address"
+                      />
+                    </label>
+                  </>
                 )}
+
+                <label className="block">
+                  <span className="mb-1 block text-sm font-semibold">Allergies (optional)</span>
+                  <input
+                    className="w-full rounded-lg border border-gray-200 px-3 py-3 outline-none focus:border-your-orange"
+                    value={customer.allergies}
+                    onChange={(e) => setCustomer({ allergies: e.target.value })}
+                    placeholder="Nuts, dairy, gluten…"
+                  />
+                </label>
                 <label className="block">
                   <span className="mb-1 block text-sm font-semibold">Order notes (optional)</span>
                   <textarea
@@ -219,11 +287,15 @@ export default function CheckoutPage() {
 
             {step === 'payment' && (
               <div className="space-y-3">
-                {PAYMENTS.map((p) => (
+                <p className="text-sm text-your-ink">
+                  No online card charge. Choose how you want to pay when the order arrives (or after
+                  we confirm on WhatsApp).
+                </p>
+                {PAYMENT_OPTIONS.map((p) => (
                   <button
                     key={p.id}
                     type="button"
-                    onClick={() => setPayment(p.id)}
+                    onClick={() => setPayment(p.id as PaymentMethod)}
                     className={`flex w-full flex-col rounded-lg border px-4 py-4 text-left ${
                       payment === p.id ? 'border-your-orange bg-your-orange/5' : 'border-gray-200'
                     }`}
@@ -242,12 +314,23 @@ export default function CheckoutPage() {
                   <p className="font-semibold text-your-black">{customer.name}</p>
                   <p className="text-sm text-your-ink">{customer.phone}</p>
                   {fulfillment === 'delivery' && (
-                    <p className="mt-1 text-sm text-your-ink">{customer.address}</p>
+                    <p className="mt-1 text-sm text-your-ink">
+                      {customer.area ? `${customer.area} · ` : ''}
+                      {customer.address}
+                    </p>
                   )}
+                  {customer.allergies ? (
+                    <p className="mt-1 text-sm text-your-orange">Allergies: {customer.allergies}</p>
+                  ) : null}
+                  {customer.notes ? (
+                    <p className="mt-1 text-sm text-your-ink">Notes: {customer.notes}</p>
+                  ) : null}
                 </div>
                 <div>
                   <p className="text-xs font-bold uppercase text-your-ink">Payment</p>
-                  <p className="font-semibold capitalize text-your-black">{payment}</p>
+                  <p className="font-semibold capitalize text-your-black">
+                    {PAYMENT_OPTIONS.find((p) => p.id === payment)?.label || payment}
+                  </p>
                 </div>
                 <ul className="divide-y divide-gray-100 border-t border-gray-100">
                   {items.map((i) => (
@@ -259,12 +342,22 @@ export default function CheckoutPage() {
                     </li>
                   ))}
                 </ul>
+                <p className="rounded-lg bg-your-orange/5 px-3 py-2 text-xs text-your-ink">
+                  Best way: tap <strong>Send on WhatsApp</strong> so the kitchen gets your order
+                  instantly. Keep your order ID to track status.
+                </p>
               </div>
             )}
 
             {error && <p className="mt-4 text-sm font-semibold text-your-orange">{error}</p>}
+            {belowMin && step === 'details' && (
+              <p className="mt-4 text-sm font-semibold text-your-orange">
+                Add Rs. {(MIN_DELIVERY_ORDER - subtotal).toFixed(0)} more for delivery (min Rs.{' '}
+                {MIN_DELIVERY_ORDER}).
+              </p>
+            )}
 
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={back}
@@ -276,18 +369,31 @@ export default function CheckoutPage() {
                 <button
                   type="button"
                   onClick={next}
-                  className="flex-1 rounded-md bg-your-orange py-3 text-sm font-bold uppercase text-white hover:bg-your-red-dark"
+                  disabled={belowMin && step === 'details'}
+                  className="flex-1 rounded-md bg-your-orange py-3 text-sm font-bold uppercase text-white hover:bg-your-red-dark disabled:bg-gray-300"
                 >
                   Continue
                 </button>
               ) : (
-                <button
-                  type="button"
-                  onClick={confirm}
-                  className="flex-1 rounded-md bg-your-orange py-3 text-sm font-bold uppercase text-white hover:bg-your-red-dark"
-                >
-                  Place Order · Rs. {total.toFixed(0)}
-                </button>
+                <>
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => finish(true)}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#25D366] py-3 text-sm font-bold uppercase text-white hover:brightness-95 disabled:opacity-60"
+                  >
+                    <MessageCircle size={18} />
+                    Send on WhatsApp · Rs. {total.toFixed(0)}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => finish(false)}
+                    className="rounded-md border border-gray-200 px-5 py-3 text-sm font-bold uppercase disabled:opacity-60"
+                  >
+                    Save only
+                  </button>
+                </>
               )}
             </div>
           </div>
@@ -303,12 +409,20 @@ export default function CheckoutPage() {
                 <span>Delivery</span>
                 <span>{deliveryFee === 0 ? 'FREE' : `Rs. ${deliveryFee}`}</span>
               </div>
+              {fulfillment === 'delivery' && subtotal < FREE_DELIVERY_MIN && (
+                <p className="text-xs text-your-ink">
+                  Add Rs. {(FREE_DELIVERY_MIN - subtotal).toFixed(0)} for free delivery
+                </p>
+              )}
               <div className="flex justify-between border-t border-gray-200 pt-2 text-base font-bold">
                 <span>Total</span>
                 <span>Rs. {total.toFixed(0)}</span>
               </div>
             </div>
-            <Link href="/menu" className="mt-4 block text-center text-xs font-bold uppercase text-your-orange">
+            <Link
+              href="/menu"
+              className="mt-4 block text-center text-xs font-bold uppercase text-your-orange"
+            >
               Add more items
             </Link>
           </aside>

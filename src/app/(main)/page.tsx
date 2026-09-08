@@ -6,6 +6,7 @@ import FlavorExploreSection from '@/components/home/FlavorExploreSection';
 import BestsellersSection from '@/components/home/BestsellersSection';
 import FoodMarquee from '@/components/home/FoodMarquee';
 import CustomerFeedbackSection from '@/components/home/CustomerFeedbackSection';
+import VisitOrderStrip from '@/components/home/VisitOrderStrip';
 
 const Index = () => {
   return (
@@ -16,6 +17,7 @@ const Index = () => {
       <BestsellersSection />
       <FoodMarquee />
       <CustomerFeedbackSection />
+      <VisitOrderStrip />
     </main>
   );
 };

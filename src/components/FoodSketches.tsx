@@ -23,3 +23,27 @@ export function PizzaSketch({ className = '' }: { className?: string }) {
     </svg>
   );
 }
+
+export function PreparingFoodSketch({ className = '' }: { className?: string }) {
+  return (
+    <div className={`food-prep-scene ${className}`} aria-hidden>
+      <span className="steam steam-1" />
+      <span className="steam steam-2" />
+      <span className="steam steam-3" />
+
+      <div className="food-prep-plate">
+        <div className="food-prep-burger">
+          <span className="bun bun-top" />
+          <span className="lettuce" />
+          <span className="patty" />
+          <span className="bun bun-bottom" />
+        </div>
+        <div className="food-prep-pizza">
+          <span className="pizza-slice slice-1" />
+          <span className="pizza-slice slice-2" />
+          <span className="pizza-slice slice-3" />
+        </div>
+      </div>
+    </div>
+  );
+}

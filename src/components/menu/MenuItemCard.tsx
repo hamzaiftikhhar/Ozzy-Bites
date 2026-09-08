@@ -1,9 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Minus, Plus, X } from 'lucide-react';
+import { Heart, Minus, Plus, X } from 'lucide-react';
 import { MenuItem, formatRs, getFromPrice } from '@/data/menuData';
 import { useCart } from '@/context/CartContext';
+import { useFavorites } from '@/context/FavoritesContext';
 
 interface MenuItemCardProps {
   item: MenuItem;
@@ -15,6 +16,8 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
   const [qty, setQty] = useState(1);
   const [variantIndex, setVariantIndex] = useState(0);
   const { addItem } = useCart();
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const favorited = isFavorite(item.id);
 
   const imageUrl = item.menu_img || '/menu-food/burger.jpg';
   const hasVariants = Boolean(item.variants?.length);
@@ -46,8 +49,19 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
 
   return (
     <>
-      {/* Mobile: horizontal list row · md+: vertical card */}
-      <article className="flex overflow-hidden rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] md:h-full md:flex-col">
+      <article className="relative flex overflow-hidden rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] md:h-full md:flex-col">
+        <button
+          type="button"
+          className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-your-ink shadow-sm md:right-3 md:top-3"
+          aria-label={favorited ? 'Remove from favorites' : 'Save to favorites'}
+          onClick={(e) => {
+            e.stopPropagation();
+            toggleFavorite(item.id);
+          }}
+        >
+          <Heart size={16} className={favorited ? 'fill-your-orange text-your-orange' : ''} />
+        </button>
+
         <button
           type="button"
           className="relative h-24 w-24 shrink-0 overflow-hidden bg-gray-50 text-left sm:h-28 sm:w-28 md:aspect-[4/3] md:h-auto md:w-full"
@@ -67,7 +81,21 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
 
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-3 md:gap-3 md:p-4">
           <div className="min-w-0">
-            <h3 className="text-[15px] font-bold leading-tight text-your-black md:text-lg">{item.name}</h3>
+            <div className="mb-1 flex flex-wrap gap-1">
+              {item.isvegetarian ? (
+                <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-700">
+                  Veg
+                </span>
+              ) : null}
+              {item.isspicy ? (
+                <span className="rounded bg-your-orange/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-your-orange">
+                  Spicy
+                </span>
+              ) : null}
+            </div>
+            <h3 className="pr-6 text-[15px] font-bold leading-tight text-your-black md:text-lg">
+              {item.name}
+            </h3>
             <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-your-ink md:mt-1 md:text-sm">
               {item.description}
             </p>
@@ -100,6 +128,9 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
           <div
             className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={item.name}
           >
             <button
               type="button"

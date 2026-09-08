@@ -26,6 +26,8 @@ type CartContextValue = {
   closeCart: () => void;
   toggleCart: () => void;
   addItem: (item: Omit<CartItem, 'quantity'>, qty?: number) => void;
+  /** Replace cart with these items (used for reorder). Opens cart. */
+  replaceCart: (next: CartItem[], open?: boolean) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -98,6 +100,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const clearCart = useCallback(() => setItems([]), []);
 
+  const replaceCart = useCallback((next: CartItem[], open = true) => {
+    setItems(
+      next.map((i) => ({
+        ...i,
+        id: String(i.id),
+        price: parsePrice(i.price),
+        quantity: Math.max(1, i.quantity || 1),
+      })),
+    );
+    if (open) setIsOpen(true);
+  }, []);
+
   const value = useMemo<CartContextValue>(() => {
     const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
     const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
@@ -110,11 +124,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       closeCart: () => setIsOpen(false),
       toggleCart: () => setIsOpen((o) => !o),
       addItem,
+      replaceCart,
       removeItem,
       updateQuantity,
       clearCart,
     };
-  }, [items, isOpen, addItem, removeItem, updateQuantity, clearCart]);
+  }, [items, isOpen, addItem, replaceCart, removeItem, updateQuantity, clearCart]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

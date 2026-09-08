@@ -5,6 +5,7 @@ import { AnimatePresence } from 'framer-motion';
 import MenuItemCard from '@/components/menu/MenuItemCard';
 import { Search, ChevronDown } from 'lucide-react';
 import { menuItems, MENU_CATEGORIES, getFromPrice } from '@/data/menuData';
+import { useFavorites } from '@/context/FavoritesContext';
 
 export default function MenuClient() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -12,8 +13,10 @@ export default function MenuClient() {
   const [dealsOnly, setDealsOnly] = useState(false);
   const [spicyOnly, setSpicyOnly] = useState(false);
   const [under500Only, setUnder500Only] = useState(false);
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [activeChip, setActiveChip] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const { ids: favoriteIds } = useFavorites();
 
   const categories = useMemo(() => {
     if (!menuItems || menuItems.length === 0) return [];
@@ -46,9 +49,10 @@ export default function MenuClient() {
     if (dealsOnly) filtered = filtered.filter((item) => item.category === 'Deals');
     if (spicyOnly) filtered = filtered.filter((item) => item.isspicy);
     if (under500Only) filtered = filtered.filter((item) => getFromPrice(item) < 500);
+    if (favoritesOnly) filtered = filtered.filter((item) => favoriteIds.includes(item.id));
 
     return filtered;
-  }, [searchTerm, dealsOnly, spicyOnly, under500Only]);
+  }, [searchTerm, dealsOnly, spicyOnly, under500Only, favoritesOnly, favoriteIds]);
 
   useEffect(() => {
     if (categories.length > 0 && openCategories.size === 0) {
@@ -114,6 +118,12 @@ export default function MenuClient() {
               { key: 'deals', label: 'Deals', on: dealsOnly, toggle: () => setDealsOnly((p) => !p) },
               { key: 'spicy', label: 'Spicy', on: spicyOnly, toggle: () => setSpicyOnly((p) => !p) },
               { key: '500', label: 'Under 500', on: under500Only, toggle: () => setUnder500Only((p) => !p) },
+              {
+                key: 'fav',
+                label: 'Favorites',
+                on: favoritesOnly,
+                toggle: () => setFavoritesOnly((p) => !p),
+              },
             ].map((f) => (
               <button
                 key={f.key}
@@ -178,6 +188,7 @@ export default function MenuClient() {
                 setDealsOnly(false);
                 setSpicyOnly(false);
                 setUnder500Only(false);
+                setFavoritesOnly(false);
               }}
               className="mt-4 rounded-lg bg-your-orange px-6 py-3 text-white"
             >

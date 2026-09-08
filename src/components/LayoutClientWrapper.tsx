@@ -11,19 +11,22 @@ import SideMenu from '@/components/SideMenu';
 import MobileCartBar from '@/components/MobileCartBar';
 import { CartProvider } from '@/context/CartContext';
 import { OrderProvider } from '@/context/OrderContext';
+import { FavoritesProvider } from '@/context/FavoritesContext';
 
 export default function LayoutClientWrapper({ children }: { children: React.ReactNode }) {
   return (
     <CartProvider>
       <OrderProvider>
-        <VercelAnalytics />
-        <Analytics />
-        <Navbar />
-        <SideMenu />
-        <PageTransitionWrapper>{children}</PageTransitionWrapper>
-        <Footer />
-        <CartDrawer />
-        <MobileCartBar />
+        <FavoritesProvider>
+          <VercelAnalytics />
+          <Analytics />
+          <Navbar />
+          <SideMenu />
+          <PageTransitionWrapper>{children}</PageTransitionWrapper>
+          <Footer />
+          <CartDrawer />
+          <MobileCartBar />
+        </FavoritesProvider>
       </OrderProvider>
     </CartProvider>
   );

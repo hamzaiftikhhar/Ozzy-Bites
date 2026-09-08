@@ -3,12 +3,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { PackageSearch } from 'lucide-react';
+import { PackageSearch, RotateCcw } from 'lucide-react';
+import { useCart } from '@/context/CartContext';
 import { useOrder, STATUS_LABELS } from '@/context/OrderContext';
 
 export default function TrackOrderPage() {
   const router = useRouter();
   const { orders, getOrder } = useOrder();
+  const { replaceCart } = useCart();
   const [query, setQuery] = useState('');
   const [error, setError] = useState('');
 
@@ -21,7 +23,7 @@ export default function TrackOrderPage() {
     }
     const found = getOrder(id);
     if (!found) {
-      setError('No order found with that ID');
+      setError('No order found with that ID on this device');
       return;
     }
     setError('');
@@ -61,27 +63,44 @@ export default function TrackOrderPage() {
           <h2 className="text-lg font-bold uppercase text-your-black">Recent orders</h2>
           {orders.length === 0 ? (
             <div className="mt-4 rounded-xl border border-dashed border-gray-200 p-8 text-center">
-              <p className="text-your-ink">No orders yet.</p>
-              <Link href="/menu" className="mt-4 inline-flex rounded-md bg-your-orange px-5 py-3 text-sm font-bold uppercase text-white">
+              <p className="text-your-ink">No orders yet on this device.</p>
+              <Link
+                href="/menu"
+                className="mt-4 inline-flex rounded-md bg-your-orange px-5 py-3 text-sm font-bold uppercase text-white"
+              >
                 Start ordering
               </Link>
             </div>
           ) : (
             <ul className="mt-4 space-y-3">
               {orders.map((o) => (
-                <li key={o.id}>
-                  <Link
-                    href={`/order/${o.id}`}
-                    className="flex items-center justify-between rounded-xl border border-gray-100 p-4 transition hover:border-your-orange"
-                  >
-                    <div>
-                      <p className="font-bold text-your-black">{o.id}</p>
-                      <p className="text-sm capitalize text-your-ink">
-                        {o.fulfillment} · {STATUS_LABELS[o.status]}
-                      </p>
-                    </div>
-                    <p className="font-bold text-your-orange">Rs. {o.total.toFixed(0)}</p>
+                <li
+                  key={o.id}
+                  className="flex flex-col gap-3 rounded-xl border border-gray-100 p-4 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <Link href={`/order/${o.id}`} className="min-w-0 flex-1 hover:opacity-80">
+                    <p className="font-bold text-your-black">{o.id}</p>
+                    <p className="text-sm capitalize text-your-ink">
+                      {o.fulfillment} · {STATUS_LABELS[o.status]} · Rs. {o.total.toFixed(0)}
+                    </p>
+                    <p className="mt-0.5 text-xs text-your-ink">
+                      {new Date(o.createdAt).toLocaleString()}
+                    </p>
                   </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      replaceCart(
+                        o.items.map((i) => ({ ...i })),
+                        true,
+                      );
+                      router.push('/menu');
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-gray-200 px-3 py-2 text-xs font-bold uppercase hover:border-your-orange"
+                  >
+                    <RotateCcw size={14} />
+                    Reorder
+                  </button>
                 </li>
               ))}
             </ul>

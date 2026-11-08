@@ -10,11 +10,15 @@ import CartDrawer from '@/components/CartDrawer';
 import SideMenu from '@/components/SideMenu';
 import MobileCartBar from '@/components/MobileCartBar';
 import { CartProvider } from '@/context/CartContext';
+import { AuthProvider } from '@/context/AuthContext';
+import { MenuProvider } from '@/context/MenuContext';
 import { OrderProvider } from '@/context/OrderContext';
 import { FavoritesProvider } from '@/context/FavoritesContext';
 
 export default function LayoutClientWrapper({ children }: { children: React.ReactNode }) {
   return (
+    <AuthProvider>
+    <MenuProvider>
     <CartProvider>
       <OrderProvider>
         <FavoritesProvider>
@@ -29,5 +33,7 @@ export default function LayoutClientWrapper({ children }: { children: React.Reac
         </FavoritesProvider>
       </OrderProvider>
     </CartProvider>
+    </MenuProvider>
+    </AuthProvider>
   );
 }

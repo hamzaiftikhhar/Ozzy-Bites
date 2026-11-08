@@ -2,19 +2,22 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { MapPin, PackageSearch, X } from 'lucide-react';
+import { MapPin, PackageSearch, UserRound, X } from 'lucide-react';
 import { siteConfig } from '@/config/site';
-import { useOrder } from '@/context/OrderContext';
+import { useOrder, STATUS_LABELS } from '@/context/OrderContext';
+import { useAuth } from '@/context/AuthContext';
 
 const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/menu', label: 'Menu' },
-  { href: '/track', label: 'Track Order' },
+  { href: '/track', label: 'My Orders' },
+  { href: '/account', label: 'Account' },
   { href: '/contact', label: 'Contact' },
 ];
 
 export default function SideMenu() {
   const { sideMenuOpen, closeSideMenu, orders } = useOrder();
+  const { customer } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -56,7 +59,8 @@ export default function SideMenu() {
               }`}
             >
               {l.href === '/track' ? <PackageSearch size={18} /> : null}
-              {l.label}
+              {l.href === '/account' ? <UserRound size={18} /> : null}
+              {l.href === '/account' && customer ? customer.name || 'My Account' : l.label}
             </button>
           ))}
         </nav>
@@ -66,11 +70,11 @@ export default function SideMenu() {
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-your-ink">Latest order</p>
             <button
               type="button"
-              onClick={() => go(`/order/${orders[0].id}`)}
+              onClick={() => go(`/order/${orders[0].order_number}`)}
               className="w-full rounded-lg border border-gray-200 bg-white p-3 text-left hover:border-your-orange"
             >
-              <p className="font-bold text-your-black">{orders[0].id}</p>
-              <p className="mt-0.5 text-sm capitalize text-your-ink">{orders[0].status.replace(/_/g, ' ')}</p>
+              <p className="font-bold text-your-black">{orders[0].order_number}</p>
+              <p className="mt-0.5 text-sm text-your-ink">{STATUS_LABELS[orders[0].status]}</p>
             </button>
           </div>
         )}

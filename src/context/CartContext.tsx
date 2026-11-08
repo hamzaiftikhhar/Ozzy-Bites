@@ -10,11 +10,17 @@ import React, {
 } from 'react';
 
 export type CartItem = {
+  /** Local line id: "<menuItemId>" or "<menuItemId>-<variantLabel>". */
   id: string;
   name: string;
+  /** Unit price in rupees, for display only — the server always re-prices at checkout. */
   price: number;
   image?: string;
   quantity: number;
+  /** Backend references (absent in carts saved before the API existed; resolved at checkout). */
+  menuItemId?: number;
+  optionIds?: number[];
+  unitPriceMinor?: number;
 };
 
 type CartContextValue = {

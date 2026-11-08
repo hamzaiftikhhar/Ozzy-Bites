@@ -1,218 +1,95 @@
 'use client';
 
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
-import type { CartItem } from '@/context/CartContext';
-import { calcDeliveryFee } from '@/config/ordering';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useAuth } from '@/context/AuthContext';
+import { orderApi, type ApiFulfillment, type ApiOrder, type ApiOrderStatus } from '@/lib/api';
 
-export type Fulfillment = 'delivery' | 'dinein';
-export type PaymentMethod = 'cash' | 'jazzcash' | 'easypaisa' | 'card';
-export type OrderStatus =
-  | 'placed'
-  | 'confirmed'
-  | 'preparing'
-  | 'ready'
-  | 'on_the_way'
-  | 'delivered'
-  | 'completed';
+/** UI fulfilment values (kept from the original frontend; "dinein" maps to API "dine_in"). */
+export type Fulfillment = 'delivery' | 'dinein' | 'pickup';
+export type PaymentMethod = string;
+export type OrderStatus = ApiOrderStatus;
 
-export type CustomerInfo = {
-  name: string;
-  phone: string;
-  email: string;
-  area: string;
-  address: string;
-  allergies: string;
-  notes: string;
-};
+export const toApiFulfillment = (f: Fulfillment): ApiFulfillment => (f === 'dinein' ? 'dine_in' : f);
+export const fromApiFulfillment = (f: ApiFulfillment): Fulfillment => (f === 'dine_in' ? 'dinein' : f);
 
-export type PlacedOrder = {
-  id: string;
-  items: CartItem[];
-  fulfillment: Fulfillment;
-  customer: CustomerInfo;
-  payment: PaymentMethod;
-  subtotal: number;
-  deliveryFee: number;
-  total: number;
-  status: OrderStatus;
-  createdAt: string;
-  statusHistory: { status: OrderStatus; at: string }[];
-  sentViaWhatsApp?: boolean;
+export const FULFILLMENT_LABELS: Record<Fulfillment, string> = {
+  delivery: 'Delivery',
+  dinein: 'Dine In',
+  pickup: 'Pickup',
 };
 
 type OrderContextValue = {
   fulfillment: Fulfillment;
   setFulfillment: (f: Fulfillment) => void;
-  customer: CustomerInfo;
-  setCustomer: (c: Partial<CustomerInfo>) => void;
   payment: PaymentMethod;
   setPayment: (p: PaymentMethod) => void;
   sideMenuOpen: boolean;
   openSideMenu: () => void;
   closeSideMenu: () => void;
   toggleSideMenu: () => void;
-  orders: PlacedOrder[];
-  placeOrder: (
-    items: CartItem[],
-    subtotal: number,
-    opts?: { sentViaWhatsApp?: boolean },
-  ) => PlacedOrder;
-  getOrder: (id: string) => PlacedOrder | undefined;
-  updateOrderStatus: (id: string, status: OrderStatus) => void;
-  advanceOrderDemo: (id: string) => void;
+  /** Server-side order history of the signed-in customer (newest first). */
+  orders: ApiOrder[];
+  ordersStatus: 'idle' | 'loading' | 'ready' | 'error';
+  refreshOrders: () => Promise<void>;
+  rememberOrder: (order: ApiOrder) => void;
 };
 
 const OrderContext = createContext<OrderContextValue | null>(null);
-const ORDERS_KEY = 'ozzy-bites-orders';
 const FULFILL_KEY = 'ozzy-bites-fulfillment';
-const CUSTOMER_KEY = 'ozzy-bites-customer';
-
-const emptyCustomer: CustomerInfo = {
-  name: '',
-  phone: '',
-  email: '',
-  area: '',
-  address: '',
-  allergies: '',
-  notes: '',
-};
-
-function makeOrderId() {
-  const n = Math.floor(1000 + Math.random() * 9000);
-  return `OZ-${n}`;
-}
-
-const NEXT_STATUS: Partial<Record<OrderStatus, OrderStatus>> = {
-  placed: 'confirmed',
-  confirmed: 'preparing',
-  preparing: 'ready',
-  ready: 'on_the_way',
-  on_the_way: 'delivered',
-  delivered: 'completed',
-};
-
-const NEXT_STATUS_DINEIN: Partial<Record<OrderStatus, OrderStatus>> = {
-  placed: 'confirmed',
-  confirmed: 'preparing',
-  preparing: 'ready',
-  ready: 'completed',
-};
 
 export function OrderProvider({ children }: { children: React.ReactNode }) {
+  const { status: authStatus } = useAuth();
   const [fulfillment, setFulfillmentState] = useState<Fulfillment>('delivery');
-  const [customer, setCustomerState] = useState<CustomerInfo>(emptyCustomer);
   const [payment, setPayment] = useState<PaymentMethod>('cash');
   const [sideMenuOpen, setSideMenuOpen] = useState(false);
-  const [orders, setOrders] = useState<PlacedOrder[]>([]);
-  const [hydrated, setHydrated] = useState(false);
+  const [orders, setOrders] = useState<ApiOrder[]>([]);
+  const [ordersStatus, setOrdersStatus] = useState<OrderContextValue['ordersStatus']>('idle');
 
   useEffect(() => {
     try {
-      const f = localStorage.getItem(FULFILL_KEY) as Fulfillment | null;
-      if (f === 'delivery' || f === 'dinein') setFulfillmentState(f);
-      const c = localStorage.getItem(CUSTOMER_KEY);
-      if (c) setCustomerState({ ...emptyCustomer, ...JSON.parse(c) });
-      const o = localStorage.getItem(ORDERS_KEY);
-      if (o) setOrders(JSON.parse(o));
+      const f = localStorage.getItem(FULFILL_KEY);
+      if (f === 'delivery' || f === 'dinein' || f === 'pickup') setFulfillmentState(f);
     } catch {
       /* ignore */
     }
-    setHydrated(true);
+  }, []);
+
+  const setFulfillment = useCallback((f: Fulfillment) => {
+    setFulfillmentState(f);
+    try {
+      localStorage.setItem(FULFILL_KEY, f); // a UI preference, not personal data
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const refreshOrders = useCallback(async () => {
+    setOrdersStatus('loading');
+    try {
+      const { orders: list } = await orderApi.list();
+      setOrders(list);
+      setOrdersStatus('ready');
+    } catch {
+      setOrdersStatus('error');
+    }
   }, []);
 
   useEffect(() => {
-    if (!hydrated) return;
-    localStorage.setItem(FULFILL_KEY, fulfillment);
-  }, [fulfillment, hydrated]);
+    if (authStatus === 'authenticated') void refreshOrders();
+    if (authStatus === 'anonymous') {
+      setOrders([]);
+      setOrdersStatus('idle');
+    }
+  }, [authStatus, refreshOrders]);
 
-  useEffect(() => {
-    if (!hydrated) return;
-    localStorage.setItem(CUSTOMER_KEY, JSON.stringify(customer));
-  }, [customer, hydrated]);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
-  }, [orders, hydrated]);
-
-  const setFulfillment = useCallback((f: Fulfillment) => setFulfillmentState(f), []);
-  const setCustomer = useCallback((partial: Partial<CustomerInfo>) => {
-    setCustomerState((prev) => ({ ...prev, ...partial }));
-  }, []);
-
-  const placeOrder = useCallback(
-    (items: CartItem[], subtotal: number, opts?: { sentViaWhatsApp?: boolean }) => {
-      const deliveryFee = calcDeliveryFee(subtotal, fulfillment);
-      const now = new Date().toISOString();
-      const order: PlacedOrder = {
-        id: makeOrderId(),
-        items: items.map((i) => ({ ...i })),
-        fulfillment,
-        customer: { ...customer },
-        payment,
-        subtotal,
-        deliveryFee,
-        total: subtotal + deliveryFee,
-        status: 'placed',
-        createdAt: now,
-        statusHistory: [{ status: 'placed', at: now }],
-        sentViaWhatsApp: opts?.sentViaWhatsApp,
-      };
-      setOrders((prev) => [order, ...prev].slice(0, 30));
-      return order;
-    },
-    [customer, fulfillment, payment],
-  );
-
-  const getOrder = useCallback(
-    (id: string) => orders.find((o) => o.id.toUpperCase() === id.toUpperCase()),
-    [orders],
-  );
-
-  const updateOrderStatus = useCallback((id: string, status: OrderStatus) => {
-    setOrders((prev) =>
-      prev.map((o) => {
-        if (o.id !== id) return o;
-        const at = new Date().toISOString();
-        return {
-          ...o,
-          status,
-          statusHistory: [...o.statusHistory, { status, at }],
-        };
-      }),
-    );
-  }, []);
-
-  const advanceOrderDemo = useCallback((id: string) => {
-    setOrders((prev) =>
-      prev.map((o) => {
-        if (o.id !== id) return o;
-        const map = o.fulfillment === 'dinein' ? NEXT_STATUS_DINEIN : NEXT_STATUS;
-        const next = map[o.status];
-        if (!next) return o;
-        const at = new Date().toISOString();
-        return {
-          ...o,
-          status: next,
-          statusHistory: [...o.statusHistory, { status: next, at }],
-        };
-      }),
-    );
+  const rememberOrder = useCallback((order: ApiOrder) => {
+    setOrders((prev) => [order, ...prev.filter((o) => o.id !== order.id)]);
   }, []);
 
   const value = useMemo<OrderContextValue>(
     () => ({
       fulfillment,
       setFulfillment,
-      customer,
-      setCustomer,
       payment,
       setPayment,
       sideMenuOpen,
@@ -220,24 +97,11 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
       closeSideMenu: () => setSideMenuOpen(false),
       toggleSideMenu: () => setSideMenuOpen((o) => !o),
       orders,
-      placeOrder,
-      getOrder,
-      updateOrderStatus,
-      advanceOrderDemo,
+      ordersStatus,
+      refreshOrders,
+      rememberOrder,
     }),
-    [
-      fulfillment,
-      setFulfillment,
-      customer,
-      setCustomer,
-      payment,
-      sideMenuOpen,
-      orders,
-      placeOrder,
-      getOrder,
-      updateOrderStatus,
-      advanceOrderDemo,
-    ],
+    [fulfillment, setFulfillment, payment, sideMenuOpen, orders, ordersStatus, refreshOrders, rememberOrder],
   );
 
   return <OrderContext.Provider value={value}>{children}</OrderContext.Provider>;
@@ -251,10 +115,25 @@ export function useOrder() {
 
 export const STATUS_LABELS: Record<OrderStatus, string> = {
   placed: 'Order placed',
-  confirmed: 'Order confirmed',
+  accepted: 'Order confirmed',
   preparing: 'Preparing your food',
   ready: 'Ready',
-  on_the_way: 'On the way',
-  delivered: 'Delivered',
+  out_for_delivery: 'On the way',
   completed: 'Completed',
+  cancelled: 'Cancelled',
 };
+
+/** Honest, customer-facing explanation of where the order is (never over-claims). */
+export function posStatusNote(order: Pick<ApiOrder, 'pos_status' | 'status'>): string {
+  if (order.status !== 'placed') return '';
+  switch (order.pos_status) {
+    case 'sent':
+      return 'Your order has been sent to our kitchen system and is waiting to be confirmed.';
+    case 'pending':
+      return 'Your order is saved and is being sent to our kitchen system.';
+    case 'failed':
+      return 'Your order is saved. Our staff have been alerted to confirm it — you can also message us on WhatsApp.';
+    default:
+      return 'Your order is saved. To make sure the kitchen sees it right away, send it to us on WhatsApp.';
+  }
+}

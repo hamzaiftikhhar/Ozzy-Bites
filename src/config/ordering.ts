@@ -1,4 +1,11 @@
-/** Delivery / checkout rules for Ozzy Bites KRK */
+/**
+ * Delivery / checkout rules for Ozzy Bites KRK.
+ *
+ * The LIVE values come from the API (store settings in D1, returned with GET /api/menu).
+ * The constants below are the source for the backend seed (backend/scripts/build-seed.mjs)
+ * and are no longer used for pricing in the browser.
+ */
+import type { ApiStore } from '@/lib/api';
 
 export const DELIVERY_FEE = 99;
 export const FREE_DELIVERY_MIN = 1500;
@@ -12,11 +19,6 @@ export const DELIVERY_AREAS = [
   'Kasur Road side',
   'Other (specify in address)',
 ] as const;
-
-export function calcDeliveryFee(subtotal: number, fulfillment: 'delivery' | 'dinein'): number {
-  if (fulfillment !== 'delivery') return 0;
-  return subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_FEE;
-}
 
 export const PAYMENT_OPTIONS = [
   {
@@ -37,3 +39,28 @@ export const PAYMENT_OPTIONS = [
 ] as const;
 
 export type CheckoutPayment = (typeof PAYMENT_OPTIONS)[number]['id'];
+
+export const PAYMENT_LABELS: Record<string, string> = {
+  cash: 'Cash',
+  jazzcash: 'JazzCash',
+  easypaisa: 'EasyPaisa',
+  card_on_delivery: 'Card on delivery',
+};
+
+const PAYMENT_HINTS: Record<string, { label: string; hint: string }> = {
+  ...Object.fromEntries(PAYMENT_OPTIONS.map((p) => [p.id, { label: p.label, hint: p.hint }])),
+  card_on_delivery: { label: 'Card on delivery', hint: 'Pay by card when your order arrives' },
+};
+
+/** Payment choices the store currently allows (all manual — no online card payment). */
+export function paymentOptionsFor(store: ApiStore | null) {
+  const ids = store?.payment_methods ?? [];
+  return ids.map((id) => ({ id, ...(PAYMENT_HINTS[id] ?? { label: id, hint: '' }) }));
+}
+
+/** Estimate shown before submitting. The server's calculation is authoritative. */
+export function estimateDeliveryFeeMinor(subtotalMinor: number, store: ApiStore | null, delivery: boolean): number {
+  if (!delivery || !store) return 0;
+  const threshold = store.delivery.free_delivery_threshold_minor;
+  return threshold !== null && subtotalMinor >= threshold ? 0 : store.delivery.fee_minor;
+}

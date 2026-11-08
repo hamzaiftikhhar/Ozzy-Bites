@@ -10,7 +10,7 @@ import VisitOrderStrip from '@/components/home/VisitOrderStrip';
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white dark:bg-zinc-950">
       <HeroSection />
       <PopularCategorySection />
       <FlavorExploreSection />

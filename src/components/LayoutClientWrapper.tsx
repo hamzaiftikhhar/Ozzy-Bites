@@ -14,9 +14,11 @@ import { AuthProvider } from '@/context/AuthContext';
 import { MenuProvider } from '@/context/MenuContext';
 import { OrderProvider } from '@/context/OrderContext';
 import { FavoritesProvider } from '@/context/FavoritesContext';
+import { ThemeProvider } from '@/context/ThemeContext';
 
 export default function LayoutClientWrapper({ children }: { children: React.ReactNode }) {
   return (
+    <ThemeProvider>
     <AuthProvider>
     <MenuProvider>
     <CartProvider>
@@ -35,5 +37,6 @@ export default function LayoutClientWrapper({ children }: { children: React.Reac
     </CartProvider>
     </MenuProvider>
     </AuthProvider>
+    </ThemeProvider>
   );
 }

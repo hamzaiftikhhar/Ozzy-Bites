@@ -28,16 +28,17 @@ export default function CartDrawer() {
   return (
     <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-label="Your bucket">
       <button type="button" className="absolute inset-0 bg-black/50" aria-label="Close cart" onClick={closeCart} />
-      <aside className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-[0_20px_70px_rgba(17,24,39,0.18)] md:rounded-l-[28px]">
-        <div className="relative border-b border-gray-100 bg-[radial-gradient(circle_at_top,_rgba(228,0,43,0.08),_transparent_60%)] px-5 pb-4 pt-5">
+      <aside className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-[0_20px_70px_rgba(17,24,39,0.18)] dark:bg-zinc-950 dark:shadow-black/50 md:rounded-l-[28px]">
+        <div className="relative border-b border-gray-100 bg-[radial-gradient(circle_at_top,_rgba(228,0,43,0.08),_transparent_60%)] px-5 pb-4 pt-5 dark:border-zinc-800">
           <KfcStripes className="mb-3" />
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-extrabold uppercase tracking-[-0.04em] text-your-black">
+              <h2 className="text-2xl font-extrabold uppercase tracking-[-0.04em] text-your-black dark:text-white">
                 Your Bucket <span className="text-your-orange">({itemCount})</span>
               </h2>
-              <p className="mt-1 text-sm capitalize text-your-ink">
+              <p className="mt-1 text-sm capitalize text-your-ink dark:text-zinc-400">
                 {FULFILLMENT_LABELS[fulfillment]}
+                {itemCount > 0 ? ` · ${itemCount} ${itemCount === 1 ? 'item' : 'items'} total` : ''}
               </p>
             </div>
             <button
@@ -66,8 +67,8 @@ export default function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
-              <ShoppingBag size={48} className="text-gray-300" />
-              <p className="text-xl font-bold uppercase text-your-black">Your bucket is empty</p>
+              <ShoppingBag size={48} className="text-gray-300 dark:text-zinc-600" />
+              <p className="text-xl font-bold uppercase text-your-black dark:text-white">Your bucket is empty</p>
               <Link
                 href="/menu"
                 onClick={closeCart}
@@ -98,10 +99,14 @@ export default function CartDrawer() {
                         <Trash2 size={16} />
                       </button>
                     </div>
-                    <p className="mt-1 font-bold text-your-orange">
+                    <p className="mt-1 text-sm text-your-ink dark:text-zinc-400">
+                      Rs. {item.price.toFixed(0)} each
+                      {item.quantity > 1 ? ` · ×${item.quantity}` : ''}
+                    </p>
+                    <p className="font-bold text-your-orange">
                       Rs. {(item.price * item.quantity).toFixed(0)}
                     </p>
-                    <div className="mt-2 inline-flex items-center overflow-hidden rounded-md border border-[#DADCE0]">
+                    <div className="mt-2 inline-flex items-center overflow-hidden rounded-md border border-[#DADCE0] dark:border-zinc-700">
                       <button
                         type="button"
                         className="px-2.5 py-1.5 hover:bg-gray-50"
@@ -128,10 +133,10 @@ export default function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-gray-100 bg-white px-5 py-5">
+          <div className="border-t border-gray-100 bg-white px-5 py-5 dark:border-zinc-800 dark:bg-zinc-950">
             <div className="mb-4 flex items-center justify-between">
-              <span className="text-sm font-bold uppercase text-[#5F6368]">Subtotal</span>
-              <span className="text-2xl font-extrabold text-your-black">Rs. {subtotal.toFixed(0)}</span>
+              <span className="text-sm font-bold uppercase text-[#5F6368] dark:text-zinc-400">Subtotal</span>
+              <span className="text-2xl font-extrabold text-your-black dark:text-white">Rs. {subtotal.toFixed(0)}</span>
             </div>
             {fulfillment === 'delivery' && (
               <p className="mb-3 text-xs text-your-ink">

@@ -1,73 +1,85 @@
 'use client';
 
-import { BurgerSketch, PizzaSketch } from '@/components/FoodSketches';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
-const FEATURES = [
+/**
+ * Photography-first reasons to order — editorial strip, no numbered list.
+ * Fast-food imagery only (burgers / wings / pizza). Never desi cuisine stock.
+ */
+const REASONS = [
   {
-    title: 'Fresh Ingredients',
-    desc: 'We use quality ingredients to prepare every meal fresh, flavorful, and full of taste you can enjoy in every bite.',
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-14 w-14 text-your-orange" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
-        <path d="M18 40c0-10 8-18 14-22 6 4 14 12 14 22" />
-        <path d="M20 40h24v6H20z" />
-        <path d="M24 28c4-2 8 2 12 0" />
-        <circle cx="32" cy="18" r="3" />
-      </svg>
-    ),
+    title: 'Made fresh',
+    desc: 'Burgers, broast, and pizza cooked when you order — not sitting under a lamp.',
+    image: '/menu-food/burger.jpg',
+    href: '/menu?category=Burgers',
   },
   {
-    title: 'Fast Food Delivery',
-    desc: 'From our kitchen to your doorstep, we make sure your order arrives fresh, hot, and ready to enjoy.',
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-14 w-14 text-your-orange" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
-        <circle cx="18" cy="44" r="6" />
-        <circle cx="46" cy="44" r="6" />
-        <path d="M24 44h16M12 44H8l4-16h22l6 10h8" />
-        <path d="M34 28h10l6 10" />
-        <circle cx="40" cy="20" r="5" />
-        <path d="M37 20h6M40 17v6" />
-      </svg>
-    ),
+    title: 'Delivered hot',
+    desc: 'KRK delivery with clear fees. Track your order after checkout.',
+    image: '/hero/wings.jpg',
+    href: '/menu?category=Broast',
   },
   {
-    title: 'Great Value',
-    desc: 'Enjoy generous portions, satisfying meals, and delicious variety at prices that make every order worth it.',
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-14 w-14 text-your-orange" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
-        <path d="M20 28c0-8 6-14 12-14s12 6 12 14v20H20V28z" />
-        <path d="M24 48h16v6H24z" />
-        <path d="M28 22h8M32 18v12" />
-        <path d="M18 36h-6l4-10" />
-      </svg>
-    ),
+    title: 'Better deals',
+    desc: 'Bundles built to share — more food, fair prices.',
+    image: '/hero/pizza.jpg',
+    href: '/menu?category=Deals',
   },
-];
+] as const;
 
 export default function PopularCategorySection() {
   return (
-    <section className="relative overflow-hidden bg-white py-10 md:py-20">
-      <BurgerSketch className="pointer-events-none absolute -left-8 top-8 h-32 w-32 text-black/[0.04] md:h-64 md:w-64" />
-      <PizzaSketch className="pointer-events-none absolute -right-6 bottom-4 h-32 w-32 text-black/[0.04] md:h-64 md:w-64" />
-
-      <div className="relative mx-auto max-w-[1100px] px-4 text-center md:px-6">
-        <p className="mb-2 text-xs font-semibold tracking-[0.18em] text-your-orange md:mb-3 md:text-base">
-          POPULAR FOOD CATEGORY
-        </p>
-        <h2 className="mx-auto max-w-3xl text-2xl font-bold leading-tight tracking-tight text-your-black md:text-5xl md:leading-none">
-          Fresh, flavorful food made to satisfy every craving
-        </h2>
-
-        <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
-          {FEATURES.map((f) => (
-            <article
-              key={f.title}
-              className="rounded-xl bg-white p-5 text-center shadow-[0_8px_30px_rgba(0,0,0,0.06)] md:p-8"
+    <section className="border-b border-gray-100 bg-[#FAFAFA] py-14 dark:border-zinc-800 dark:bg-zinc-950 md:py-24">
+      <div className="mx-auto max-w-[1280px] px-4 md:px-6">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:items-end lg:gap-16">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-your-orange">
+              Why Ozzy Bites
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-your-black dark:text-white md:text-5xl md:leading-[1.05]">
+              Order with
+              <br className="hidden md:block" /> confidence
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-your-ink dark:text-zinc-400 md:text-base">
+              Fresh kitchen energy in Kot Radha Kishan — stacked burgers, crispy broast, and
+              signature pizza for delivery or dine-in.
+            </p>
+            <Link
+              href="/menu"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-your-orange transition hover:text-your-red-dark"
             >
-              <div className="mb-3 flex justify-center md:mb-5">{f.icon}</div>
-              <h3 className="text-lg font-bold tracking-wide text-your-black md:text-xl">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-your-ink md:mt-3">{f.desc}</p>
-            </article>
-          ))}
+              Browse menu <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+            {REASONS.map((item) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="group relative block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-your-orange"
+              >
+                <div className="relative aspect-[3/4] overflow-hidden bg-zinc-900">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.image}
+                    alt=""
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                    <h3 className="text-base font-extrabold uppercase tracking-wide text-white md:text-lg">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-white/80 md:text-sm">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

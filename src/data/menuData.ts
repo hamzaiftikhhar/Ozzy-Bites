@@ -103,7 +103,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Deals',
-    menu_img: '/menu-food/platter.jpg',
+    menu_img: '/hero/wings.jpg',
     sold_out: false,
   },
 
@@ -121,7 +121,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Broast',
-    menu_img: '/menu-food/fried-chicken.jpg',
+    menu_img: '/hero/wings.jpg',
     sold_out: false,
   },
   {
@@ -229,7 +229,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Starters',
-    menu_img: '/menu-food/fried-chicken.jpg',
+    menu_img: '/hero/wings.jpg',
     sold_out: false,
   },
   {
@@ -241,7 +241,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Starters',
-    menu_img: '/menu-food/carousel-2.jpg',
+    menu_img: '/menu-food/sandwich.jpg',
     sold_out: false,
   },
   {
@@ -380,7 +380,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Platter',
-    menu_img: '/menu-food/platter.jpg',
+    menu_img: '/hero/wings.jpg',
     sold_out: false,
   },
   {
@@ -392,7 +392,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Platter',
-    menu_img: '/menu-food/carousel-1.jpg',
+    menu_img: '/hero/wings.jpg',
     sold_out: false,
   },
 
@@ -442,7 +442,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Signature Pizza',
-    menu_img: '/menu-food/carousel-3.jpg',
+    menu_img: '/menu-food/pizza.jpg',
     sold_out: false,
   },
   {
@@ -477,7 +477,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Elite Slice Pizza',
-    menu_img: '/menu-food/carousel-4.jpg',
+    menu_img: '/menu-food/pizza.jpg',
     sold_out: false,
   },
   {
@@ -547,7 +547,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Legendere Pizza',
-    menu_img: '/menu-food/carousel-3.jpg',
+    menu_img: '/menu-food/pizza.jpg',
     sold_out: false,
   },
   {
@@ -615,7 +615,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Legendere Pizza',
-    menu_img: '/menu-food/carousel-4.jpg',
+    menu_img: '/menu-food/pizza.jpg',
     sold_out: false,
   },
   {
@@ -696,7 +696,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Cheesy & Crispy',
-    menu_img: '/menu-food/fried-chicken.jpg',
+    menu_img: '/hero/wings.jpg',
     sold_out: false,
   },
   {
@@ -855,7 +855,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Soft Drinks',
-    menu_img: '/Menu_Images/frooti.jpg',
+    menu_img: '/Menu_Images/sting.svg',
     sold_out: false,
   },
   {

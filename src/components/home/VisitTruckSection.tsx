@@ -74,7 +74,7 @@ const VisitTruckSection = () => {
           </h2>
           <div className="h-1 w-20 bg-your-orange mb-6"></div>
           <p className="max-w-3xl text-gray-800 text-lg">
-            Experience authentic Indian cuisine in the heart of Katy
+            Bold burgers, broast, and pizza in Kot Radha Kishan
           </p>
         </motion.div>
         {/* Centered Map Card with Pin Overlay */}

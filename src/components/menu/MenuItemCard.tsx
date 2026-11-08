@@ -62,10 +62,10 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
 
   return (
     <>
-      <article className="relative flex overflow-hidden rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] md:h-full md:flex-col">
+      <article className="relative flex overflow-hidden rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] dark:bg-zinc-900 dark:shadow-none dark:ring-1 dark:ring-zinc-800 md:h-full md:flex-col">
         <button
           type="button"
-          className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-your-ink shadow-sm md:right-3 md:top-3"
+          className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-your-ink shadow-sm dark:bg-zinc-800 dark:text-zinc-300 md:right-3 md:top-3"
           aria-label={favorited ? 'Remove from favorites' : 'Save to favorites'}
           onClick={(e) => {
             e.stopPropagation();
@@ -106,19 +106,19 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
                 </span>
               ) : null}
             </div>
-            <h3 className="pr-6 text-[15px] font-bold leading-tight text-your-black md:text-lg">
+            <h3 className="pr-6 text-[15px] font-bold leading-tight text-your-black dark:text-white md:text-lg">
               {item.name}
             </h3>
-            <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-your-ink md:mt-1 md:text-sm">
+            <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-your-ink dark:text-zinc-400 md:mt-1 md:text-sm">
               {item.description}
             </p>
           </div>
 
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-sm font-bold text-your-black md:text-lg">{cardPriceLabel}</p>
+              <p className="text-sm font-bold text-your-black dark:text-white md:text-lg">{cardPriceLabel}</p>
               {hasVariants && (
-                <p className="text-[10px] text-your-ink md:text-xs">{item.variants!.length} sizes</p>
+                <p className="text-[10px] text-your-ink dark:text-zinc-400 md:text-xs">{item.variants!.length} sizes</p>
               )}
             </div>
             <button
@@ -139,7 +139,7 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
           onClick={() => setIsModalOpen(false)}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl dark:bg-zinc-950 dark:shadow-black/50 sm:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"

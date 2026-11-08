@@ -25,6 +25,9 @@ export default function PhoneLogin({
   const [error, setError] = useState('');
   const [devCode, setDevCode] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState(0);
+  // Temporary local pass-through: set NEXT_PUBLIC_DEV_OTP=123456 in .env.local
+  // while the API runs with WHATSAPP_PROVIDER=mock + DEV_FIXED_OTP=123456.
+  const fixedDevOtp = process.env.NEXT_PUBLIC_DEV_OTP?.trim() || null;
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -44,7 +47,9 @@ export default function PhoneLogin({
       setStage('code');
       setCode('');
       setCooldown(r.resend_in_seconds);
-      setDevCode(r.dev_otp ?? null); // only ever present in local development
+      // Prefer API-returned mock code; fall back to local fixed OTP for temporary pass-through.
+      setDevCode(r.dev_otp ?? fixedDevOtp);
+      if (!r.dev_otp && fixedDevOtp) setCode(fixedDevOtp);
     } catch (err) {
       if (err instanceof ApiError && err.code === 'rate_limited') {
         const wait = (err.details as { retry_after_seconds?: number } | undefined)?.retry_after_seconds;
@@ -127,9 +132,11 @@ export default function PhoneLogin({
               Change
             </button>
           </p>
-          {devCode && (
-            <p className="rounded-lg bg-[#FAFAFA] px-3 py-2 text-xs text-your-ink" data-testid="dev-otp">
-              Development mode — your code is <strong className="text-your-black">{devCode}</strong>
+          {(devCode || fixedDevOtp) && (
+            <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950" data-testid="dev-otp">
+              Dev WhatsApp bypass — use code{' '}
+              <strong className="tracking-widest">{devCode || fixedDevOtp}</strong>
+              {fixedDevOtp && !devCode ? ' (NEXT_PUBLIC_DEV_OTP)' : ''}
             </p>
           )}
           <label className="block">

@@ -12,12 +12,12 @@ export default function BestsellersSection() {
   if (status !== 'ready' || featured.length === 0) return null;
 
   return (
-    <section className="bg-white py-10 md:py-16">
+    <section className="bg-white py-10 dark:bg-zinc-950 md:py-16">
       <div className="mx-auto max-w-[1100px] px-4 md:px-6">
         <div className="mb-5 flex items-end justify-between gap-3 md:mb-8">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] text-your-orange md:text-sm">FAVORITES</p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-your-black md:text-5xl">
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-your-black dark:text-white md:text-5xl">
               Menu favorites
             </h2>
           </div>

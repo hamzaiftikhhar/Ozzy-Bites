@@ -16,7 +16,7 @@ const CateringAndEvents = () => {
     {
       icon: <Calendar className="w-8 h-8 text-your-orange" />,
       title: "Private Events",
-      description: "Make your special occasions memorable with our authentic Indian cuisine. Perfect for birthdays, anniversaries, and corporate events."
+      description: "Make your special occasions memorable with burgers, broast, and pizza platters — perfect for birthdays, parties, and office nights."
     },
     {
       icon: <Users className="w-8 h-8 text-your-orange" />,
@@ -26,7 +26,7 @@ const CateringAndEvents = () => {
     {
       icon: <PartyPopper className="w-8 h-8 text-your-orange" />,
       title: "Festival Catering",
-      description: "Celebrate cultural festivals with our traditional Indian dishes. Special menus available for Diwali, Holi, and other celebrations."
+      description: "Feed the crowd with deals and family platters — special menus available for game nights, festivals, and big gatherings."
     },
     {
       icon: <ChefHat className="w-8 h-8 text-your-orange" />,

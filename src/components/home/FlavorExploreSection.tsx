@@ -2,85 +2,78 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 
+/**
+ * Photo-led category rail — pattern used by Chipotle / Shake Shack menus:
+ * real food imagery, short labels, hover zoom, no clip-art icons.
+ */
 const CATEGORIES = [
   {
     id: 'Deals',
-    label: 'DEALS',
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-        <path d="M18 34l14-20 14 20H18z" />
-        <path d="M22 34v14h20V34" />
-        <path d="M28 48v-8h8v8" />
-      </svg>
-    ),
+    label: 'Deals',
+    tagline: 'Bundles that hit',
+    image: '/hero/burger.jpg',
   },
   {
     id: 'Broast',
-    label: 'BROAST',
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-        <ellipse cx="32" cy="38" rx="16" ry="12" />
-        <path d="M20 34c4-10 20-10 24 0" />
-        <path d="M28 28c2-6 6-8 8-8" />
-      </svg>
-    ),
+    label: 'Broast',
+    tagline: 'Crispy & juicy',
+    image: '/hero/wings.jpg',
   },
   {
     id: 'Starters',
-    label: 'STARTERS',
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-        <path d="M16 40c0-10 7-18 16-22 9 4 16 12 16 22" />
-        <path d="M18 40h28v6H18z" />
-      </svg>
-    ),
+    label: 'Starters',
+    tagline: 'Shareables first',
+    image: '/menu-food/wings.jpg',
   },
   {
     id: 'Burgers',
-    label: 'BURGERS',
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-        <path d="M16 30c0-10 8-16 16-16s16 6 16 16H16z" />
-        <path d="M14 34h36v6H14z" />
-        <path d="M16 44h32c1 6-8 10-16 10s-17-4-16-10z" />
-      </svg>
-    ),
+    label: 'Burgers',
+    tagline: 'Stacked & bold',
+    image: '/menu-food/burger.jpg',
   },
   {
     id: 'Signature Pizza',
-    label: 'PIZZA',
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-        <path d="M32 12l22 40H10L32 12z" />
-        <circle cx="28" cy="34" r="3" />
-        <circle cx="36" cy="40" r="2.5" />
-      </svg>
-    ),
+    label: 'Pizza',
+    tagline: 'Wood-fired vibes',
+    image: '/hero/pizza.jpg',
   },
   {
     id: 'Soft Drinks',
-    label: 'DRINKS',
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-        <path d="M22 20h20l-3 32H25L22 20z" />
-        <path d="M24 20c0-4 4-8 8-8s8 4 8 8" />
-      </svg>
-    ),
+    label: 'Drinks',
+    tagline: 'Ice-cold finish',
+    image: '/Menu_Images/coca-cola.jpg',
   },
-];
+] as const;
 
 export default function FlavorExploreSection() {
-  const [active, setActive] = useState('Deals');
+  const [active, setActive] = useState<string>(CATEGORIES[0].id);
 
   return (
-    <section className="bg-white py-10 md:py-16">
-      <div className="mx-auto max-w-[1100px] px-4 md:px-6">
-        <h2 className="text-center text-2xl font-bold tracking-tight text-your-black md:text-5xl">
-          Explore the flavors
-        </h2>
+    <section className="bg-[#0B0B0B] py-14 text-white md:py-24">
+      <div className="mx-auto max-w-[1280px] px-4 md:px-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-your-orange">
+              The menu
+            </p>
+            <h2 className="mt-3 max-w-xl text-3xl font-extrabold tracking-tight md:text-5xl">
+              Explore by craving
+            </h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/65 md:text-base">
+              Burgers, broast, pizza, deals — pick a lane and jump straight into the menu.
+            </p>
+          </div>
+          <Link
+            href="/menu"
+            className="inline-flex items-center gap-2 self-start rounded-full border border-white/20 px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-white transition hover:border-your-orange hover:bg-your-orange"
+          >
+            Full menu <ArrowUpRight size={16} />
+          </Link>
+        </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-10 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
+        <div className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-3 md:gap-5 lg:grid-cols-6">
           {CATEGORIES.map((cat) => {
             const isActive = active === cat.id;
             return (
@@ -89,16 +82,25 @@ export default function FlavorExploreSection() {
                 href={`/menu?category=${encodeURIComponent(cat.id)}`}
                 onMouseEnter={() => setActive(cat.id)}
                 onFocus={() => setActive(cat.id)}
-                className={`flex flex-col items-center gap-2 rounded-xl border bg-white px-2 py-4 text-center active:scale-[0.98] md:gap-3 md:px-3 md:py-6 ${
-                  isActive
-                    ? 'border-your-orange text-your-orange'
-                    : 'border-gray-200 text-your-orange'
+                className={`group relative aspect-[3/4] overflow-hidden rounded-2xl md:aspect-[4/5] ${
+                  isActive ? 'ring-2 ring-your-orange ring-offset-2 ring-offset-[#0B0B0B]' : ''
                 }`}
               >
-                {cat.icon}
-                <span className="text-[10px] font-bold tracking-wide text-your-black md:text-base">
-                  {cat.label}
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={cat.image}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-3 md:p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70">
+                    {cat.tagline}
+                  </p>
+                  <p className="mt-1 text-lg font-extrabold uppercase tracking-wide md:text-xl">
+                    {cat.label}
+                  </p>
+                </div>
               </Link>
             );
           })}

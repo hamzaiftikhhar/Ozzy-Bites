@@ -22,15 +22,15 @@ const CustomerReviewsSection = () => {
         <div className="grid gap-4 md:grid-cols-3">
           {[
             {
-              quote: 'The biryani hits every time. Crispy edges, bold spice — exactly what I wanted.',
+              quote: 'The burger hits every time. Juicy, stacked, and actually hot when it arrives.',
               name: 'Jordan M.',
             },
             {
-              quote: 'Fast pickup and the butter chicken was creamy perfection. Already planning round two.',
+              quote: 'Fast pickup and the pizza cheese pull was perfect. Already planning round two.',
               name: 'Priya S.',
             },
             {
-              quote: 'Wings + samosas for the table. Everyone fought over the last piece.',
+              quote: 'Wings + fries for the table. Everyone fought over the last piece.',
               name: 'Chris L.',
             },
           ].map((r) => (

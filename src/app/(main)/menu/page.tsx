@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: `${SITE_URL}/Food/foodtable.webp`,
+        url: `${SITE_URL}/hero/burger.jpg`,
         width: 1200,
         height: 630,
         alt: `Menu - ${siteConfig.businessName}`,
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function MenuPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white dark:bg-zinc-950">
       <MenuHeader />
       <MenuCategories />
       

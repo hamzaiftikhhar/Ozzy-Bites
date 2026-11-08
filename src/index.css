@@ -403,3 +403,85 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Site-wide dark mode for hard-coded light utilities.
+ * Many pages use bg-white / text-your-black — map them under html.dark.
+ */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+html.dark .bg-white {
+  background-color: #09090b !important;
+}
+
+html.dark .bg-\[\#FAFAFA\],
+html.dark .bg-\[\#EEF1F5\] {
+  background-color: #18181b !important;
+}
+
+html.dark .text-your-black {
+  color: #fafafa !important;
+}
+
+html.dark .text-your-ink,
+html.dark .text-\[\#5F6368\] {
+  color: #a1a1aa !important;
+}
+
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-\[\#DADCE0\],
+html.dark .border-\[\#F4E8DC\] {
+  border-color: #27272a !important;
+}
+
+html.dark .bg-\[\#FAFAFA\],
+html.dark .shadow-\[0_8px_30px_rgba\(0\,0\,0\,0\.06\)\] {
+  box-shadow: none;
+}
+
+html.dark .text-\[\#C8C8C8\] {
+  color: #3f3f46 !important;
+}
+
+html.dark .bg-\[\#FAFAFA\] {
+  background-color: #18181b !important;
+}
+
+html.dark .shadow-sm,
+html.dark .shadow-md,
+html.dark .shadow-\[0_12px_40px_rgba\(0\,0\,0\,0\.06\)\],
+html.dark .shadow-\[0_8px_30px_rgba\(0\,0\,0\,0\.06\)\] {
+  box-shadow: none !important;
+}
+
+html.dark .bg-gray-50,
+html.dark .bg-gray-100,
+html.dark .bg-\[\#F3F4F6\] {
+  background-color: #27272a !important;
+}
+
+html.dark .text-black {
+  color: #fafafa !important;
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgb(9 9 11 / 0.95) !important;
+}
+
+html.dark .text-gray-600,
+html.dark .text-gray-700,
+html.dark .text-gray-800 {
+  color: #a1a1aa !important;
+}
+
+/* ASSET POLICY: never use desi / South-Asian cuisine stock photos on this site.
+   Allowed: burgers, pizza, fried chicken/broast, wings, fries, drinks, ice cream.
+   Removed trees: /Food/, /Ingredients/, /HomeCarousel/, /optimized/ (desi leftovers). */

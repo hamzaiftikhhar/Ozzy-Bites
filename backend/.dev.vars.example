@@ -30,8 +30,9 @@ WHATSAPP_VERIFY_TOKEN=
 WHATSAPP_APP_SECRET=
 WHATSAPP_OTP_TEMPLATE_NAME=
 WHATSAPP_OTP_TEMPLATE_LANGUAGE=en
-# Optional, development/test only: fixed OTP for automated tests. Ignored in production.
-DEV_FIXED_OTP=
+# Optional, development/test only: fixed OTP so you can pass WhatsApp without Meta.
+# Ignored in production. Pair with NEXT_PUBLIC_DEV_OTP in the frontend .env.local.
+DEV_FIXED_OTP=123456
 
 # --- POS ------------------------------------------------------------------
 # POS_ENABLED=false -> orders are saved and marked "awaiting_pos_configuration".

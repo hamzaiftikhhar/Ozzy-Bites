@@ -90,7 +90,7 @@ export default function MenuClient() {
   }
 
   return (
-    <div className="overflow-x-hidden bg-white pb-28 md:pb-8">
+    <div className="overflow-x-hidden bg-white pb-28 dark:bg-zinc-950 md:pb-8">
       <div className="mx-auto w-full max-w-[1200px]">
         {store && !store.is_open && (
           <p className="mb-4 rounded-lg bg-your-orange/10 px-4 py-3 text-sm font-semibold text-your-orange">
@@ -98,7 +98,7 @@ export default function MenuClient() {
           </p>
         )}
         {/* Sticky search + category chips on mobile */}
-        <div className="sticky top-14 z-30 -mx-4 mb-4 border-b border-gray-100 bg-white/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:mb-8 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
+        <div className="sticky top-14 z-30 -mx-4 mb-4 border-b border-gray-100 bg-white/95 px-4 py-3 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95 md:static md:mx-0 md:mb-8 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
           <div className="relative mb-3">
             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
             <input
@@ -107,7 +107,7 @@ export default function MenuClient() {
               placeholder="Search menu…"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-base outline-none focus:border-your-orange"
+              className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-base text-your-black outline-none focus:border-your-orange dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-500"
             />
           </div>
 
@@ -122,7 +122,9 @@ export default function MenuClient() {
                   type="button"
                   onClick={() => jumpToCategory(cat)}
                   className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold uppercase tracking-wide ${
-                    active ? 'bg-your-orange text-white' : 'bg-[#F3F4F6] text-your-black'
+                    active
+                      ? 'bg-your-orange text-white'
+                      : 'bg-[#F3F4F6] text-your-black dark:bg-zinc-800 dark:text-zinc-100'
                   }`}
                 >
                   {cat}
@@ -148,7 +150,9 @@ export default function MenuClient() {
                 type="button"
                 onClick={f.toggle}
                 className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase ${
-                  f.on ? 'bg-your-orange text-white' : 'border border-gray-200 text-gray-700'
+                  f.on
+                    ? 'bg-your-orange text-white'
+                    : 'border border-gray-200 text-gray-700 dark:border-zinc-700 dark:text-zinc-300'
                 }`}
               >
                 {f.label}
@@ -157,7 +161,7 @@ export default function MenuClient() {
           </div>
         </div>
 
-        <div className="divide-y divide-gray-100">
+        <div className="divide-y divide-gray-100 dark:divide-zinc-800">
           <AnimatePresence>
             {categories.map((category) => {
               const categoryItems = filteredMenuItems.filter((item) => item.category === category);
@@ -169,12 +173,12 @@ export default function MenuClient() {
                   <button
                     type="button"
                     onClick={() => toggleCategory(category)}
-                    className="flex w-full items-center justify-between py-3 text-left active:bg-gray-50 md:py-4"
+                    className="flex w-full items-center justify-between py-3 text-left active:bg-gray-50 dark:active:bg-zinc-900 md:py-4"
                   >
-                    <span className="text-lg font-bold uppercase tracking-tight text-black md:text-2xl">
+                    <span className="text-lg font-bold uppercase tracking-tight text-black dark:text-white md:text-2xl">
                       {category}
                     </span>
-                    <span className="mr-2 text-xs text-gray-500">({categoryItems.length})</span>
+                    <span className="mr-2 text-xs text-gray-500 dark:text-zinc-400">({categoryItems.length})</span>
                     <ChevronDown
                       className={`h-5 w-5 transition-transform ${
                         openCategories.has(category) ? 'rotate-180' : ''

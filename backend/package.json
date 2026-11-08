@@ -1,0 +1,37 @@
+{
+  "name": "ozzy-bites-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.12.4",
+    "@cloudflare/workers-types": "4.20260114.0",
+    "typescript": "5.8.3",
+    "vitest": "3.2.4",
+    "wrangler": "4.59.2"
+  },
+  "dependencies": {
+    "hono": "4.12.0",
+    "zod": "4.1.12"
+  },
+  "description": "Ozzy Bites ordering API (Cloudflare Worker + Hono + D1 + Queues)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/wrangler.mjs dev --port 8787",
+    "setup:local": "npm run db:migrate:local && npm run db:seed:local",
+    "db:migrate:local": "node scripts/wrangler.mjs d1 migrations apply ozzy-bites --local",
+    "db:seed:local": "node scripts/wrangler.mjs d1 execute ozzy-bites --local --file seed/seed.sql",
+    "db:reset:local": "rm -rf .wrangler/state/v3/d1 && npm run setup:local",
+    "db:migrate:prod": "node scripts/wrangler.mjs d1 migrations apply ozzy-bites --remote --env production",
+    "db:seed:prod": "node scripts/wrangler.mjs d1 execute ozzy-bites --remote --env production --file seed/seed.sql",
+    "seed:build": "node scripts/build-seed.mjs",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node scripts/vitest.mjs run",
+    "test:watch": "node scripts/vitest.mjs",
+    "check:prod-config": "node scripts/check-prod-config.mjs",
+    "deploy": "echo \"Run: npx wrangler deploy --env production (see docs/SETUP.md)\"",
+    "wrangler": "node scripts/wrangler.mjs"
+  }
+}

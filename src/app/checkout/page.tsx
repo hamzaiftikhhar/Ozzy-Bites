@@ -8,7 +8,7 @@ import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import { useMenu } from '@/context/MenuContext';
 import { FULFILLMENT_LABELS, toApiFulfillment, useOrder, type Fulfillment } from '@/context/OrderContext';
-import { estimateDeliveryFeeMinor, paymentOptionsFor } from '@/config/ordering';
+import { estimateDeliveryFeeMinor, estimateOrderTotalMinor, estimateTaxMinor, paymentOptionsFor } from '@/config/ordering';
 import { getOrderWhatsAppUrl } from '@/lib/orderWhatsApp';
 import { applyCartIssues, toOrderLines } from '@/lib/cart';
 import {
@@ -92,7 +92,8 @@ export default function CheckoutPage() {
     0,
   );
   const deliveryFeeMinor = estimateDeliveryFeeMinor(subtotalMinor, store, isDelivery);
-  const totalMinor = subtotalMinor + deliveryFeeMinor;
+  const taxMinor = estimateTaxMinor(subtotalMinor, store);
+  const totalMinor = estimateOrderTotalMinor(subtotalMinor, deliveryFeeMinor, store);
   const minDelivery = store?.delivery.minimum_order_minor ?? 0;
   const freeOver = store?.delivery.free_delivery_threshold_minor ?? null;
   const belowMin = isDelivery && subtotalMinor > 0 && subtotalMinor < minDelivery;
@@ -622,6 +623,12 @@ export default function CheckoutPage() {
                 <div className="flex justify-between">
                   <span>Delivery</span>
                   <span>{deliveryFeeMinor === 0 ? 'FREE' : money(deliveryFeeMinor)}</span>
+                </div>
+              )}
+              {taxMinor > 0 && (
+                <div className="flex justify-between">
+                  <span>{store?.tax.prices_include_tax ? 'Tax (included)' : 'Tax'}</span>
+                  <span>{money(taxMinor)}</span>
                 </div>
               )}
               {isDelivery && freeOver !== null && subtotalMinor < freeOver && (

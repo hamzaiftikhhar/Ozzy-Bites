@@ -16,7 +16,7 @@
       "binding": "DB",
       "database_name": "ozzy-bites",
       // Replace with the id printed by `wrangler d1 create ozzy-bites` before deploying.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "81d08fd6-7873-45e4-9b82-72801a7921b4",
       "migrations_dir": "migrations"
     }
   ],
@@ -66,7 +66,7 @@
         {
           "binding": "DB",
           "database_name": "ozzy-bites",
-          "database_id": "00000000-0000-0000-0000-000000000000",
+          "database_id": "81d08fd6-7873-45e4-9b82-72801a7921b4",
           "migrations_dir": "migrations"
         }
       ],
@@ -86,17 +86,18 @@
       "triggers": { "crons": ["*/5 * * * *"] },
       "vars": {
         "APP_ENV": "production",
-        // Exact origins, comma separated. e.g. "https://ozzybites.pk,https://www.ozzybites.pk"
-        "FRONTEND_ORIGIN": "",
-        "PUBLIC_APP_URL": "",
-        "API_BASE_URL": "",
+        // Exact HTTPS origins only in production (http:// fails /api/health).
+        "FRONTEND_ORIGIN": "https://ozzy-bites.vercel.app",
+        "PUBLIC_APP_URL": "https://ozzy-bites.vercel.app",
+        "API_BASE_URL": "https://ozzy-bites-api.ozzybites.workers.dev",
         "STORE_NAME": "Ozzy Bites",
         "STORE_TIMEZONE": "Asia/Karachi",
         "CURRENCY_CODE": "PKR",
         "DEFAULT_COUNTRY_CALLING_CODE": "92",
         "WHATSAPP_PROVIDER": "meta",
         "WHATSAPP_API_VERSION": "v21.0",
-        "WHATSAPP_OTP_TEMPLATE_NAME": "",
+        // Must match an approved Meta Authentication template name (see docs/WHATSAPP_SETUP.md).
+        "WHATSAPP_OTP_TEMPLATE_NAME": "ozzy_login_code",
         "WHATSAPP_OTP_TEMPLATE_LANGUAGE": "en",
         "POS_ENABLED": "false",
         "POS_MODE": "webhook",

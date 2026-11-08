@@ -19,6 +19,10 @@ export default function AccountPage() {
   const [addresses, setAddresses] = useState<ApiAddress[]>([]);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [addrLabel, setAddrLabel] = useState('');
+  const [addrArea, setAddrArea] = useState('');
+  const [addrLine, setAddrLine] = useState('');
+  const [addrNotes, setAddrNotes] = useState('');
 
   useEffect(() => {
     if (status !== 'authenticated' || !customer) return;
@@ -95,12 +99,12 @@ export default function AccountPage() {
               </button>
             </section>
 
-            <section>
+            <section className="space-y-4">
               <h2 className="text-lg font-bold uppercase text-your-black">Saved addresses</h2>
               {addresses.length === 0 ? (
-                <p className="mt-2 text-sm text-your-ink">No saved addresses yet — add one at checkout.</p>
+                <p className="text-sm text-your-ink">No saved addresses yet — add one below.</p>
               ) : (
-                <ul className="mt-3 space-y-3">
+                <ul className="space-y-3">
                   {addresses.map((a) => (
                     <li key={a.id} className="flex items-start justify-between gap-3 rounded-xl border border-gray-100 p-4">
                       <div className="flex gap-2 text-sm">
@@ -147,6 +151,69 @@ export default function AccountPage() {
                   ))}
                 </ul>
               )}
+
+              <div className="space-y-3 rounded-xl border border-dashed border-gray-200 p-4">
+                <p className="text-sm font-bold uppercase text-your-black">Add address</p>
+                <label className="block">
+                  <span className="mb-1 block text-sm font-semibold">Label (optional)</span>
+                  <input
+                    className={inputCls}
+                    value={addrLabel}
+                    onChange={(e) => setAddrLabel(e.target.value)}
+                    placeholder="Home, Office…"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-sm font-semibold">Area</span>
+                  <input
+                    className={inputCls}
+                    value={addrArea}
+                    onChange={(e) => setAddrArea(e.target.value)}
+                    placeholder="Grand City"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-sm font-semibold">Full address</span>
+                  <input
+                    className={inputCls}
+                    value={addrLine}
+                    onChange={(e) => setAddrLine(e.target.value)}
+                    placeholder="House / street"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-sm font-semibold">Delivery notes (optional)</span>
+                  <input
+                    className={inputCls}
+                    value={addrNotes}
+                    onChange={(e) => setAddrNotes(e.target.value)}
+                    placeholder="Gate code, landmark…"
+                  />
+                </label>
+                <button
+                  type="button"
+                  disabled={busy || addrLine.trim().length < 8}
+                  onClick={() =>
+                    void run(async () => {
+                      await customerApi.createAddress({
+                        label: addrLabel.trim() || undefined,
+                        area: addrArea.trim() || undefined,
+                        address_line_1: addrLine.trim(),
+                        delivery_instructions: addrNotes.trim() || undefined,
+                        is_default: addresses.length === 0,
+                      });
+                      setAddresses((await customerApi.addresses()).addresses);
+                      setAddrLabel('');
+                      setAddrArea('');
+                      setAddrLine('');
+                      setAddrNotes('');
+                    }, 'Address saved.')
+                  }
+                  className="rounded-md bg-your-orange px-5 py-3 text-sm font-bold uppercase text-white disabled:bg-gray-300"
+                >
+                  Save address
+                </button>
+              </div>
             </section>
 
             {message && <p className="text-sm font-semibold text-your-orange">{message}</p>}

@@ -27,7 +27,8 @@ dist-ssr
 .env
 .env.local
 .env.*.local
-
+.env.*
+!.env.example
 # Next.js / tooling
 .next/
 out/

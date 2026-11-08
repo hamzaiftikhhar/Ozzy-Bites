@@ -64,3 +64,25 @@ export function estimateDeliveryFeeMinor(subtotalMinor: number, store: ApiStore 
   const threshold = store.delivery.free_delivery_threshold_minor;
   return threshold !== null && subtotalMinor >= threshold ? 0 : store.delivery.fee_minor;
 }
+
+/** Tax estimate mirroring checkout-service (exclusive tax adds on; inclusive is display-only). */
+export function estimateTaxMinor(subtotalMinor: number, store: ApiStore | null): number {
+  if (!store || !store.tax.rate_bps) return 0;
+  const bps = store.tax.rate_bps;
+  if (store.tax.prices_include_tax) {
+    // Extract included tax for display; total stays subtotal + delivery.
+    return Math.round((subtotalMinor * bps) / (10000 + bps));
+  }
+  return Math.round((subtotalMinor * bps) / 10000);
+}
+
+export function estimateOrderTotalMinor(
+  subtotalMinor: number,
+  deliveryFeeMinor: number,
+  store: ApiStore | null,
+): number {
+  if (!store?.tax.prices_include_tax) {
+    return subtotalMinor + deliveryFeeMinor + estimateTaxMinor(subtotalMinor, store);
+  }
+  return subtotalMinor + deliveryFeeMinor;
+}

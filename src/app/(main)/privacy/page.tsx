@@ -25,23 +25,26 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg font-bold text-your-black">Where it is stored</h2>
             <p>
-              Order history, cart, and saved details are stored in your browser (localStorage) on
-              this device. When you send an order on WhatsApp, that message is shared with our
-              restaurant number so we can prepare your food.
+              Your account is verified with a one-time code sent on WhatsApp. After sign-in, your
+              profile, saved addresses, and order history are stored securely on our ordering
+              servers. Your cart and favorites stay in this browser until you place an order. We may
+              also share order details with our kitchen team (including via WhatsApp) so we can
+              prepare and deliver your food.
             </p>
           </section>
           <section>
             <h2 className="text-lg font-bold text-your-black">How we use it</h2>
             <p>
-              We use your details only to confirm orders, deliver food, and respond to questions. We
-              do not sell your personal information.
+              We use your details only to confirm orders, deliver food, verify your phone number,
+              and respond to questions. We do not sell your personal information.
             </p>
           </section>
           <section>
-            <h2 className="text-lg font-bold text-your-black">Clearing data</h2>
+            <h2 className="text-lg font-bold text-your-black">Your choices</h2>
             <p>
-              You can clear site data in your browser settings to remove saved cart, customer
-              details, and order history on this device.
+              Sign in to My Account to update your details, manage addresses, or delete your
+              account. You can also clear this browser’s cart and favorites in your browser
+              settings.
             </p>
           </section>
           <section>

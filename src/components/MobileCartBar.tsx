@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
-import { useOrder } from '@/context/OrderContext';
+import { useOrder, FULFILLMENT_LABELS } from '@/context/OrderContext';
 
 /** Sticky mobile cart CTA — premium floating bar */
 export default function MobileCartBar() {
@@ -29,7 +29,7 @@ export default function MobileCartBar() {
           </span>
           <span className="min-w-0 text-left leading-none">
             <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-white/80">
-              {fulfillment === 'delivery' ? 'Delivery' : 'Dine In'}
+              {FULFILLMENT_LABELS[fulfillment]}
             </span>
             <span className="mt-1 block text-sm font-bold uppercase tracking-wide">Your Bucket</span>
           </span>

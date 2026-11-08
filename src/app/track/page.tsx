@@ -5,12 +5,21 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { PackageSearch, RotateCcw } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { useAuth } from '@/context/AuthContext';
+import { useMenu } from '@/context/MenuContext';
 import { useOrder, STATUS_LABELS } from '@/context/OrderContext';
+import { formatMoney, type ApiOrder } from '@/lib/api';
+import PhoneLogin from '@/components/auth/PhoneLogin';
+import { LoadingSpinner } from '@/components/ui/loading-spinner';
+
+const FULFILLMENT_LABEL = { delivery: 'Delivery', pickup: 'Pickup', dine_in: 'Dine In' } as const;
 
 export default function TrackOrderPage() {
   const router = useRouter();
-  const { orders, getOrder } = useOrder();
+  const { status: authStatus } = useAuth();
+  const { orders, ordersStatus, refreshOrders } = useOrder();
   const { replaceCart } = useCart();
+  const { findItem, currencyScale } = useMenu();
   const [query, setQuery] = useState('');
   const [error, setError] = useState('');
 
@@ -18,16 +27,28 @@ export default function TrackOrderPage() {
     e.preventDefault();
     const id = query.trim().toUpperCase();
     if (!id) {
-      setError('Enter an order ID (e.g. OZ-1234)');
-      return;
-    }
-    const found = getOrder(id);
-    if (!found) {
-      setError('No order found with that ID on this device');
+      setError('Enter an order ID (e.g. OZ-7K3M9Q)');
       return;
     }
     setError('');
-    router.push(`/order/${found.id}`);
+    router.push(`/order/${encodeURIComponent(id)}`);
+  };
+
+  const reorder = (o: ApiOrder) => {
+    replaceCart(
+      o.items.map((i) => ({
+        id: i.options[0] ? `${i.menu_item_id}-${i.options[0].name}` : String(i.menu_item_id),
+        name: i.name,
+        price: i.unit_price_minor / 10 ** currencyScale,
+        unitPriceMinor: i.unit_price_minor,
+        image: findItem(i.menu_item_id)?.menu_img,
+        quantity: i.quantity,
+        menuItemId: i.menu_item_id,
+        optionIds: i.options.map((x) => x.id),
+      })),
+      true,
+    );
+    router.push('/menu');
   };
 
   return (
@@ -38,74 +59,81 @@ export default function TrackOrderPage() {
             <PackageSearch size={24} />
           </span>
           <div>
-            <h1 className="text-3xl font-bold text-your-black">Track Order</h1>
-            <p className="text-sm text-your-ink">Enter your order ID or pick a recent order</p>
+            <h1 className="text-3xl font-bold text-your-black">My Orders</h1>
+            <p className="text-sm text-your-ink">Track an order or reorder a favourite</p>
           </div>
         </div>
 
-        <form onSubmit={submit} className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="OZ-1234"
-            className="flex-1 rounded-lg border border-gray-200 px-4 py-3 font-semibold uppercase outline-none focus:border-your-orange"
-          />
-          <button
-            type="submit"
-            className="rounded-md bg-your-orange px-6 py-3 text-sm font-bold uppercase text-white hover:bg-your-red-dark"
-          >
-            Track
-          </button>
-        </form>
-        {error && <p className="mt-2 text-sm font-semibold text-your-orange">{error}</p>}
+        {authStatus === 'loading' && <LoadingSpinner />}
+        {authStatus === 'anonymous' && (
+          <div className="mt-8">
+            <PhoneLogin subtitle="Sign in with the number you ordered with to see your orders." />
+          </div>
+        )}
 
-        <div className="mt-10">
-          <h2 className="text-lg font-bold uppercase text-your-black">Recent orders</h2>
-          {orders.length === 0 ? (
-            <div className="mt-4 rounded-xl border border-dashed border-gray-200 p-8 text-center">
-              <p className="text-your-ink">No orders yet on this device.</p>
-              <Link
-                href="/menu"
-                className="mt-4 inline-flex rounded-md bg-your-orange px-5 py-3 text-sm font-bold uppercase text-white"
-              >
-                Start ordering
-              </Link>
-            </div>
-          ) : (
-            <ul className="mt-4 space-y-3">
-              {orders.map((o) => (
-                <li
-                  key={o.id}
-                  className="flex flex-col gap-3 rounded-xl border border-gray-100 p-4 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <Link href={`/order/${o.id}`} className="min-w-0 flex-1 hover:opacity-80">
-                    <p className="font-bold text-your-black">{o.id}</p>
-                    <p className="text-sm capitalize text-your-ink">
-                      {o.fulfillment} · {STATUS_LABELS[o.status]} · Rs. {o.total.toFixed(0)}
-                    </p>
-                    <p className="mt-0.5 text-xs text-your-ink">
-                      {new Date(o.createdAt).toLocaleString()}
-                    </p>
+        {authStatus === 'authenticated' && (
+          <>
+            <form onSubmit={submit} className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="OZ-7K3M9Q"
+                className="flex-1 rounded-lg border border-gray-200 px-4 py-3 font-semibold uppercase outline-none focus:border-your-orange"
+              />
+              <button type="submit" className="rounded-md bg-your-orange px-6 py-3 text-sm font-bold uppercase text-white hover:bg-your-red-dark">
+                Track
+              </button>
+            </form>
+            {error && <p className="mt-2 text-sm font-semibold text-your-orange">{error}</p>}
+
+            <div className="mt-10">
+              <div className="flex items-center justify-between">
+                <h2 className="text-lg font-bold uppercase text-your-black">Recent orders</h2>
+                <button type="button" onClick={() => void refreshOrders()} className="text-xs font-bold uppercase text-your-orange">
+                  Refresh
+                </button>
+              </div>
+              {ordersStatus === 'loading' && orders.length === 0 ? (
+                <LoadingSpinner />
+              ) : ordersStatus === 'error' ? (
+                <p className="mt-4 text-sm text-your-orange">Could not load your orders. Please try again.</p>
+              ) : orders.length === 0 ? (
+                <div className="mt-4 rounded-xl border border-dashed border-gray-200 p-8 text-center">
+                  <p className="text-your-ink">No orders yet.</p>
+                  <Link href="/menu" className="mt-4 inline-flex rounded-md bg-your-orange px-5 py-3 text-sm font-bold uppercase text-white">
+                    Start ordering
                   </Link>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      replaceCart(
-                        o.items.map((i) => ({ ...i })),
-                        true,
-                      );
-                      router.push('/menu');
-                    }}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-gray-200 px-3 py-2 text-xs font-bold uppercase hover:border-your-orange"
-                  >
-                    <RotateCcw size={14} />
-                    Reorder
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+                </div>
+              ) : (
+                <ul className="mt-4 space-y-3" data-testid="order-history">
+                  {orders.map((o) => (
+                    <li
+                      key={o.id}
+                      className="flex flex-col gap-3 rounded-xl border border-gray-100 p-4 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <Link href={`/order/${o.order_number}`} className="min-w-0 flex-1 hover:opacity-80">
+                        <p className="font-bold text-your-black">{o.order_number}</p>
+                        <p className="text-sm text-your-ink">
+                          {FULFILLMENT_LABEL[o.fulfillment_type]} · {STATUS_LABELS[o.status]} ·{' '}
+                          {formatMoney(o.total_minor, currencyScale)}
+                        </p>
+                        <p className="mt-0.5 text-xs text-your-ink">{new Date(o.created_at).toLocaleString()}</p>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => reorder(o)}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-md border border-gray-200 px-3 py-2 text-xs font-bold uppercase hover:border-your-orange"
+                      >
+                        <RotateCcw size={14} />
+                        Reorder
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

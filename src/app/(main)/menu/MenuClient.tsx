@@ -3,9 +3,11 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import MenuItemCard from '@/components/menu/MenuItemCard';
-import { Search, ChevronDown } from 'lucide-react';
-import { menuItems, MENU_CATEGORIES, getFromPrice } from '@/data/menuData';
+import { Search, ChevronDown, RefreshCw } from 'lucide-react';
+import { getFromPrice } from '@/data/menuData';
 import { useFavorites } from '@/context/FavoritesContext';
+import { useMenu } from '@/context/MenuContext';
+import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
 export default function MenuClient() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -17,21 +19,7 @@ export default function MenuClient() {
   const [activeChip, setActiveChip] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const { ids: favoriteIds } = useFavorites();
-
-  const categories = useMemo(() => {
-    if (!menuItems || menuItems.length === 0) return [];
-    const uniqueCategories = [...new Set(menuItems.map((item) => item.category))];
-    const categoryOrder = [...MENU_CATEGORIES];
-
-    return uniqueCategories.sort((a, b) => {
-      const aIndex = categoryOrder.indexOf(a as (typeof MENU_CATEGORIES)[number]);
-      const bIndex = categoryOrder.indexOf(b as (typeof MENU_CATEGORIES)[number]);
-      if (aIndex === -1 && bIndex === -1) return a.localeCompare(b);
-      if (aIndex === -1) return 1;
-      if (bIndex === -1) return -1;
-      return aIndex - bIndex;
-    });
-  }, []);
+  const { items: menuItems, categories, status, error, reload, store } = useMenu();
 
   const filteredMenuItems = useMemo(() => {
     let filtered = menuItems;
@@ -52,7 +40,7 @@ export default function MenuClient() {
     if (favoritesOnly) filtered = filtered.filter((item) => favoriteIds.includes(item.id));
 
     return filtered;
-  }, [searchTerm, dealsOnly, spicyOnly, under500Only, favoritesOnly, favoriteIds]);
+  }, [menuItems, searchTerm, dealsOnly, spicyOnly, under500Only, favoritesOnly, favoriteIds]);
 
   useEffect(() => {
     if (categories.length > 0 && openCategories.size === 0) {
@@ -76,9 +64,39 @@ export default function MenuClient() {
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  if (status === 'loading') {
+    return (
+      <div className="py-16" data-testid="menu-loading">
+        <LoadingSpinner />
+        <p className="mt-3 text-center text-sm text-your-ink">Loading menu…</p>
+      </div>
+    );
+  }
+
+  if (status === 'error') {
+    return (
+      <div className="py-16 text-center" data-testid="menu-error">
+        <p className="font-semibold text-your-black">We couldn&apos;t load the menu.</p>
+        <p className="mt-1 text-sm text-your-ink">{error}</p>
+        <button
+          type="button"
+          onClick={() => void reload()}
+          className="mt-4 inline-flex items-center gap-2 rounded-md bg-your-orange px-5 py-3 text-sm font-bold uppercase text-white"
+        >
+          <RefreshCw size={16} /> Try again
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="overflow-x-hidden bg-white pb-28 md:pb-8">
       <div className="mx-auto w-full max-w-[1200px]">
+        {store && !store.is_open && (
+          <p className="mb-4 rounded-lg bg-your-orange/10 px-4 py-3 text-sm font-semibold text-your-orange">
+            {store.closed_message || 'We are not taking online orders right now.'} You can still browse the menu.
+          </p>
+        )}
         {/* Sticky search + category chips on mobile */}
         <div className="sticky top-14 z-30 -mx-4 mb-4 border-b border-gray-100 bg-white/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:mb-8 md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
           <div className="relative mb-3">

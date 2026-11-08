@@ -4,7 +4,9 @@ import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
-import { useOrder } from '@/context/OrderContext';
+import { useOrder, FULFILLMENT_LABELS } from '@/context/OrderContext';
+import { useMenu } from '@/context/MenuContext';
+import { formatMoney } from '@/lib/api';
 import KfcStripes from '@/components/KfcStripes';
 import { PreparingFoodSketch } from '@/components/FoodSketches';
 
@@ -13,6 +15,8 @@ export default function CartDrawer() {
   const { items, isOpen, closeCart, updateQuantity, removeItem, subtotal, itemCount, clearCart } =
     useCart();
   const { fulfillment } = useOrder();
+  const { store, currencyScale } = useMenu();
+  const freeOver = store?.delivery.free_delivery_threshold_minor ?? null;
 
   if (!isOpen) return null;
 
@@ -33,7 +37,7 @@ export default function CartDrawer() {
                 Your Bucket <span className="text-your-orange">({itemCount})</span>
               </h2>
               <p className="mt-1 text-sm capitalize text-your-ink">
-                {fulfillment === 'delivery' ? 'Delivery' : 'Dine In'}
+                {FULFILLMENT_LABELS[fulfillment]}
               </p>
             </div>
             <button
@@ -101,6 +105,7 @@ export default function CartDrawer() {
                       <button
                         type="button"
                         className="px-2.5 py-1.5 hover:bg-gray-50"
+                        aria-label={`Decrease ${item.name}`}
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
                       >
                         <Minus size={14} />
@@ -109,6 +114,7 @@ export default function CartDrawer() {
                       <button
                         type="button"
                         className="px-2.5 py-1.5 hover:bg-gray-50"
+                        aria-label={`Increase ${item.name}`}
                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
                       >
                         <Plus size={14} />
@@ -129,7 +135,8 @@ export default function CartDrawer() {
             </div>
             {fulfillment === 'delivery' && (
               <p className="mb-3 text-xs text-your-ink">
-                Delivery fee calculated at checkout (free over Rs. 1500)
+                Delivery fee calculated at checkout
+                {freeOver !== null ? ` (free over ${formatMoney(freeOver, currencyScale)})` : ''}
               </p>
             )}
             <button

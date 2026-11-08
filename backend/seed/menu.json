@@ -1,0 +1,1581 @@
+{
+  "categories": [
+    {
+      "id": "deals",
+      "name": "Deals",
+      "description": null,
+      "display_order": 1,
+      "is_active": true
+    },
+    {
+      "id": "broast",
+      "name": "Broast",
+      "description": null,
+      "display_order": 2,
+      "is_active": true
+    },
+    {
+      "id": "starters",
+      "name": "Starters",
+      "description": null,
+      "display_order": 3,
+      "is_active": true
+    },
+    {
+      "id": "burgers",
+      "name": "Burgers",
+      "description": null,
+      "display_order": 4,
+      "is_active": true
+    },
+    {
+      "id": "platter",
+      "name": "Platter",
+      "description": null,
+      "display_order": 5,
+      "is_active": true
+    },
+    {
+      "id": "signature-pizza",
+      "name": "Signature Pizza",
+      "description": null,
+      "display_order": 6,
+      "is_active": true
+    },
+    {
+      "id": "elite-slice-pizza",
+      "name": "Elite Slice Pizza",
+      "description": null,
+      "display_order": 7,
+      "is_active": true
+    },
+    {
+      "id": "legendere-pizza",
+      "name": "Legendere Pizza",
+      "description": null,
+      "display_order": 8,
+      "is_active": true
+    },
+    {
+      "id": "special-pizza",
+      "name": "Special Pizza",
+      "description": null,
+      "display_order": 9,
+      "is_active": true
+    },
+    {
+      "id": "cheesy-and-crispy",
+      "name": "Cheesy & Crispy",
+      "description": null,
+      "display_order": 10,
+      "is_active": true
+    },
+    {
+      "id": "soft-drinks",
+      "name": "Soft Drinks",
+      "description": null,
+      "display_order": 11,
+      "is_active": true
+    },
+    {
+      "id": "ice-cream",
+      "name": "Ice Cream",
+      "description": null,
+      "display_order": 12,
+      "is_active": true
+    }
+  ],
+  "items": [
+    {
+      "id": 101,
+      "category_id": "deals",
+      "name": "Deal 1",
+      "description": "1 Blaze + 3 Wings + 1 Regular Drink.",
+      "price_minor": 61000,
+      "image_url": "/menu-food/burger.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": true,
+      "display_order": 1,
+      "options": []
+    },
+    {
+      "id": 102,
+      "category_id": "deals",
+      "name": "Deal 2",
+      "description": "1 Patty Burger + 2 Wings + 1 Regular Drink.",
+      "price_minor": 50000,
+      "image_url": "/menu-food/burger.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 2,
+      "options": []
+    },
+    {
+      "id": 103,
+      "category_id": "deals",
+      "name": "Deal 3",
+      "description": "5 Blaze burgers + 1.5 Ltr Drink.",
+      "price_minor": 199000,
+      "image_url": "/hero/burger.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": true,
+      "display_order": 3,
+      "options": []
+    },
+    {
+      "id": 104,
+      "category_id": "deals",
+      "name": "Deal 4",
+      "description": "1 Behari Kabab Large + 1 Legends Pizza Large + 1.5 Ltr Drink.",
+      "price_minor": 359000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 4,
+      "options": []
+    },
+    {
+      "id": 105,
+      "category_id": "deals",
+      "name": "Deal 5",
+      "description": "1 Crown Crust Medium + 1 Legends Pizza Medium + 1.5 Ltr Drink.",
+      "price_minor": 249000,
+      "image_url": "/hero/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 5,
+      "options": []
+    },
+    {
+      "id": 106,
+      "category_id": "deals",
+      "name": "Deal 6",
+      "description": "1 Special Platter + 1 Behari Kabab Large + 1 Pasta Full + 1.5 Ltr Drink.",
+      "price_minor": 385000,
+      "image_url": "/menu-food/platter.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 6,
+      "options": []
+    },
+    {
+      "id": 110,
+      "category_id": "broast",
+      "name": "Ozzy Injected Broast",
+      "description": "Juicy injected broast with bun, fries and garlic dip.",
+      "price_minor": 84000,
+      "image_url": "/menu-food/fried-chicken.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 7,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Quarter",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Half",
+          "price_delta_minor": 61000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Full",
+          "price_delta_minor": 165000,
+          "is_required": true,
+          "display_order": 3
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "category_id": "broast",
+      "name": "Garlic Dip",
+      "description": "Extra garlic dip.",
+      "price_minor": 12000,
+      "image_url": "/menu-food/fries.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 8,
+      "options": []
+    },
+    {
+      "id": 112,
+      "category_id": "broast",
+      "name": "Fiery Dip",
+      "description": "Extra fiery dip.",
+      "price_minor": 12000,
+      "image_url": "/menu-food/fries.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": true,
+      "display_order": 9,
+      "options": []
+    },
+    {
+      "id": 1,
+      "category_id": "starters",
+      "name": "Ozzy Sandwich",
+      "description": "Black pepper chicken with fresh tomatoes, cucumbers, sweet corn, lettuce, and our special garlic aioli.",
+      "price_minor": 79000,
+      "image_url": "/menu-food/sandwich.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 10,
+      "options": []
+    },
+    {
+      "id": 2,
+      "category_id": "starters",
+      "name": "Calzone Chunks",
+      "description": "4 pcs stuffed calzone chunks served with sauce and fries.",
+      "price_minor": 99000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 11,
+      "options": []
+    },
+    {
+      "id": 3,
+      "category_id": "starters",
+      "name": "Hot Wings",
+      "description": "Chicken wings marinated in special sauce.",
+      "price_minor": 39000,
+      "image_url": "/menu-food/wings.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": true,
+      "display_order": 12,
+      "options": [
+        {
+          "group": "Size",
+          "name": "5 pcs",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "10 pcs",
+          "price_delta_minor": 36000,
+          "is_required": true,
+          "display_order": 2
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "category_id": "starters",
+      "name": "Flaming Wings",
+      "description": "Fresh oven-baked wings tossed in hot peri sauce.",
+      "price_minor": 39000,
+      "image_url": "/hero/wings.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": true,
+      "display_order": 13,
+      "options": [
+        {
+          "group": "Size",
+          "name": "5 pcs",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "10 pcs",
+          "price_delta_minor": 36000,
+          "is_required": true,
+          "display_order": 2
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "category_id": "starters",
+      "name": "Arabic Roll",
+      "description": "Explore delicious Arabic roll.",
+      "price_minor": 44000,
+      "image_url": "/menu-food/sandwich.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 14,
+      "options": []
+    },
+    {
+      "id": 6,
+      "category_id": "starters",
+      "name": "Fried Chicken",
+      "description": "Tender and juicy chicken coated with crispy coating.",
+      "price_minor": 29000,
+      "image_url": "/menu-food/fried-chicken.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 15,
+      "options": [
+        {
+          "group": "Size",
+          "name": "1 pc",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "3 pcs",
+          "price_delta_minor": 55000,
+          "is_required": true,
+          "display_order": 2
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "category_id": "starters",
+      "name": "Spin Roll",
+      "description": "BBQ Roll or Behari Roll — 4 pcs half cut.",
+      "price_minor": 63000,
+      "image_url": "/menu-food/carousel-2.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 16,
+      "options": []
+    },
+    {
+      "id": 8,
+      "category_id": "starters",
+      "name": "Hot Shots",
+      "description": "Crispy hot shots — perfect for sharing.",
+      "price_minor": 45000,
+      "image_url": "/menu-food/nuggets.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": true,
+      "display_order": 17,
+      "options": []
+    },
+    {
+      "id": 9,
+      "category_id": "starters",
+      "name": "Chicken Nuggets",
+      "description": "Golden crispy chicken nuggets — 5 pcs.",
+      "price_minor": 26000,
+      "image_url": "/menu-food/nuggets.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 18,
+      "options": []
+    },
+    {
+      "id": 10,
+      "category_id": "starters",
+      "name": "Arabian Nuggets",
+      "description": "Arabian-style nuggets — 5 pcs.",
+      "price_minor": 31000,
+      "image_url": "/menu-food/nuggets.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 19,
+      "options": []
+    },
+    {
+      "id": 11,
+      "category_id": "starters",
+      "name": "Ozzy Cheese Stick",
+      "description": "Cheese, chicken, special sauce and olive.",
+      "price_minor": 69000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 20,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 50000,
+          "is_required": true,
+          "display_order": 2
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "category_id": "burgers",
+      "name": "Patty Burger",
+      "description": "Classic patty burger made fresh.",
+      "price_minor": 34000,
+      "image_url": "/menu-food/burger.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 21,
+      "options": []
+    },
+    {
+      "id": 21,
+      "category_id": "burgers",
+      "name": "Chicken Spice",
+      "description": "Spiced chicken burger with bold flavor.",
+      "price_minor": 31000,
+      "image_url": "/hero/burger.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": true,
+      "display_order": 22,
+      "options": []
+    },
+    {
+      "id": 22,
+      "category_id": "burgers",
+      "name": "Blaze",
+      "description": "Fiery blaze burger for spice lovers.",
+      "price_minor": 39000,
+      "image_url": "/menu-food/burger.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": true,
+      "display_order": 23,
+      "options": []
+    },
+    {
+      "id": 23,
+      "category_id": "burgers",
+      "name": "Mighty Thunder",
+      "description": "Big flavor thunder burger — bold and filling.",
+      "price_minor": 59000,
+      "image_url": "/hero/burger.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 24,
+      "options": []
+    },
+    {
+      "id": 24,
+      "category_id": "burgers",
+      "name": "Ozzy Special Burger",
+      "description": "Zinger fillet, special sauce and lettuce.",
+      "price_minor": 41000,
+      "image_url": "/menu-food/burger.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 25,
+      "options": []
+    },
+    {
+      "id": 25,
+      "category_id": "burgers",
+      "name": "Cheese Slice",
+      "description": "Extra cheese slice add-on.",
+      "price_minor": 6000,
+      "image_url": "/menu-food/burger.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 26,
+      "options": []
+    },
+    {
+      "id": 30,
+      "category_id": "platter",
+      "name": "Special Platter 1",
+      "description": "4 pcs Behari rolls + 6 pcs wings served with fries and dip sauce.",
+      "price_minor": 115000,
+      "image_url": "/menu-food/platter.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 27,
+      "options": []
+    },
+    {
+      "id": 31,
+      "category_id": "platter",
+      "name": "Ozzy Platter",
+      "description": "8 pcs spin rolls served with fries and dip sauce.",
+      "price_minor": 120000,
+      "image_url": "/menu-food/carousel-1.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 28,
+      "options": []
+    },
+    {
+      "id": 40,
+      "category_id": "signature-pizza",
+      "name": "Crown Crust",
+      "description": "Special sauce, cheese, grilled chicken, capsicum, onions, olives and corn.",
+      "price_minor": 139000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 29,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 60000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 150000,
+          "is_required": true,
+          "display_order": 3
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "category_id": "signature-pizza",
+      "name": "Stuff Crust",
+      "description": "Special sauce, kabab, chicken tikka, olives, capsicum and mushroom.",
+      "price_minor": 144000,
+      "image_url": "/hero/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 30,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 85000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 165000,
+          "is_required": true,
+          "display_order": 3
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "category_id": "signature-pizza",
+      "name": "Behari Kabab",
+      "description": "Cheese, onion, capsicum, mushroom, olives and Behari kabab topping.",
+      "price_minor": 135000,
+      "image_url": "/menu-food/carousel-3.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 31,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 60000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 154000,
+          "is_required": true,
+          "display_order": 3
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "category_id": "signature-pizza",
+      "name": "Grill Bite",
+      "description": "More chicken, more taste, more fun.",
+      "price_minor": 145000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 32,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 60000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 154000,
+          "is_required": true,
+          "display_order": 3
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "category_id": "elite-slice-pizza",
+      "name": "Mushroom Lover",
+      "description": "Cheese mix, onion, pizza sauce and savory mushroom.",
+      "price_minor": 65000,
+      "image_url": "/menu-food/carousel-4.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 33,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 64000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 110000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 204000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "category_id": "elite-slice-pizza",
+      "name": "Chicken Supreme",
+      "description": "Chicken tikka, fajita, onion, capsicum, mushroom, pizza sauce, black olive and cheese mix.",
+      "price_minor": 65000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 34,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 64000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 110000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 204000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "category_id": "elite-slice-pizza",
+      "name": "Crispy Special",
+      "description": "Smoky chicken tikka, fajita, onion, capsicum, mushroom, pizza sauce, black olive and cheese mix.",
+      "price_minor": 65000,
+      "image_url": "/hero/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 35,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 64000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 110000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 204000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "category_id": "elite-slice-pizza",
+      "name": "Hot n Spicy",
+      "description": "Spicy base, jalapenos, red pepper flakes, spicy meats, mozzarella and cheddar.",
+      "price_minor": 65000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": true,
+      "display_order": 36,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 64000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 110000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 204000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "category_id": "legendere-pizza",
+      "name": "Tikka",
+      "description": "Tikka chicken, mozzarella, onions, bell peppers, olives and tikka sauce.",
+      "price_minor": 59000,
+      "image_url": "/menu-food/carousel-3.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 37,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 50000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 106000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 186000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "category_id": "legendere-pizza",
+      "name": "Fajita",
+      "description": "Fajita chicken, mozzarella, fire-grilled peppers, caramelized onions and creamy fajita sauce.",
+      "price_minor": 59000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 38,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 50000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 106000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 186000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "category_id": "legendere-pizza",
+      "name": "Chicken Tandoori",
+      "description": "Tandoori-spiced chicken, mozzarella, onions, bell peppers, tomato sauce and coriander.",
+      "price_minor": 59000,
+      "image_url": "/hero/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 39,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 50000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 106000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 186000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "category_id": "legendere-pizza",
+      "name": "Cheese Lover",
+      "description": "Mozzarella, cheddar and parmesan with cream cheese sauce.",
+      "price_minor": 59000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 40,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 50000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 106000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 186000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "category_id": "legendere-pizza",
+      "name": "Veggie Lover",
+      "description": "Loaded vegetable pizza with fresh toppings.",
+      "price_minor": 59000,
+      "image_url": "/menu-food/carousel-4.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 41,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 50000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 106000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 186000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "category_id": "legendere-pizza",
+      "name": "Pepperoni Lover",
+      "description": "Spicy pepperoni, mozzarella, tomato sauce, oregano and olive oil.",
+      "price_minor": 59000,
+      "image_url": "/hero/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 42,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 50000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 106000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "XL",
+          "price_delta_minor": 186000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "category_id": "legendere-pizza",
+      "name": "Extra Topping",
+      "description": "Add an extra topping to your pizza.",
+      "price_minor": 8000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 43,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 7000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 12000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "Party",
+          "price_delta_minor": 17000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "category_id": "special-pizza",
+      "name": "Ozzy Square",
+      "description": "Chicken, cheese, onion, capsicum, pepperoni, mushroom, jalapeno, sausages and special sauce.",
+      "price_minor": 71000,
+      "image_url": "/hero/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 44,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Medium",
+          "price_delta_minor": 73000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 168000,
+          "is_required": true,
+          "display_order": 3
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "category_id": "special-pizza",
+      "name": "Ozzy Slice",
+      "description": "Individual loaded slice with chicken, cheese and special toppings.",
+      "price_minor": 85000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 45,
+      "options": []
+    },
+    {
+      "id": 80,
+      "category_id": "cheesy-and-crispy",
+      "name": "Crispy Chicken Strip",
+      "description": "Crispy chicken strips — golden and juicy.",
+      "price_minor": 49500,
+      "image_url": "/menu-food/fried-chicken.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 46,
+      "options": [
+        {
+          "group": "Size",
+          "name": "4 pcs",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "8 pcs",
+          "price_delta_minor": 44000,
+          "is_required": true,
+          "display_order": 2
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "category_id": "cheesy-and-crispy",
+      "name": "Crunchy Chicken Pasta",
+      "description": "Crispy chicken strips, penne, creamy garlic sauce, parmesan and herbs.",
+      "price_minor": 55000,
+      "image_url": "/menu-food/pasta.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 47,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Half",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Full",
+          "price_delta_minor": 35000,
+          "is_required": true,
+          "display_order": 2
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "category_id": "cheesy-and-crispy",
+      "name": "BBQ Pasta",
+      "description": "Grilled chicken, penne, smoky BBQ sauce, bell peppers, onions and mozzarella.",
+      "price_minor": 58000,
+      "image_url": "/menu-food/pasta.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 48,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Half",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Full",
+          "price_delta_minor": 32000,
+          "is_required": true,
+          "display_order": 2
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "category_id": "cheesy-and-crispy",
+      "name": "Fettuccine Alfredo Pasta",
+      "description": "Silky Alfredo cream sauce, fettuccine, aged parmesan, garlic and parsley.",
+      "price_minor": 60000,
+      "image_url": "/menu-food/pasta.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 49,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Half",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Full",
+          "price_delta_minor": 35000,
+          "is_required": true,
+          "display_order": 2
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "category_id": "cheesy-and-crispy",
+      "name": "Pizza Stacker",
+      "description": "Delicious sauce, crispy chicken and pizza crust stacked.",
+      "price_minor": 99000,
+      "image_url": "/menu-food/pizza.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": false,
+      "is_spicy": false,
+      "display_order": 50,
+      "options": []
+    },
+    {
+      "id": 85,
+      "category_id": "cheesy-and-crispy",
+      "name": "Loaded Fries",
+      "description": "Crispy fries, melted cheese, jalapenos, herbs and drizzled sauce.",
+      "price_minor": 69000,
+      "image_url": "/menu-food/fries.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 51,
+      "options": []
+    },
+    {
+      "id": 86,
+      "category_id": "cheesy-and-crispy",
+      "name": "Regular Fries",
+      "description": "Classic crispy fries.",
+      "price_minor": 22000,
+      "image_url": "/hero/fries.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 52,
+      "options": [
+        {
+          "group": "Size",
+          "name": "Small",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "Large",
+          "price_delta_minor": 13000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "Full",
+          "price_delta_minor": 23000,
+          "is_required": true,
+          "display_order": 3
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "category_id": "soft-drinks",
+      "name": "Soft Drink Regular",
+      "description": "Chilled soft drink.",
+      "price_minor": 6000,
+      "image_url": "/Menu_Images/coca-cola.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 53,
+      "options": []
+    },
+    {
+      "id": 91,
+      "category_id": "soft-drinks",
+      "name": "Soft Drink 350ml",
+      "description": "350ml soft drink.",
+      "price_minor": 8000,
+      "image_url": "/Menu_Images/sprite.webp",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 54,
+      "options": []
+    },
+    {
+      "id": 92,
+      "category_id": "soft-drinks",
+      "name": "Soft Drink Can",
+      "description": "Soft drink can.",
+      "price_minor": 13000,
+      "image_url": "/Menu_Images/thums-up.jpeg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 55,
+      "options": []
+    },
+    {
+      "id": 93,
+      "category_id": "soft-drinks",
+      "name": "Soft Drink 500ml",
+      "description": "500ml soft drink.",
+      "price_minor": 13000,
+      "image_url": "/Menu_Images/coca-cola.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 56,
+      "options": []
+    },
+    {
+      "id": 94,
+      "category_id": "soft-drinks",
+      "name": "Soft Drink 1.5 Liter",
+      "description": "1.5 liter soft drink.",
+      "price_minor": 22000,
+      "image_url": "/Menu_Images/sprite.webp",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 57,
+      "options": []
+    },
+    {
+      "id": 95,
+      "category_id": "soft-drinks",
+      "name": "Sting",
+      "description": "Energy drink.",
+      "price_minor": 7000,
+      "image_url": "/Menu_Images/frooti.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 58,
+      "options": []
+    },
+    {
+      "id": 96,
+      "category_id": "soft-drinks",
+      "name": "Small Water",
+      "description": "Bottled water.",
+      "price_minor": 6000,
+      "image_url": "/Menu_Images/limca.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 59,
+      "options": []
+    },
+    {
+      "id": 97,
+      "category_id": "soft-drinks",
+      "name": "Large Water",
+      "description": "Large bottled water.",
+      "price_minor": 10000,
+      "image_url": "/Menu_Images/limca.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 60,
+      "options": []
+    },
+    {
+      "id": 98,
+      "category_id": "soft-drinks",
+      "name": "Mint Margarita",
+      "description": "Refreshing mint margarita.",
+      "price_minor": 20000,
+      "image_url": "/Menu_Images/limca.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 61,
+      "options": []
+    },
+    {
+      "id": 120,
+      "category_id": "ice-cream",
+      "name": "Ice Cream",
+      "description": "Creamy scoops — pick your size.",
+      "price_minor": 20000,
+      "image_url": "/menu-food/icecream.jpg",
+      "is_available": true,
+      "is_active": true,
+      "is_vegetarian": true,
+      "is_spicy": false,
+      "display_order": 62,
+      "options": [
+        {
+          "group": "Size",
+          "name": "2 Scoops",
+          "price_delta_minor": 0,
+          "is_required": true,
+          "display_order": 1
+        },
+        {
+          "group": "Size",
+          "name": "3 Scoops",
+          "price_delta_minor": 10000,
+          "is_required": true,
+          "display_order": 2
+        },
+        {
+          "group": "Size",
+          "name": "4 Scoops",
+          "price_delta_minor": 20000,
+          "is_required": true,
+          "display_order": 3
+        },
+        {
+          "group": "Size",
+          "name": "Jumbo Treat",
+          "price_delta_minor": 25000,
+          "is_required": true,
+          "display_order": 4
+        }
+      ]
+    }
+  ],
+  "deactivate_missing": true
+}

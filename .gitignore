@@ -34,3 +34,7 @@ out/
 
 .cursor/
 mcp.json
+
+# Playwright
+test-results/
+playwright-report/

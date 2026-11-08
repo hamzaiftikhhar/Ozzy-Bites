@@ -5,6 +5,7 @@ import { Heart, Minus, Plus, X } from 'lucide-react';
 import { MenuItem, formatRs, getFromPrice } from '@/data/menuData';
 import { useCart } from '@/context/CartContext';
 import { useFavorites } from '@/context/FavoritesContext';
+import { useMenu } from '@/context/MenuContext';
 
 interface MenuItemCardProps {
   item: MenuItem;
@@ -16,6 +17,7 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
   const [qty, setQty] = useState(1);
   const [variantIndex, setVariantIndex] = useState(0);
   const { addItem } = useCart();
+  const { currencyScale } = useMenu();
   const { isFavorite, toggleFavorite } = useFavorites();
   const favorited = isFavorite(item.id);
 
@@ -42,7 +44,18 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
     const variantLabel = selectedVariant?.label;
     const cartId = variantLabel ? `${item.id}-${variantLabel}` : String(item.id);
     const displayName = variantLabel ? `${item.name} (${variantLabel})` : item.name;
-    addItem({ id: cartId, name: displayName, price: unitPrice, image: imageUrl }, qty);
+    addItem(
+      {
+        id: cartId,
+        name: displayName,
+        price: unitPrice,
+        image: imageUrl,
+        menuItemId: item.id,
+        optionIds: selectedVariant?.optionId ? [selectedVariant.optionId] : [],
+        unitPriceMinor: Math.round(unitPrice * 10 ** currencyScale),
+      },
+      qty,
+    );
     setIsModalOpen(false);
     setQty(1);
   };

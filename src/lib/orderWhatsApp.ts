@@ -1,56 +1,55 @@
 import { siteConfig } from '@/config/site';
-import type { PlacedOrder } from '@/context/OrderContext';
+import { PAYMENT_LABELS } from '@/config/ordering';
+import { formatMoney, type ApiOrder } from '@/lib/api';
 
-const PAYMENT_LABEL: Record<PlacedOrder['payment'], string> = {
-  cash: 'Cash',
-  jazzcash: 'JazzCash',
-  easypaisa: 'EasyPaisa',
-  card: 'Card',
+const FULFILLMENT: Record<ApiOrder['fulfillment_type'], string> = {
+  delivery: 'Delivery',
+  pickup: 'Pickup',
+  dine_in: 'Dine In',
 };
 
-export function formatOrderMessage(order: PlacedOrder): string {
+/** WhatsApp message to the kitchen, built only from the server-confirmed order. */
+export function formatOrderMessage(order: ApiOrder, scale = 2): string {
   const lines: string[] = [
     `*New order — ${siteConfig.businessName}*`,
-    `Order ID: *${order.id}*`,
-    `Type: ${order.fulfillment === 'delivery' ? 'Delivery' : 'Dine In'}`,
+    `Order ID: *${order.order_number}*`,
+    `Type: ${FULFILLMENT[order.fulfillment_type]}`,
     '',
     '*Items*',
   ];
-
   for (const item of order.items) {
-    lines.push(`• ${item.quantity}× ${item.name} — Rs. ${(item.price * item.quantity).toFixed(0)}`);
+    lines.push(`• ${item.quantity}× ${item.name} — ${formatMoney(item.line_total_minor, scale)}`);
   }
-
   lines.push(
     '',
-    `Subtotal: Rs. ${order.subtotal.toFixed(0)}`,
-    `Delivery: ${order.deliveryFee === 0 ? 'FREE' : `Rs. ${order.deliveryFee}`}`,
-    `*Total: Rs. ${order.total.toFixed(0)}*`,
-    `Payment: ${PAYMENT_LABEL[order.payment] || order.payment}`,
+    `Subtotal: ${formatMoney(order.subtotal_minor, scale)}`,
+    ...(order.fulfillment_type === 'delivery'
+      ? [`Delivery: ${order.delivery_fee_minor === 0 ? 'FREE' : formatMoney(order.delivery_fee_minor, scale)}`]
+      : []),
+    ...(order.tax_minor > 0 ? [`Tax: ${formatMoney(order.tax_minor, scale)}`] : []),
+    `*Total: ${formatMoney(order.total_minor, scale)}*`,
+    `Payment: ${PAYMENT_LABELS[order.payment_method] ?? order.payment_method} (unpaid)`,
     '',
     '*Customer*',
-    `Name: ${order.customer.name}`,
-    `Phone: ${order.customer.phone}`,
+    `Name: ${order.customer.name ?? ''}`,
+    `Phone: ${order.customer.phone_number ?? ''}`,
   );
-
-  if (order.customer.email) lines.push(`Email: ${order.customer.email}`);
-  if (order.fulfillment === 'delivery') {
-    if (order.customer.area) lines.push(`Area: ${order.customer.area}`);
-    lines.push(`Address: ${order.customer.address}`);
+  const a = order.delivery_address;
+  if (order.fulfillment_type === 'delivery' && a) {
+    if (a.area) lines.push(`Area: ${a.area}`);
+    lines.push(`Address: ${[a.address_line_1, a.address_line_2, a.city].filter(Boolean).join(', ')}`);
+    if (a.delivery_instructions) lines.push(`Instructions: ${a.delivery_instructions}`);
   }
-  if (order.customer.allergies) lines.push(`Allergies: ${order.customer.allergies}`);
-  if (order.customer.notes) lines.push(`Notes: ${order.customer.notes}`);
-
+  if (order.allergy_notes) lines.push(`Allergies: ${order.allergy_notes}`);
+  if (order.notes) lines.push(`Notes: ${order.notes}`);
   lines.push('', 'Please confirm. Thanks!');
   return lines.join('\n');
 }
 
-export function getOrderWhatsAppUrl(order: PlacedOrder): string {
-  const text = encodeURIComponent(formatOrderMessage(order));
-  return `https://wa.me/${siteConfig.whatsappDigits}?text=${text}`;
+export function getOrderWhatsAppUrl(order: ApiOrder): string {
+  return `https://wa.me/${siteConfig.whatsappDigits}?text=${encodeURIComponent(formatOrderMessage(order))}`;
 }
 
-export function openOrderWhatsApp(order: PlacedOrder) {
-  const url = getOrderWhatsAppUrl(order);
-  window.open(url, '_blank', 'noopener,noreferrer');
+export function openOrderWhatsApp(order: ApiOrder) {
+  window.open(getOrderWhatsAppUrl(order), '_blank', 'noopener,noreferrer');
 }

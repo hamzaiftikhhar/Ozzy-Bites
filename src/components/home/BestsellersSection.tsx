@@ -1,14 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { menuItems } from '@/data/menuData';
 import MenuItemCard from '@/components/menu/MenuItemCard';
+import { useMenu } from '@/context/MenuContext';
 
-const featured = [24, 3, 110, 40, 101, 22]
-  .map((id) => menuItems.find((i) => i.id === id))
-  .filter(Boolean);
+const FEATURED_IDS = [24, 3, 110, 40, 101, 22];
 
 export default function BestsellersSection() {
+  const { findItem, status } = useMenu();
+  const featured = FEATURED_IDS.map((id) => findItem(id)).filter(Boolean);
+  if (status !== 'ready' || featured.length === 0) return null;
+
   return (
     <section className="bg-white py-10 md:py-16">
       <div className="mx-auto max-w-[1100px] px-4 md:px-6">

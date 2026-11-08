@@ -10,6 +10,7 @@ export default [
       'public',
       '.next',
       'out',
+      'backend',
       // add any other patterns you previously had in .eslintignore
     ],
   },

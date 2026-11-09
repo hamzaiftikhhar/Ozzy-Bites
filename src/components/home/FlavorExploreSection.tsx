@@ -19,7 +19,7 @@ const CATEGORIES = [
     id: 'Broast',
     label: 'Broast',
     tagline: 'Crispy & juicy',
-    image: '/hero/wings.jpg',
+    image: '/menu-food/injected-broast-hq.jpg',
   },
   {
     id: 'Starters',
@@ -43,7 +43,7 @@ const CATEGORIES = [
     id: 'Soft Drinks',
     label: 'Drinks',
     tagline: 'Ice-cold finish',
-    image: '/Menu_Images/coca-cola.jpg',
+    image: '/menu-food/soft-drinks-lineup.jpg',
   },
 ] as const;
 

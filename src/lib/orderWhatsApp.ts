@@ -40,7 +40,6 @@ export function formatOrderMessage(order: ApiOrder, scale = 2): string {
     lines.push(`Address: ${[a.address_line_1, a.address_line_2, a.city].filter(Boolean).join(', ')}`);
     if (a.delivery_instructions) lines.push(`Instructions: ${a.delivery_instructions}`);
   }
-  if (order.allergy_notes) lines.push(`Allergies: ${order.allergy_notes}`);
   if (order.notes) lines.push(`Notes: ${order.notes}`);
   lines.push('', 'Please confirm. Thanks!');
   return lines.join('\n');

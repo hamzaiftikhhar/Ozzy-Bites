@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { MenuItem } from '@/data/menuData';
+import { resolvePosMedia } from '@/data/posMediaRegistry';
 import { ApiError, fromMinor, menuApi, type ApiMenu, type ApiStore } from '@/lib/api';
 
 type MenuStatus = 'loading' | 'ready' | 'error';
@@ -25,7 +26,7 @@ const MenuContext = createContext<MenuContextValue | null>(null);
 export function toMenuItems(menu: ApiMenu): MenuItem[] {
   const scale = menu.currency_scale;
   return menu.categories.flatMap((cat) =>
-    cat.items.map((i) => {
+    cat.items.flatMap((i) => {
       // The current UI supports one required choice group (sizes). Other groups are
       // ignored by the UI (none exist in the seeded menu).
       const sizes = i.options.find((g) => g.required) ?? null;
@@ -35,20 +36,31 @@ export function toMenuItems(menu: ApiMenu): MenuItem[] {
         optionId: c.id,
       }));
       const major = fromMinor(i.price_minor, scale);
-      return {
-        id: i.id,
-        name: i.name,
-        description: i.description,
-        price: String(major),
-        priceLabel: variants?.length ? undefined : `Rs. ${major}`,
-        variants: variants?.length ? variants : undefined,
-        isvegetarian: i.is_vegetarian,
-        isspicy: i.is_spicy,
-        category: cat.name,
-        menu_img: i.image_url ?? undefined,
-        sold_out: !i.available,
-        priceMinor: i.price_minor,
-      } satisfies MenuItem;
+      // Prefer POS-id media map when seeded image is missing or when we have a bridge.
+      const media = resolvePosMedia({
+        websiteMenuItemId: i.id,
+        categoryName: cat.name,
+        fallbackImage: i.image_url,
+      });
+      if (media.hide) return [];
+      return [
+        {
+          id: i.id,
+          name: i.name,
+          description: i.description,
+          price: String(major),
+          priceLabel: variants?.length ? undefined : `Rs. ${major}`,
+          variants: variants?.length ? variants : undefined,
+          isvegetarian: i.is_vegetarian,
+          isspicy: i.is_spicy,
+          category: cat.name,
+          menu_img: media.image,
+          sold_out: !i.available,
+          priceMinor: i.price_minor,
+          posProductId: media.kind === 'product' ? media.posId : undefined,
+          posDealId: media.kind === 'deal' ? media.posId : undefined,
+        } satisfies MenuItem,
+      ];
     }),
   );
 }

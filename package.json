@@ -13,7 +13,15 @@
     "api:setup": "npm --prefix backend run setup:local",
     "api:dev": "npm --prefix backend run dev",
     "test:api": "npm --prefix backend test",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "mock-pos:orders": "node backend/mock-pos/server.mjs",
+    "mock-pos:catalog": "node backend/mock-pos/cli.mjs catalog",
+    "mock-pos:update": "node backend/mock-pos/cli.mjs update",
+    "mock-pos:sync": "node backend/mock-pos/cli.mjs sync",
+    "mock-pos:reset": "node backend/mock-pos/cli.mjs reset",
+    "mock-pos:status": "node backend/mock-pos/cli.mjs status",
+    "mock-pos:test": "node backend/mock-pos/cli.mjs test",
+    "mock-pos:help": "node backend/mock-pos/cli.mjs help"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.14",

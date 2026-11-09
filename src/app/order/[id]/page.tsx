@@ -251,12 +251,11 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
               <span data-testid="order-total">{money(order.total_minor)}</span>
             </div>
           </div>
-          {(order.allergy_notes || order.notes) && (
+          {order.notes ? (
             <div className="mt-3 border-t border-gray-100 pt-3 text-sm text-your-ink">
-              {order.allergy_notes ? <p>Allergies: {order.allergy_notes}</p> : null}
-              {order.notes ? <p>Notes: {order.notes}</p> : null}
+              <p>Notes: {order.notes}</p>
             </div>
-          )}
+          ) : null}
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">

@@ -32,6 +32,14 @@
     "test:watch": "node scripts/vitest.mjs",
     "check:prod-config": "node scripts/check-prod-config.mjs",
     "deploy": "echo \"Run: npx wrangler deploy --env production (see docs/SETUP.md)\"",
-    "wrangler": "node scripts/wrangler.mjs"
+    "wrangler": "node scripts/wrangler.mjs",
+    "mock-pos:orders": "node mock-pos/server.mjs",
+    "mock-pos:catalog": "node mock-pos/cli.mjs catalog",
+    "mock-pos:update": "node mock-pos/cli.mjs update",
+    "mock-pos:sync": "node mock-pos/cli.mjs sync",
+    "mock-pos:reset": "node mock-pos/cli.mjs reset",
+    "mock-pos:status": "node mock-pos/cli.mjs status",
+    "mock-pos:test": "node mock-pos/cli.mjs test",
+    "mock-pos:help": "node mock-pos/cli.mjs help"
   }
 }

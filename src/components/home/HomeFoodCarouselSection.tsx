@@ -8,7 +8,7 @@ const MEDIA = [
   { src: '/hero/burger.jpg', alt: 'Ozzy Bites burger' },
   { src: '/hero/pizza.jpg', alt: 'Ozzy Bites pizza' },
   { src: '/hero/wings.jpg', alt: 'Ozzy Bites wings' },
-  { src: '/hero/wings.jpg', alt: 'Ozzy Bites broast' },
+  { src: '/menu-food/injected-broast-hq.jpg', alt: 'Ozzy Bites injected broast' },
   { src: '/hero/fries.jpg', alt: 'Ozzy Bites fries' },
 ] as const;
 
@@ -53,4 +53,4 @@ export default function HomeFoodCarouselSection() {
       </div>
     </section>
   );
-}
+} 

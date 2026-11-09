@@ -17,7 +17,7 @@ const REASONS = [
   {
     title: 'Delivered hot',
     desc: 'KRK delivery with clear fees. Track your order after checkout.',
-    image: '/hero/wings.jpg',
+    image: '/menu-food/injected-broast-hq.jpg',
     href: '/menu?category=Broast',
   },
   {

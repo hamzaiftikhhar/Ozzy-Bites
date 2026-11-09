@@ -1,17 +1,17 @@
 'use client';
 
-const ITEMS = ['PIZZA', 'BURGER', 'BROAST', 'WINGS', 'DEALS', 'FRIES'] as const;
+const ITEMS = ['Burger', 'Broast', 'Wings', 'Deals', 'Fries', 'Pizza'] as const;
 
 export default function FoodMarquee() {
   const row = (
     <>
       {ITEMS.map((word) => (
-        <span key={word} className="inline-flex items-center whitespace-nowrap px-4 md:px-8">
-          <span className="font-display text-5xl tracking-wide text-[#C8C8C8] dark:text-zinc-700 md:text-7xl lg:text-8xl">
+        <span key={word} className="inline-flex items-center whitespace-nowrap px-5 md:px-8">
+          <span className="text-sm font-bold uppercase tracking-[0.28em] text-zinc-500 dark:text-zinc-400 md:text-base">
             {word}
           </span>
           <span
-            className="mx-3 inline-block h-3 w-3 rotate-45 bg-your-orange md:mx-4 md:h-4 md:w-4"
+            className="ml-5 inline-block h-1 w-1 rounded-full bg-your-orange md:ml-8"
             aria-hidden
           />
         </span>
@@ -20,12 +20,13 @@ export default function FoodMarquee() {
   );
 
   return (
-    <div className="overflow-hidden border-y border-gray-100 bg-white py-6 dark:border-zinc-800 dark:bg-zinc-950 md:py-8">
+    <div
+      className="overflow-hidden border-y border-zinc-200/80 bg-zinc-50 py-4 dark:border-zinc-800 dark:bg-zinc-900/80 md:py-5"
+      aria-hidden
+    >
       <div className="flex w-max animate-marquee will-change-transform">
         <div className="flex items-center">{row}</div>
-        <div className="flex items-center" aria-hidden>
-          {row}
-        </div>
+        <div className="flex items-center">{row}</div>
       </div>
     </div>
   );

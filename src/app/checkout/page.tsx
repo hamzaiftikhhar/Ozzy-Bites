@@ -44,7 +44,6 @@ export default function CheckoutPage() {
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [allergies, setAllergies] = useState('');
   const [notes, setNotes] = useState('');
   const [addresses, setAddresses] = useState<ApiAddress[]>([]);
   const [addressId, setAddressId] = useState<string>(NEW_ADDRESS);
@@ -196,7 +195,6 @@ export default function CheckoutPage() {
       address_id: isDelivery ? addressId : null,
       payment_method: payment,
       notes: notes.trim() || undefined,
-      allergy_notes: allergies.trim() || undefined,
       customer_name: name.trim() || undefined,
     };
   };
@@ -466,15 +464,6 @@ export default function CheckoutPage() {
                     )}
 
                     <label className="block">
-                      <span className="mb-1 block text-sm font-semibold">Allergies (optional)</span>
-                      <input
-                        className={inputCls}
-                        value={allergies}
-                        onChange={(e) => setAllergies(e.target.value)}
-                        placeholder="Nuts, dairy, gluten…"
-                      />
-                    </label>
-                    <label className="block">
                       <span className="mb-1 block text-sm font-semibold">Order notes (optional)</span>
                       <textarea
                         className={inputCls}
@@ -522,7 +511,6 @@ export default function CheckoutPage() {
                       {selectedAddress.address_line_1}
                     </p>
                   )}
-                  {allergies ? <p className="mt-1 text-sm text-your-orange">Allergies: {allergies}</p> : null}
                   {notes ? <p className="mt-1 text-sm text-your-ink">Notes: {notes}</p> : null}
                 </div>
                 <div>

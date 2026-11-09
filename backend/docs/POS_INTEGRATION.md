@@ -8,6 +8,7 @@ What exists today:
 | `PosAdapter` interface (`src/providers/pos/interface.ts`) | done |
 | `MockPosAdapter` (dev/test only, refused in production) | done, tested |
 | `GenericWebhookPosAdapter` — signed JSON webhook | done, tested with a stubbed HTTP server, **not with a real POS** |
+| Local HTTP Mock POS (`backend/mock-pos/`) for catalog push + order receive | done — see `backend/mock-pos/README.md` |
 | Transactional outbox in D1 + Cloudflare Queue + DLQ + cron recovery | done, tested |
 | Signed inbound status webhook `POST /api/webhooks/pos/status` | done, tested |
 
@@ -67,6 +68,12 @@ X-Pos-Signature: t={unix_seconds},v1={hex(HMAC_SHA256(POS_WEBHOOK_SECRET, "{t}.{
 Reference by `order_number`, `order_id` or `external_id`. Unsigned, wrongly signed or
 older-than-5-minutes events get `401`; a repeated `event_id` is ignored; transitions that
 go backwards are not applied.
+
+## Catalog images (website-hosted)
+
+POS product JSON usually has **no photos**. Map POS `product.id` / `deal.id` → local
+assets in `src/data/posMediaRegistry.ts`. See `docs/POS_CATALOG_SYNC.md` for the
+sync plan and the Network-tab dumps still needed.
 
 ## Information needed to build the real adapter
 

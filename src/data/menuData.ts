@@ -17,6 +17,10 @@ export type MenuVariant = {
 
 export interface MenuItem {
   id: number;
+  /** Stable POS product id when known (from admin catalog). */
+  posProductId?: number;
+  /** Stable POS deal id when this row is a deal/bundle. */
+  posDealId?: number;
   name: string;
   description: string;
   /** Base / starting price (lowest variant or fixed) */
@@ -43,7 +47,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: true,
     category: 'Deals',
-    menu_img: '/menu-food/burger.jpg',
+    menu_img: '/menu-food/deal-1.jpg',
     sold_out: false,
   },
   {
@@ -55,7 +59,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Deals',
-    menu_img: '/menu-food/burger.jpg',
+    menu_img: '/menu-food/deal-2.jpg',
     sold_out: false,
   },
   {
@@ -67,7 +71,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: true,
     category: 'Deals',
-    menu_img: '/hero/burger.jpg',
+    menu_img: '/menu-food/deal-3.jpg',
     sold_out: false,
   },
   {
@@ -79,7 +83,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Deals',
-    menu_img: '/menu-food/pizza.jpg',
+    menu_img: '/menu-food/deal-4.jpg',
     sold_out: false,
   },
   {
@@ -91,7 +95,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Deals',
-    menu_img: '/hero/pizza.jpg',
+    menu_img: '/menu-food/deal-5.jpg',
     sold_out: false,
   },
   {
@@ -103,7 +107,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Deals',
-    menu_img: '/hero/wings.jpg',
+    menu_img: '/menu-food/deal-6.jpg',
     sold_out: false,
   },
 
@@ -121,7 +125,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Broast',
-    menu_img: '/hero/wings.jpg',
+    menu_img: '/menu-food/injected-broast-hq.jpg',
     sold_out: false,
   },
   {
@@ -133,7 +137,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Broast',
-    menu_img: '/menu-food/fries.jpg',
+    menu_img: '/menu-food/garlic-dip.jpg',
     sold_out: false,
   },
   {
@@ -145,7 +149,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: true,
     category: 'Broast',
-    menu_img: '/menu-food/fries.jpg',
+    menu_img: '/menu-food/fiery-dip.jpg',
     sold_out: false,
   },
 
@@ -160,7 +164,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Starters',
-    menu_img: '/menu-food/sandwich.jpg',
+    menu_img: '/menu-food/ozzy-sandwich.jpg',
     sold_out: false,
   },
   {
@@ -172,7 +176,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Starters',
-    menu_img: '/menu-food/pizza.jpg',
+    menu_img: '/menu-food/calzone-chunks.jpg',
     sold_out: false,
   },
   {
@@ -187,7 +191,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: true,
     category: 'Starters',
-    menu_img: '/menu-food/wings.jpg',
+    menu_img: '/menu-food/hot-wings.jpg',
     sold_out: false,
   },
   {
@@ -202,7 +206,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: true,
     category: 'Starters',
-    menu_img: '/hero/wings.jpg',
+    menu_img: '/menu-food/flaming-wings.jpg',
     sold_out: false,
   },
   {
@@ -214,7 +218,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Starters',
-    menu_img: '/menu-food/sandwich.jpg',
+    menu_img: '/menu-food/arabic-roll.jpg',
     sold_out: false,
   },
   {
@@ -229,7 +233,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Starters',
-    menu_img: '/hero/wings.jpg',
+    menu_img: '/menu-food/injected-broast-hq.jpg',
     sold_out: false,
   },
   {
@@ -241,7 +245,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Starters',
-    menu_img: '/menu-food/sandwich.jpg',
+    menu_img: '/menu-food/spin-roll.jpg',
     sold_out: false,
   },
   {
@@ -253,7 +257,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: true,
     category: 'Starters',
-    menu_img: '/menu-food/nuggets.jpg',
+    menu_img: '/menu-food/arabian-nuggets.jpg',
     sold_out: false,
   },
   {
@@ -265,7 +269,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Starters',
-    menu_img: '/menu-food/nuggets.jpg',
+    menu_img: '/menu-food/arabian-nuggets.jpg',
     sold_out: false,
   },
   {
@@ -277,7 +281,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Starters',
-    menu_img: '/menu-food/nuggets.jpg',
+    menu_img: '/menu-food/arabian-nuggets.jpg',
     sold_out: false,
   },
   {
@@ -354,7 +358,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Burgers',
-    menu_img: '/menu-food/burger.jpg',
+    menu_img: '/menu-food/ozzy-special-burger.jpg',
     sold_out: false,
   },
   {
@@ -380,7 +384,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Platter',
-    menu_img: '/hero/wings.jpg',
+    menu_img: '/menu-food/ozzy-platter.jpg',
     sold_out: false,
   },
   {
@@ -392,7 +396,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Platter',
-    menu_img: '/hero/wings.jpg',
+    menu_img: '/menu-food/ozzy-platter.jpg',
     sold_out: false,
   },
 
@@ -410,7 +414,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Signature Pizza',
-    menu_img: '/menu-food/pizza.jpg',
+    menu_img: '/menu-food/crown-crust-pizza.jpg',
     sold_out: false,
   },
   {
@@ -635,23 +639,7 @@ export const menuItems: MenuItem[] = [
     menu_img: '/hero/pizza.jpg',
     sold_out: false,
   },
-  {
-    id: 66,
-    name: 'Extra Topping',
-    description: 'Add an extra topping to your pizza.',
-    price: '80',
-    variants: [
-      { label: 'Small', price: 80 },
-      { label: 'Medium', price: 150 },
-      { label: 'Large', price: 200 },
-      { label: 'Party', price: 250 },
-    ],
-    isvegetarian: true,
-    isspicy: false,
-    category: 'Legendere Pizza',
-    menu_img: '/menu-food/pizza.jpg',
-    sold_out: false,
-  },
+  // Extra Topping (POS add-on) intentionally omitted from storefront.
 
   // ——— SPECIAL PIZZA ———
   {
@@ -667,7 +655,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Special Pizza',
-    menu_img: '/hero/pizza.jpg',
+    menu_img: '/menu-food/ozzy-square-pizza.jpg',
     sold_out: false,
   },
   {
@@ -696,7 +684,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Cheesy & Crispy',
-    menu_img: '/hero/wings.jpg',
+    menu_img: '/menu-food/crispy-chicken-strips.jpg',
     sold_out: false,
   },
   {
@@ -711,7 +699,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Cheesy & Crispy',
-    menu_img: '/menu-food/pasta.jpg',
+    menu_img: '/menu-food/crunchy-chicken-pasta.jpg',
     sold_out: false,
   },
   {
@@ -726,7 +714,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: false,
     isspicy: false,
     category: 'Cheesy & Crispy',
-    menu_img: '/menu-food/pasta.jpg',
+    menu_img: '/menu-food/bbq-pasta.jpg',
     sold_out: false,
   },
   {
@@ -765,7 +753,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Cheesy & Crispy',
-    menu_img: '/menu-food/fries.jpg',
+    menu_img: '/menu-food/loaded-fries.jpg',
     sold_out: false,
   },
   {
@@ -781,7 +769,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Cheesy & Crispy',
-    menu_img: '/hero/fries.jpg',
+    menu_img: '/menu-food/regular-fries.jpg',
     sold_out: false,
   },
 
@@ -795,7 +783,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Soft Drinks',
-    menu_img: '/Menu_Images/coca-cola.jpg',
+    menu_img: '/menu-food/soft-drinks-lineup.jpg',
     sold_out: false,
   },
   {
@@ -807,7 +795,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Soft Drinks',
-    menu_img: '/Menu_Images/sprite.webp',
+    menu_img: '/menu-food/lemon-lime-soda.jpg',
     sold_out: false,
   },
   {
@@ -819,7 +807,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Soft Drinks',
-    menu_img: '/Menu_Images/thums-up.jpeg',
+    menu_img: '/menu-food/soft-drink-can.jpg',
     sold_out: false,
   },
   {
@@ -831,7 +819,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Soft Drinks',
-    menu_img: '/Menu_Images/coca-cola.jpg',
+    menu_img: '/menu-food/soft-drink-can.jpg',
     sold_out: false,
   },
   {
@@ -843,7 +831,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Soft Drinks',
-    menu_img: '/Menu_Images/sprite.webp',
+    menu_img: '/menu-food/soft-drink-15l.jpg',
     sold_out: false,
   },
   {
@@ -855,7 +843,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Soft Drinks',
-    menu_img: '/Menu_Images/sting.svg',
+    menu_img: '/menu-food/energy-drink.jpg',
     sold_out: false,
   },
   {
@@ -867,7 +855,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Soft Drinks',
-    menu_img: '/Menu_Images/limca.jpg',
+    menu_img: '/menu-food/water-bottle.jpg',
     sold_out: false,
   },
   {
@@ -879,7 +867,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Soft Drinks',
-    menu_img: '/Menu_Images/limca.jpg',
+    menu_img: '/menu-food/water-bottle.jpg',
     sold_out: false,
   },
   {
@@ -891,7 +879,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Soft Drinks',
-    menu_img: '/Menu_Images/limca.jpg',
+    menu_img: '/menu-food/mint-margarita.jpg',
     sold_out: false,
   },
 
@@ -910,7 +898,7 @@ export const menuItems: MenuItem[] = [
     isvegetarian: true,
     isspicy: false,
     category: 'Ice Cream',
-    menu_img: '/menu-food/icecream.jpg',
+    menu_img: '/menu-food/ice-cream-jumbo.jpg',
     sold_out: false,
   },
 ];

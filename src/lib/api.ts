@@ -208,7 +208,6 @@ export interface CreateOrderInput {
   address_id: string | null;
   payment_method: string;
   notes?: string;
-  allergy_notes?: string;
   customer_name?: string;
 }
 

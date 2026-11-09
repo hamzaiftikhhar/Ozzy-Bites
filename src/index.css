@@ -482,6 +482,22 @@ html.dark .text-gray-800 {
   color: #a1a1aa !important;
 }
 
+/*
+ * Dark-mode hover bug: light hover utilities (zinc-100 / gray-50) paint a white
+ * pill while text stays light — looks like an empty white capsule.
+ */
+html.dark .hover\:bg-zinc-100:hover,
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-gray-100:hover,
+html.dark .active\:bg-gray-100:active,
+html.dark .active\:bg-gray-50:active {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .hover\:bg-zinc-400:hover {
+  background-color: #52525b !important;
+}
+
 /* ASSET POLICY: never use desi / South-Asian cuisine stock photos on this site.
    Allowed: burgers, pizza, fried chicken/broast, wings, fries, drinks, ice cream.
    Removed trees: /Food/, /Ingredients/, /HomeCarousel/, /optimized/ (desi leftovers). */

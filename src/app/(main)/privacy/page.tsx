@@ -19,7 +19,7 @@ export default function PrivacyPage() {
             <h2 className="text-lg font-bold text-your-black">What we collect</h2>
             <p>
               When you order, we ask for your name, phone number, optional email, delivery address,
-              allergies, and order notes so we can fulfill your order and contact you.
+              and order notes so we can fulfill your order and contact you.
             </p>
           </section>
           <section>

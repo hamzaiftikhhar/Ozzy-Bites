@@ -41,13 +41,6 @@ export default function TermsPage() {
             </p>
           </section>
           <section>
-            <h2 className="text-lg font-bold text-your-black">Allergies</h2>
-            <p>
-              Tell us about allergies in checkout. Kitchen staff will do their best, but we cannot
-              guarantee a completely allergen-free environment.
-            </p>
-          </section>
-          <section>
             <h2 className="text-lg font-bold text-your-black">Contact</h2>
             <p>
               Questions? Call{' '}

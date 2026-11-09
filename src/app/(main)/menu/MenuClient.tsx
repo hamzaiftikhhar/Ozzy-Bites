@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { AnimatePresence } from 'framer-motion';
 import MenuItemCard from '@/components/menu/MenuItemCard';
 import { Search, ChevronDown, RefreshCw } from 'lucide-react';
@@ -8,8 +9,10 @@ import { getFromPrice } from '@/data/menuData';
 import { useFavorites } from '@/context/FavoritesContext';
 import { useMenu } from '@/context/MenuContext';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
+import { categorySectionId, matchMenuCategory } from '@/lib/menuCategory';
 
 export default function MenuClient() {
+  const searchParams = useSearchParams();
   const [searchTerm, setSearchTerm] = useState('');
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
   const [dealsOnly, setDealsOnly] = useState(false);
@@ -18,6 +21,7 @@ export default function MenuClient() {
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [activeChip, setActiveChip] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const scrolledToCategory = useRef<string | null>(null);
   const { ids: favoriteIds } = useFavorites();
   const { items: menuItems, categories, status, error, reload, store } = useMenu();
 
@@ -48,6 +52,39 @@ export default function MenuClient() {
     }
   }, [categories, openCategories.size]);
 
+  const jumpToCategory = useCallback((category: string, behavior: ScrollBehavior = 'smooth') => {
+    setActiveChip(category);
+    setOpenCategories((prev) => new Set(prev).add(category));
+    const el = document.getElementById(categorySectionId(category));
+    el?.scrollIntoView({ behavior, block: 'start' });
+  }, []);
+
+  // Deep-link from homepage Explore Menu: /menu?category=Starters
+  useEffect(() => {
+    if (status !== 'ready' || categories.length === 0) return;
+    const requested = searchParams.get('category');
+    if (!requested) return;
+    if (scrolledToCategory.current === requested) return;
+
+    const matched = matchMenuCategory(requested, categories);
+    if (!matched) return;
+
+    setOpenCategories(new Set(categories));
+    setActiveChip(matched);
+    scrolledToCategory.current = requested;
+
+    let tries = 0;
+    const tryScroll = () => {
+      const el = document.getElementById(categorySectionId(matched));
+      if (el) {
+        el.scrollIntoView({ behavior: tries <= 1 ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
+      if (tries++ < 24) window.setTimeout(tryScroll, 40);
+    };
+    requestAnimationFrame(() => window.setTimeout(tryScroll, 40));
+  }, [status, categories, searchParams]);
+
   const toggleCategory = useCallback((category: string) => {
     setOpenCategories((prev) => {
       const next = new Set(prev);
@@ -56,13 +93,6 @@ export default function MenuClient() {
       return next;
     });
   }, []);
-
-  const jumpToCategory = (category: string) => {
-    setActiveChip(category);
-    setOpenCategories((prev) => new Set(prev).add(category));
-    const el = document.getElementById(`cat-${category.replace(/\s+/g, '-')}`);
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
 
   if (status === 'loading') {
     return (
@@ -166,7 +196,7 @@ export default function MenuClient() {
             {categories.map((category) => {
               const categoryItems = filteredMenuItems.filter((item) => item.category === category);
               if (categoryItems.length === 0) return null;
-              const id = `cat-${category.replace(/\s+/g, '-')}`;
+              const id = categorySectionId(category);
 
               return (
                 <div key={category} id={id} className="scroll-mt-36 md:scroll-mt-28">

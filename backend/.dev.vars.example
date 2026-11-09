@@ -36,13 +36,26 @@ DEV_FIXED_OTP=123456
 
 # --- POS ------------------------------------------------------------------
 # POS_ENABLED=false -> orders are saved and marked "awaiting_pos_configuration".
-# POS_MODE=mock     -> simulated POS (development only; refused in production).
+# POS_MODE=mock     -> in-process simulated POS (development only; refused in production).
 # POS_MODE=webhook  -> generic signed JSON webhook to POS_WEBHOOK_URL.
+#
+# Local Mock POS (separate HTTP process — see backend/mock-pos/README.md):
+#   1. npm run mock-pos:orders
+#   2. Set POS_ENABLED=true, POS_MODE=webhook, and the URL/secret below.
+#   3. npm run mock-pos:catalog
 POS_ENABLED=false
 POS_MODE=mock
 POS_WEBHOOK_URL=
+# Example for local mock POS:
+# POS_WEBHOOK_URL=http://127.0.0.1:8790/orders
 POS_WEBHOOK_SECRET=
+# Example shared secret for local mock POS (must match mock-pos server):
+# POS_WEBHOOK_SECRET=dev-pos-webhook-secret-0123456789
 POS_TIMEOUT_MS=8000
+# Optional CLI overrides for mock-pos scripts (defaults work for local wrangler):
+# MOCK_POS_API_URL=http://127.0.0.1:8787
+# MOCK_POS_PORT=8790
+# MOCK_POS_MODE=success
 
 # --- Admin ----------------------------------------------------------------
 # Bearer token for /api/admin/* (menu import, settings, order attention list).

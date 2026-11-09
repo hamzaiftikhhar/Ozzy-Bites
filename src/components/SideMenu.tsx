@@ -31,9 +31,9 @@ export default function SideMenu() {
 
   return (
     <div className="fixed inset-0 z-[110]" role="dialog" aria-modal="true" aria-label="Main menu">
-      <button type="button" className="absolute inset-0 bg-black/50" aria-label="Close menu" onClick={closeSideMenu} />
-      <aside className="absolute left-0 top-0 flex h-full w-[min(100%,100vw)] max-w-[340px] flex-col bg-white pt-[env(safe-area-inset-top)] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-gray-100 px-4 py-4">
+      <button type="button" className="absolute inset-0 bg-black/55" aria-label="Close menu" onClick={closeSideMenu} />
+      <aside className="absolute left-0 top-0 flex h-full w-[min(100%,100vw)] max-w-[340px] flex-col bg-white pt-[env(safe-area-inset-top)] shadow-2xl dark:bg-zinc-950 dark:shadow-black/60">
+        <div className="flex items-center justify-between border-b border-zinc-100 px-4 py-4 dark:border-zinc-800">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/ozzy-bites-logo.png" alt={siteConfig.businessName} className="h-10 w-auto object-contain" />
           <button
@@ -46,40 +46,47 @@ export default function SideMenu() {
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-2 py-3">
-          {LINKS.map((l) => (
-            <button
-              key={l.href}
-              type="button"
-              onClick={() => go(l.href)}
-              className={`flex w-full items-center gap-3 rounded-lg px-4 py-3.5 text-left text-base font-semibold uppercase tracking-wide ${
-                pathname === l.href || (l.href !== '/' && pathname.startsWith(l.href))
-                  ? 'bg-your-orange/10 text-your-orange'
-                  : 'text-your-black hover:bg-gray-50'
-              }`}
-            >
-              {l.href === '/track' ? <PackageSearch size={18} /> : null}
-              {l.href === '/account' ? <UserRound size={18} /> : null}
-              {l.href === '/account' && customer ? customer.name || 'My Account' : l.label}
-            </button>
-          ))}
+        <nav className="flex-1 overflow-y-auto px-3 py-3">
+          {LINKS.map((l) => {
+            const active = pathname === l.href || (l.href !== '/' && pathname.startsWith(l.href));
+            return (
+              <button
+                key={l.href}
+                type="button"
+                onClick={() => go(l.href)}
+                className={`flex w-full items-center gap-3 rounded-lg px-4 py-3.5 text-left text-sm font-bold uppercase tracking-wide transition-colors ${
+                  active
+                    ? 'bg-your-orange text-white'
+                    : 'text-zinc-800 hover:bg-zinc-100 dark:text-zinc-100 dark:hover:bg-white/10'
+                }`}
+              >
+                {l.href === '/track' ? <PackageSearch size={18} className="shrink-0 opacity-80" /> : null}
+                {l.href === '/account' ? <UserRound size={18} className="shrink-0 opacity-80" /> : null}
+                {l.href === '/account' && customer ? customer.name || 'My Account' : l.label}
+              </button>
+            );
+          })}
         </nav>
 
         {orders[0] && (
-          <div className="border-t border-gray-100 p-4">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-your-ink">Latest order</p>
+          <div className="border-t border-zinc-100 p-4 dark:border-zinc-800">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+              Latest order
+            </p>
             <button
               type="button"
               onClick={() => go(`/order/${orders[0].order_number}`)}
-              className="w-full rounded-lg border border-gray-200 bg-white p-3 text-left hover:border-your-orange"
+              className="w-full rounded-lg border border-zinc-200 bg-zinc-50 p-3 text-left transition hover:border-your-orange dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-your-orange"
             >
-              <p className="font-bold text-your-black">{orders[0].order_number}</p>
-              <p className="mt-0.5 text-sm text-your-ink">{STATUS_LABELS[orders[0].status]}</p>
+              <p className="font-bold text-zinc-900 dark:text-white">{orders[0].order_number}</p>
+              <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
+                {STATUS_LABELS[orders[0].status]}
+              </p>
             </button>
           </div>
         )}
 
-        <div className="border-t border-gray-100 p-4 text-sm text-your-ink">
+        <div className="border-t border-zinc-100 p-4 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
           <p className="flex gap-2">
             <MapPin size={16} className="mt-0.5 shrink-0 text-your-orange" />
             {siteConfig.addressDisplay}
@@ -90,7 +97,7 @@ export default function SideMenu() {
               e.preventDefault();
               go('/menu');
             }}
-            className="mt-3 flex w-full items-center justify-center rounded-md bg-your-orange py-3 text-sm font-bold uppercase text-white"
+            className="mt-3 flex w-full items-center justify-center rounded-md bg-your-orange py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-your-red-dark"
           >
             Start Order
           </Link>

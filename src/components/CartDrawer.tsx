@@ -109,7 +109,7 @@ export default function CartDrawer() {
                     <div className="mt-2 inline-flex items-center overflow-hidden rounded-md border border-[#DADCE0] dark:border-zinc-700">
                       <button
                         type="button"
-                        className="px-2.5 py-1.5 hover:bg-gray-50"
+                        className="px-2.5 py-1.5 hover:bg-zinc-100 dark:hover:bg-white/10"
                         aria-label={`Decrease ${item.name}`}
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
                       >
@@ -118,7 +118,7 @@ export default function CartDrawer() {
                       <span className="min-w-[2rem] text-center text-sm font-bold">{item.quantity}</span>
                       <button
                         type="button"
-                        className="px-2.5 py-1.5 hover:bg-gray-50"
+                        className="px-2.5 py-1.5 hover:bg-zinc-100 dark:hover:bg-white/10"
                         aria-label={`Increase ${item.name}`}
                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
                       >

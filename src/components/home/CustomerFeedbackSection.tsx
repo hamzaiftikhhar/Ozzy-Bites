@@ -1,86 +1,82 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { BurgerSketch, PizzaSketch } from '@/components/FoodSketches';
+import { Quote } from 'lucide-react';
 
 const REVIEWS = [
   {
     quote:
-      'Pasta creamy tha, fries crispy thi aur sab kuch fresh laga. Usually har jagah se itna acha experience nahi milta.',
-    name: 'Rabia Naz',
-  },
-  {
-    quote:
-      'Ozzy Bites ki sab se achi baat yeh hai ke taste consistent hai. Har dafa order karo food fresh aur flavorful milta hai.',
+      'Taste is consistent every time — fresh, flavorful, and worth ordering again.',
     name: 'Bilal',
+    place: 'Kot Radha Kishan',
   },
   {
-    quote:
-      'Ozzy Bites ka taste waqai bohat zabardast hai. Pizza fresh tha, cheese quantity bhi perfect thi aur delivery bhi time par aayi.',
+    quote: 'Pizza arrived hot, cheese was right, and delivery was on time.',
     name: 'Ahsan',
+    place: 'Regular guest',
   },
   {
-    quote:
-      'Burgers ka taste expected se kaafi better tha. Chicken fresh tha aur bun bhi soft tha. Price ke hisaab se value for money lagi.',
+    quote: 'Burgers beat expectations — crispy chicken, soft bun, fair price.',
     name: 'Hamza',
+    place: 'KRK',
   },
   {
-    quote:
-      'Inka crown crust pizza bohat unique laga. Toppings generous thi aur sauce ka flavor alag hi level ka tha. Recommended.',
-    name: 'Usman Ghani',
-  },
-  {
-    quote:
-      'Customer service bhi achi thi aur food bhi. Order placement se le kar delivery tak sab smooth tha.',
+    quote: 'From order to door, everything was smooth. Food and service both solid.',
     name: 'Zoya',
+    place: 'Delivery order',
   },
-];
+  {
+    quote: 'Broast stays juicy, fries stay crisp — this kitchen does the basics right.',
+    name: 'Rabia',
+    place: 'Dine-in',
+  },
+  {
+    quote: 'Deals are actually worth it. Ordered for family and everyone was happy.',
+    name: 'Usman',
+    place: 'Family order',
+  },
+] as const;
 
 export default function CustomerFeedbackSection() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => {
-      setIndex((i) => (i + 1) % REVIEWS.length);
-    }, 4500);
+    const id = setInterval(() => setIndex((i) => (i + 1) % REVIEWS.length), 5500);
     return () => clearInterval(id);
   }, []);
 
   const review = REVIEWS[index];
 
   return (
-    <section className="relative overflow-hidden bg-your-orange py-16 text-white md:py-20">
-      {/* grain / texture */}
+    <section className="relative overflow-hidden border-t border-zinc-200 bg-zinc-950 py-14 text-white dark:border-zinc-800 md:py-20">
       <div
-        className="pointer-events-none absolute inset-0 opacity-20"
+        className="pointer-events-none absolute inset-0 opacity-[0.12]"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 1px 1px, rgba(0,0,0,0.35) 1px, transparent 0)',
-          backgroundSize: '6px 6px',
+            'radial-gradient(circle at 20% 20%, #E4002B 0%, transparent 42%), radial-gradient(circle at 80% 80%, #E4002B 0%, transparent 40%)',
         }}
       />
-      <BurgerSketch className="pointer-events-none absolute left-4 top-6 h-36 w-36 text-black/25 md:left-10 md:h-48 md:w-48" />
-      <PizzaSketch className="pointer-events-none absolute bottom-4 right-4 h-36 w-36 text-black/25 md:right-10 md:h-48 md:w-48" />
-
-      <div className="relative mx-auto max-w-3xl px-6 text-center">
-        <p className="mb-2 font-display text-sm tracking-[0.25em] text-white/90">
-          CUSTOMER FEEDBACK
+      <div className="relative mx-auto max-w-[900px] px-4 text-center md:px-6">
+        <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-your-orange">
+          Customer feedback
         </p>
-        <h2 className="font-display text-3xl tracking-wide md:text-5xl">
-          WHAT OUR CUSTOMER&apos;S SAY US
+        <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
+          What our guests say
         </h2>
 
-        <div className="mx-auto mt-6 flex h-12 w-12 items-center justify-center bg-white/20 font-display text-3xl text-white">
-          &ldquo;
+        <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center">
+          <Quote className="mb-4 h-8 w-8 text-your-orange/80" aria-hidden />
+          <p
+            key={review.name + index}
+            className="text-lg leading-relaxed text-zinc-200 md:text-xl md:leading-relaxed"
+          >
+            {review.quote}
+          </p>
+          <div className="mt-6">
+            <p className="text-sm font-extrabold uppercase tracking-wide text-white">{review.name}</p>
+            <p className="mt-1 text-xs text-zinc-500">{review.place}</p>
+          </div>
         </div>
-
-        <p
-          key={review.name}
-          className="mt-6 animate-fade-in font-display text-lg leading-snug tracking-wide md:text-2xl"
-        >
-          {review.quote}
-        </p>
-        <p className="mt-6 font-display text-base tracking-[0.15em]">{review.name}</p>
 
         <div className="mt-8 flex items-center justify-center gap-2">
           {REVIEWS.map((_, i) => (
@@ -89,8 +85,8 @@ export default function CustomerFeedbackSection() {
               type="button"
               aria-label={`Review ${i + 1}`}
               onClick={() => setIndex(i)}
-              className={`h-2 transition-all duration-200 ${
-                i === index ? 'w-8 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'
+              className={`h-1.5 rounded-full transition-all ${
+                i === index ? 'w-7 bg-your-orange' : 'w-1.5 bg-zinc-600 hover:bg-zinc-400'
               }`}
             />
           ))}

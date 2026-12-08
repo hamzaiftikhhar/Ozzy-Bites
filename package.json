@@ -9,19 +9,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "optimize-images": "node scripts/optimize-menu-images.js",
-    "api:setup": "npm --prefix backend run setup:local",
-    "api:dev": "npm --prefix backend run dev",
-    "test:api": "npm --prefix backend test",
+    "api": "npm run api:prepare && npm --prefix ec2/api start",
+    "api:prepare": "bash ec2/scripts/prepare-api-menu.sh",
+    "api:install": "npm --prefix ec2/api install",
+    "local": "bash ec2/scripts/run-local.sh",
+    "test:api": "node ec2/scripts/e2e-smoke.mjs",
     "test:e2e": "playwright test",
-    "mock-pos:orders": "node backend/mock-pos/server.mjs",
-    "mock-pos:catalog": "node backend/mock-pos/cli.mjs catalog",
-    "mock-pos:update": "node backend/mock-pos/cli.mjs update",
-    "mock-pos:sync": "node backend/mock-pos/cli.mjs sync",
-    "mock-pos:reset": "node backend/mock-pos/cli.mjs reset",
-    "mock-pos:status": "node backend/mock-pos/cli.mjs status",
-    "mock-pos:test": "node backend/mock-pos/cli.mjs test",
-    "mock-pos:help": "node backend/mock-pos/cli.mjs help"
+    "deploy:ec2": "bash ec2/scripts/deploy-ec2-node.sh",
+    "optimize-images": "node scripts/optimize-menu-images.js"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.14",
@@ -54,6 +49,6 @@
     "typescript-eslint": "^8.0.1"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }

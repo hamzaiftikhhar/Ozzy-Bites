@@ -1,9 +1,8 @@
 /**
  * Delivery / checkout rules for Ozzy Bites KRK.
  *
- * The LIVE values come from the API (store settings in D1, returned with GET /api/menu).
- * The constants below are the source for the backend seed (backend/scripts/build-seed.mjs)
- * and are no longer used for pricing in the browser.
+ * The LIVE values come from the API (store settings returned with GET /api/menu).
+ * The constants below are fallbacks only — pricing is done on the server.
  */
 import type { ApiStore } from '@/lib/api';
 

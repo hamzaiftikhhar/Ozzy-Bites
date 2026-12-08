@@ -1,11 +1,9 @@
 /**
  * Authentic Ozzy Bites menu — extracted from official flyers.
  *
- * NOTE: the live site now loads the menu from the ordering API (GET /api/menu, see
- * src/context/MenuContext.tsx). This file is the SOURCE for the backend seed
- * (backend/scripts/build-seed.mjs) and the shared MenuItem type. Edit prices here,
- * then run `npm run seed:build && npm run db:seed:local` in backend/ (or use the admin
- * menu import in production).
+ * NOTE: the live site loads the menu from the ordering API (GET /api/menu).
+ * Canonical seed JSON: ec2/seed/menu.json (loaded into SQLite when the API starts).
+ * This file still holds shared MenuItem types / fallbacks for the UI.
  */
 
 export type MenuVariant = {

@@ -25,11 +25,10 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg font-bold text-your-black">Where it is stored</h2>
             <p>
-              Your account is verified with a one-time code sent on WhatsApp. After sign-in, your
+              Your account is verified with a one-time code sent to your phone. After sign-in, your
               profile, saved addresses, and order history are stored securely on our ordering
               servers. Your cart and favorites stay in this browser until you place an order. We may
-              also share order details with our kitchen team (including via WhatsApp) so we can
-              prepare and deliver your food.
+              also share order details with our kitchen team so we can prepare and deliver your food.
             </p>
           </section>
           <section>

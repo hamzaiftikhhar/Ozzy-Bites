@@ -20,3 +20,10 @@ npm run deploy:ec2   # on the EC2 instance
 ```
 
 OTP for class demo: **123456**
+
+Admin panel (Next.js): `/admin`  
+Login with **email + password** (seeded owner via `ADMIN_EMAIL` / `ADMIN_PASSWORD`).  
+Admins can invite more staff from the **Admins** tab.
+
+Payments are **cash only** for now (JazzCash / EasyPaisa / WhatsApp ordering removed).  
+Order modes: **Delivery**, **Dine in**, **Takeaway**.

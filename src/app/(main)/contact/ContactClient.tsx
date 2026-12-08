@@ -1,21 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { siteConfig, getMapsEmbedSrc } from '@/config/site';
 
 export default function ContactClient() {
-  const wa = `https://wa.me/${siteConfig.whatsappDigits}?text=${encodeURIComponent(
-    `Hi ${siteConfig.businessName}! I'd like to place an order.`,
-  )}`;
-
   return (
     <div className="min-h-screen bg-white pt-14 md:pt-[72px]">
       <div className="mx-auto max-w-5xl px-4 py-10 md:px-6">
         <h1 className="text-3xl font-bold text-your-black md:text-4xl">Contact</h1>
         <p className="mt-2 max-w-xl text-your-ink">
-          Opposite Grand City, Kot Radha Kishan. Call, WhatsApp, or order online — we&apos;re open
-          late.
+          Opposite Grand City, Kot Radha Kishan. Call or order online — we&apos;re open late.
         </p>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-2">
@@ -69,21 +64,19 @@ export default function ContactClient() {
             </a>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <a
-                href={wa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-5 py-3 text-sm font-bold uppercase text-white"
-              >
-                <MessageCircle size={16} />
-                WhatsApp
-              </a>
               <Link
                 href="/menu"
                 className="inline-flex items-center rounded-md bg-your-orange px-5 py-3 text-sm font-bold uppercase text-white"
               >
                 Order online
               </Link>
+              <a
+                href={`tel:${siteConfig.phoneE164}`}
+                className="inline-flex items-center gap-2 rounded-md border border-gray-200 px-5 py-3 text-sm font-bold uppercase"
+              >
+                <Phone size={16} />
+                Call us
+              </a>
             </div>
           </div>
 

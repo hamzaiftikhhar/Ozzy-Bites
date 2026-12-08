@@ -7,11 +7,9 @@
  *   secrets in NEXT_PUBLIC_* variables.
  */
 
-const DEFAULT_DEV_API = 'http://localhost:8787';
-
-export const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? (process.env.NODE_ENV === 'production' ? '' : DEFAULT_DEV_API)
-).replace(/\/$/, '');
+// Prefer same-origin (empty) so Next can rewrite /api → Express and cookies stay first-party.
+// Override with NEXT_PUBLIC_API_BASE_URL only when the browser must call the API host directly.
+export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL ?? '').replace(/\/$/, '');
 
 export const AUTH_EXPIRED_EVENT = 'ozzy:auth-expired';
 

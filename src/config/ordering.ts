@@ -25,24 +25,12 @@ export const PAYMENT_OPTIONS = [
     label: 'Cash on delivery / counter',
     hint: 'Pay when you receive your order',
   },
-  {
-    id: 'jazzcash' as const,
-    label: 'JazzCash',
-    hint: 'Pay on delivery — or transfer after we confirm on WhatsApp',
-  },
-  {
-    id: 'easypaisa' as const,
-    label: 'EasyPaisa',
-    hint: 'Pay on delivery — or transfer after we confirm on WhatsApp',
-  },
 ] as const;
 
 export type CheckoutPayment = (typeof PAYMENT_OPTIONS)[number]['id'];
 
 export const PAYMENT_LABELS: Record<string, string> = {
   cash: 'Cash',
-  jazzcash: 'JazzCash',
-  easypaisa: 'EasyPaisa',
   card_on_delivery: 'Card on delivery',
 };
 
@@ -51,10 +39,11 @@ const PAYMENT_HINTS: Record<string, { label: string; hint: string }> = {
   card_on_delivery: { label: 'Card on delivery', hint: 'Pay by card when your order arrives' },
 };
 
-/** Payment choices the store currently allows (all manual — no online card payment). */
+/** Payment choices the store currently allows (cash-only for now). */
 export function paymentOptionsFor(store: ApiStore | null) {
-  const ids = store?.payment_methods ?? [];
-  return ids.map((id) => ({ id, ...(PAYMENT_HINTS[id] ?? { label: id, hint: '' }) }));
+  const ids = (store?.payment_methods ?? ['cash']).filter((id) => id === 'cash' || id === 'card_on_delivery');
+  const list = ids.length ? ids : ['cash'];
+  return list.map((id) => ({ id, ...(PAYMENT_HINTS[id] ?? { label: id, hint: '' }) }));
 }
 
 /** Estimate shown before submitting. The server's calculation is authoritative. */

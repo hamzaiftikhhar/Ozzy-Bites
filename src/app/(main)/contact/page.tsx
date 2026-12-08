@@ -4,7 +4,7 @@ import ContactClient from './ContactClient';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Visit Ozzy Bites in Kot Radha Kishan — hours, phone, WhatsApp, and location opposite Grand City.',
+    'Visit Ozzy Bites in Kot Radha Kishan — hours, phone, and location opposite Grand City.',
 };
 
 export default function ContactPage() {

@@ -56,7 +56,7 @@ export const siteConfig = {
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean),
-  paymentAccepted: env('NEXT_PUBLIC_PAYMENT_METHODS', 'Cash, JazzCash, EasyPaisa')
+  paymentAccepted: env('NEXT_PUBLIC_PAYMENT_METHODS', 'Cash')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean),

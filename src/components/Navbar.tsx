@@ -100,30 +100,45 @@ const Navbar = () => {
           />
         </Link>
 
-        <div className="ml-auto flex items-center gap-1.5 md:mx-auto md:ml-0 md:gap-2">
+        <div className="ml-auto flex max-w-[min(100%,420px)] items-center gap-1 overflow-x-auto md:mx-auto md:ml-0 md:max-w-none md:gap-2">
           <button
             type="button"
             onClick={() => setFulfillment('delivery')}
-            className={`inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-bold uppercase tracking-wide md:h-11 md:gap-2 md:px-4 md:text-sm ${
+            title="We deliver to your address"
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-bold uppercase tracking-wide md:h-11 md:gap-2 md:px-3 md:text-sm ${
               fulfillment === 'delivery'
                 ? 'border border-your-orange bg-white text-your-black shadow-sm dark:bg-zinc-900 dark:text-white'
                 : 'border border-transparent bg-[#EEF1F5] text-your-black dark:bg-zinc-800 dark:text-zinc-200'
             }`}
           >
-            <NavIcon src="/icons/delivery.png" alt="" className="h-5 w-5 md:h-8 md:w-8" />
+            <NavIcon src="/icons/delivery.png" alt="" className="h-5 w-5 md:h-7 md:w-7" />
             Delivery
           </button>
           <button
             type="button"
             onClick={() => setFulfillment('dinein')}
-            className={`inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-bold uppercase tracking-wide md:h-11 md:gap-2 md:px-4 md:text-sm ${
+            title="Eat at the restaurant"
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-bold uppercase tracking-wide md:h-11 md:gap-2 md:px-3 md:text-sm ${
               fulfillment === 'dinein'
                 ? 'border border-your-orange bg-white text-your-black shadow-sm dark:bg-zinc-900 dark:text-white'
                 : 'border border-transparent bg-[#EEF1F5] text-your-black dark:bg-zinc-800 dark:text-zinc-200'
             }`}
           >
-            <NavIcon src="/icons/dinein.png" alt="" className="h-5 w-5 md:h-8 md:w-8" />
-            Dine In
+            <NavIcon src="/icons/dinein.png" alt="" className="h-5 w-5 md:h-7 md:w-7" />
+            Dine in
+          </button>
+          <button
+            type="button"
+            onClick={() => setFulfillment('pickup')}
+            title="Collect from the counter"
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-bold uppercase tracking-wide md:h-11 md:gap-2 md:px-3 md:text-sm ${
+              fulfillment === 'pickup'
+                ? 'border border-your-orange bg-white text-your-black shadow-sm dark:bg-zinc-900 dark:text-white'
+                : 'border border-transparent bg-[#EEF1F5] text-your-black dark:bg-zinc-800 dark:text-zinc-200'
+            }`}
+          >
+            <NavIcon src="/icons/bucket.png" alt="" className="h-5 w-5 md:h-7 md:w-7" />
+            Takeaway
           </button>
         </div>
 

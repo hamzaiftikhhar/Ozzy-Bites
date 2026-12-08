@@ -3,13 +3,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, BadgeCheck, Check, MessageCircle } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, Check } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import { useMenu } from '@/context/MenuContext';
-import { FULFILLMENT_LABELS, toApiFulfillment, useOrder, type Fulfillment } from '@/context/OrderContext';
+import {
+  FULFILLMENT_HINTS,
+  FULFILLMENT_LABELS,
+  toApiFulfillment,
+  useOrder,
+  type Fulfillment,
+} from '@/context/OrderContext';
 import { estimateDeliveryFeeMinor, estimateOrderTotalMinor, estimateTaxMinor, paymentOptionsFor } from '@/config/ordering';
-import { getOrderWhatsAppUrl } from '@/lib/orderWhatsApp';
 import { applyCartIssues, toOrderLines } from '@/lib/cart';
 import {
   ApiError,
@@ -72,8 +77,8 @@ export default function CheckoutPage() {
   // Only offer fulfilment types / payment methods the store currently allows.
   const fulfillmentOptions = useMemo(() => {
     const f = store?.fulfillment;
-    const all: Fulfillment[] = ['delivery', 'pickup', 'dinein'];
-    if (!f) return all.filter((x) => x !== 'pickup');
+    const all: Fulfillment[] = ['delivery', 'dinein', 'pickup'];
+    if (!f) return all;
     return all.filter((x) => (x === 'delivery' ? f.delivery : x === 'pickup' ? f.pickup : f.dine_in));
   }, [store]);
   useEffect(() => {
@@ -199,7 +204,7 @@ export default function CheckoutPage() {
     };
   };
 
-  const finish = async (viaWhatsApp: boolean) => {
+  const finish = async () => {
     setError('');
     setIssues([]);
     const detailsError = validateDetails();
@@ -217,21 +222,14 @@ export default function CheckoutPage() {
     if (!attempt.current || attempt.current.body !== serialized) {
       attempt.current = { body: serialized, key: newIdempotencyKey() };
     }
-    // Open the WhatsApp tab synchronously (popup blockers), fill it once the order exists.
-    const popup = viaWhatsApp ? window.open('about:blank', '_blank') : null;
     setSubmitting(true);
     try {
       const { order } = await orderApi.create(body, attempt.current.key);
       attempt.current = null;
       rememberOrder(order);
       clearCart();
-      if (popup) {
-        popup.opener = null;
-        popup.location.href = getOrderWhatsAppUrl(order);
-      }
       router.push(`/order/${order.order_number}`);
     } catch (e) {
-      popup?.close();
       if (e instanceof ApiError) {
         const details = e.details as { issues?: CartIssue[] } | undefined;
         if (e.code === 'cart_changed' || e.code === 'invalid_cart') setIssues(details?.issues ?? []);
@@ -315,17 +313,24 @@ export default function CheckoutPage() {
           <div>
             {step === 'details' && (
               <div className="space-y-4">
-                <div className="flex gap-2">
+                <div className="grid gap-2 sm:grid-cols-3">
                   {fulfillmentOptions.map((f) => (
                     <button
                       key={f}
                       type="button"
                       onClick={() => setFulfillment(f)}
-                      className={`flex-1 rounded-lg border py-3 text-sm font-bold uppercase ${
-                        fulfillment === f ? 'border-your-orange text-your-orange' : 'border-gray-200'
+                      className={`rounded-lg border px-3 py-3 text-left transition ${
+                        fulfillment === f ? 'border-your-orange bg-your-orange/5' : 'border-gray-200'
                       }`}
                     >
-                      {FULFILLMENT_LABELS[f]}
+                      <span
+                        className={`block text-sm font-bold uppercase ${
+                          fulfillment === f ? 'text-your-orange' : 'text-your-black'
+                        }`}
+                      >
+                        {FULFILLMENT_LABELS[f]}
+                      </span>
+                      <span className="mt-1 block text-[11px] leading-snug text-your-ink">{FULFILLMENT_HINTS[f]}</span>
                     </button>
                   ))}
                 </div>
@@ -335,6 +340,16 @@ export default function CheckoutPage() {
                     Delivery {money(store.delivery.fee_minor)}
                     {freeOver !== null ? ` · Free over ${money(freeOver)}` : ''} · Min order {money(minDelivery)}. We
                     deliver in {siteConfig.areaServedCity} & nearby.
+                  </p>
+                )}
+                {fulfillment === 'dinein' && (
+                  <p className="rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-xs text-sky-950">
+                    Dine in: stay at Ozzy Bites — no delivery fee. We’ll prepare your table order in the kitchen.
+                  </p>
+                )}
+                {fulfillment === 'pickup' && (
+                  <p className="rounded-lg border border-amber-100 bg-amber-50 px-3 py-2 text-xs text-amber-950">
+                    Takeaway: collect from the counter when ready. No address needed, no delivery fee.
                   </p>
                 )}
 
@@ -530,8 +545,8 @@ export default function CheckoutPage() {
                   ))}
                 </ul>
                 <p className="rounded-lg bg-your-orange/5 px-3 py-2 text-xs text-your-ink">
-                  Prices are confirmed by our system when you place the order. Tap{' '}
-                  <strong>Place & send on WhatsApp</strong> to also message the kitchen directly.
+                  Prices are confirmed by our system when you place the order. Pay with cash when you
+                  receive it.
                 </p>
               </div>
             )}
@@ -577,25 +592,14 @@ export default function CheckoutPage() {
                   {saving ? 'Saving…' : 'Continue'}
                 </button>
               ) : (
-                <>
-                  <button
-                    type="button"
-                    disabled={submitting || (store ? !store.is_open : false)}
-                    onClick={() => void finish(true)}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#25D366] py-3 text-sm font-bold uppercase text-white hover:brightness-95 disabled:opacity-60"
-                  >
-                    <MessageCircle size={18} />
-                    Place & send on WhatsApp · {money(totalMinor)}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={submitting || (store ? !store.is_open : false)}
-                    onClick={() => void finish(false)}
-                    className="rounded-md border border-gray-200 px-5 py-3 text-sm font-bold uppercase disabled:opacity-60"
-                  >
-                    {submitting ? 'Placing…' : 'Place order'}
-                  </button>
-                </>
+                <button
+                  type="button"
+                  disabled={submitting || (store ? !store.is_open : false)}
+                  onClick={() => void finish()}
+                  className="flex-1 rounded-md bg-your-orange py-3 text-sm font-bold uppercase text-white hover:bg-your-red-dark disabled:opacity-60"
+                >
+                  {submitting ? 'Placing…' : `Place order · ${money(totalMinor)}`}
+                </button>
               )}
             </div>
           </div>

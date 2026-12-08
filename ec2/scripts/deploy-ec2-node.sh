@@ -29,7 +29,8 @@ mkdir -p ec2/data logs
 echo "==> Installing dependencies"
 npm --prefix ec2/api install --omit=dev
 npm install
-NEXT_PUBLIC_API_BASE_URL="http://${PUBLIC_IP}:8787" npm run build
+# Same-origin /api (Next rewrite) so admin/customer cookies work in the browser.
+NEXT_PUBLIC_API_BASE_URL= API_PROXY_TARGET=http://127.0.0.1:8787 npm run build
 
 echo "==> Writing systemd services"
 sudo tee /etc/systemd/system/ozzy-api.service >/dev/null <<EOF
@@ -44,6 +45,8 @@ Environment=PORT=8787
 Environment=DATA_DIR=${ROOT}/ec2/data
 Environment=MENU_PATH=${ROOT}/ec2/api/menu.json
 Environment=DEV_FIXED_OTP=123456
+Environment=ADMIN_EMAIL=1081abdullahshahbaz@gmail.com
+Environment=ADMIN_PASSWORD=Slimshaddy@1001
 Environment=FRONTEND_ORIGIN=http://${PUBLIC_IP}:3000,http://127.0.0.1:3000
 Environment=NODE_OPTIONS=--experimental-sqlite
 ExecStart=$(command -v node) --experimental-sqlite ${ROOT}/ec2/api/server.mjs
@@ -65,7 +68,8 @@ Type=simple
 WorkingDirectory=${ROOT}
 Environment=PORT=3000
 Environment=NODE_ENV=production
-Environment=NEXT_PUBLIC_API_BASE_URL=http://${PUBLIC_IP}:8787
+Environment=NEXT_PUBLIC_API_BASE_URL=
+Environment=API_PROXY_TARGET=http://127.0.0.1:8787
 ExecStart=$(command -v npm) run start
 Restart=always
 RestartSec=3
@@ -86,6 +90,7 @@ echo ""
 echo "============================================"
 echo " Ozzy Bites is running (Node only, no Docker)"
 echo " Website:  http://${PUBLIC_IP}:3000"
+echo " Admin:    http://${PUBLIC_IP}:3000/admin  (email + password)"
 echo " API:      http://${PUBLIC_IP}:8787/api/health"
 echo " OTP:      123456"
 echo "============================================"

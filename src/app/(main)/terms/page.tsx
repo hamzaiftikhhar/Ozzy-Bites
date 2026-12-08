@@ -20,16 +20,15 @@ export default function TermsPage() {
             <p>
               Online orders through {siteConfig.businessName} are requests to purchase food for
               delivery or dine-in in {siteConfig.areaServedCity}. Placing an order does not
-              guarantee acceptance until we confirm (usually on WhatsApp or by phone). Prices,
-              availability, and delivery coverage may change without notice.
+              guarantee acceptance until we confirm by phone. Prices, availability, and delivery
+              coverage may change without notice.
             </p>
           </section>
           <section>
             <h2 className="text-lg font-bold text-your-black">Payment</h2>
             <p>
-              Payment is collected on delivery, at the counter, or as arranged when we confirm your
-              order (Cash, JazzCash, or EasyPaisa). We do not charge cards online through this
-              website.
+              Payment is collected on delivery or at the counter (cash). We do not charge cards
+              online through this website.
             </p>
           </section>
           <section>

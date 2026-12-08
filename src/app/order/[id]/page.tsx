@@ -3,19 +3,18 @@
 import { use, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Check, Copy, MessageCircle, Phone, ShoppingBag, X } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Phone, ShoppingBag, X } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import { useMenu } from '@/context/MenuContext';
-import { STATUS_LABELS, posStatusNote, type OrderStatus } from '@/context/OrderContext';
-import { openOrderWhatsApp } from '@/lib/orderWhatsApp';
+import { STATUS_LABELS, posStatusNote, useOrder, type OrderStatus } from '@/context/OrderContext';
 import { ApiError, formatMoney, orderApi, type ApiOrder } from '@/lib/api';
 import { PAYMENT_LABELS } from '@/config/ordering';
 import { siteConfig } from '@/config/site';
 import PhoneLogin from '@/components/auth/PhoneLogin';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
-const FULFILLMENT_LABEL = { delivery: 'Delivery', pickup: 'Pickup', dine_in: 'Dine In' } as const;
+const FULFILLMENT_LABEL = { delivery: 'Delivery', pickup: 'Takeaway', dine_in: 'Dine in' } as const;
 const TERMINAL: OrderStatus[] = ['completed', 'cancelled'];
 
 function timelineFor(f: ApiOrder['fulfillment_type']): OrderStatus[] {
@@ -30,6 +29,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
   const { status: authStatus } = useAuth();
   const { replaceCart } = useCart();
   const { findItem, currencyScale } = useMenu();
+  const { rememberOrder } = useOrder();
   const [order, setOrder] = useState<ApiOrder | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'not_found' | 'error'>('loading');
   const [copied, setCopied] = useState(false);
@@ -38,24 +38,34 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
     try {
       const { order: o } = await orderApi.get(id);
       setOrder(o);
+      rememberOrder(o);
       setState('ready');
     } catch (err) {
       setState(err instanceof ApiError && err.status === 404 ? 'not_found' : 'error');
     }
-  }, [id]);
+  }, [id, rememberOrder]);
 
   useEffect(() => {
     if (authStatus === 'authenticated') void load();
   }, [authStatus, load]);
 
-  // Light polling for status changes while the order is active and the tab is visible.
+  // Poll + refetch on focus so admin status changes show up quickly in class demos.
   useEffect(() => {
-    if (!order || TERMINAL.includes(order.status)) return;
-    const t = window.setInterval(() => {
+    if (authStatus !== 'authenticated') return;
+    if (order && TERMINAL.includes(order.status)) return;
+
+    const tick = () => {
       if (document.visibilityState === 'visible') void load();
-    }, 20_000);
-    return () => window.clearInterval(t);
-  }, [order, load]);
+    };
+    const t = window.setInterval(tick, 5_000);
+    window.addEventListener('focus', tick);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(t);
+      window.removeEventListener('focus', tick);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [authStatus, order?.status, load]);
 
   const money = (m: number) => formatMoney(m, currencyScale);
 
@@ -71,7 +81,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
     return (
       <div className="mx-auto max-w-lg px-4 pb-10 pt-24">
         <h1 className="mb-4 text-2xl font-bold">Sign in to see your order</h1>
-        <PhoneLogin subtitle="Use the number you ordered with. We’ll send a code on WhatsApp." />
+        <PhoneLogin subtitle="Use the number you ordered with. We’ll send a verification code." />
       </div>
     );
   }
@@ -163,14 +173,6 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => openOrderWhatsApp(order)}
-            className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 text-sm font-bold uppercase text-white"
-          >
-            <MessageCircle size={16} />
-            WhatsApp kitchen
-          </button>
           <a
             href={`tel:${siteConfig.phoneE164}`}
             className="inline-flex items-center gap-2 rounded-md border border-gray-200 px-4 py-2.5 text-sm font-bold uppercase"
@@ -207,7 +209,17 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
                     </div>
                     <div className={`pb-6 ${active ? 'font-bold text-your-black' : 'text-your-ink'}`}>
                       <p className="pt-1.5">
-                        {s === 'completed' && order.fulfillment_type === 'delivery' ? 'Delivered' : STATUS_LABELS[s]}
+                        {s === 'ready' && order.fulfillment_type === 'pickup'
+                          ? 'Ready for collection'
+                          : s === 'ready' && order.fulfillment_type === 'dine_in'
+                            ? 'Ready at table'
+                            : s === 'completed' && order.fulfillment_type === 'delivery'
+                              ? 'Delivered'
+                              : s === 'completed' && order.fulfillment_type === 'pickup'
+                                ? 'Collected'
+                                : s === 'completed' && order.fulfillment_type === 'dine_in'
+                                  ? 'Enjoyed'
+                                  : STATUS_LABELS[s]}
                       </p>
                     </div>
                   </li>

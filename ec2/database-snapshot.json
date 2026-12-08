@@ -1,0 +1,425 @@
+{
+  "file": "ec2/data/ozzy.sqlite",
+  "generated_at": "2026-12-08T15:08:41.482Z",
+  "tables": {
+    "addresses": {
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "pk": true,
+          "notnull": false
+        },
+        {
+          "name": "customer_id",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "recipient_name",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "phone_number",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "address_line_1",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "address_line_2",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "area",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "city",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "postal_code",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "delivery_instructions",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "is_default",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        }
+      ]
+    },
+    "categories": {
+      "row_count": 12,
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "pk": true,
+          "notnull": false
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "display_order",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "is_active",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        }
+      ]
+    },
+    "customers": {
+      "row_count": 1,
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "pk": true,
+          "notnull": false
+        },
+        {
+          "name": "phone_number",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "email",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        }
+      ]
+    },
+    "menu_item_options": {
+      "row_count": 85,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "pk": true,
+          "notnull": false
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "option_group",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "option_name",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "price_delta_minor",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "is_required",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "display_order",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "is_active",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        }
+      ]
+    },
+    "menu_items": {
+      "row_count": 62,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "pk": true,
+          "notnull": false
+        },
+        {
+          "name": "category_id",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "price_minor",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "image_url",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "is_available",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "is_active",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "is_vegetarian",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "is_spicy",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "display_order",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        }
+      ]
+    },
+    "orders": {
+      "row_count": 1,
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "pk": true,
+          "notnull": false
+        },
+        {
+          "name": "order_number",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "customer_id",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "payment_status",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "payment_method",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "fulfillment_type",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "currency",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "subtotal_minor",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "tax_minor",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "delivery_fee_minor",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "total_minor",
+          "type": "INTEGER",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "items_json",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "delivery_address_json",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "customer_json",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "pos_status",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "idempotency_key",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": false
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        }
+      ]
+    },
+    "sessions": {
+      "row_count": 1,
+      "columns": [
+        {
+          "name": "token",
+          "type": "TEXT",
+          "pk": true,
+          "notnull": false
+        },
+        {
+          "name": "customer_id",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        },
+        {
+          "name": "expires_at",
+          "type": "TEXT",
+          "pk": false,
+          "notnull": true
+        }
+      ]
+    }
+  }
+}

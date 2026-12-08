@@ -40,6 +40,9 @@ const Footer = () => {
               <Link href="/privacy" className="transition hover:text-white">
                 Privacy
               </Link>
+              <Link href="/admin" className="transition hover:text-white">
+                Admin
+              </Link>
             </nav>
             <div className="mt-6 flex gap-2">
               <a

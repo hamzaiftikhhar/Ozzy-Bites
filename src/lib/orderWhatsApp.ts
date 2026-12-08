@@ -4,8 +4,8 @@ import { formatMoney, type ApiOrder } from '@/lib/api';
 
 const FULFILLMENT: Record<ApiOrder['fulfillment_type'], string> = {
   delivery: 'Delivery',
-  pickup: 'Pickup',
-  dine_in: 'Dine In',
+  pickup: 'Takeaway',
+  dine_in: 'Dine in',
 };
 
 /** WhatsApp message to the kitchen, built only from the server-confirmed order. */

@@ -11,6 +11,8 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDb } from './db.mjs';
+import { mountAdminRoutes } from './admin-routes.mjs';
+import { ensureUploadDirs } from './uploads.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PORT = Number.parseInt(process.env.PORT || '8787', 10);
@@ -178,7 +180,7 @@ const STORE = {
     areas: ['Kot Radha Kishan', 'Grand City'],
   },
   tax: { rate_bps: 0, prices_include_tax: true },
-  payment_methods: ['cash', 'jazzcash', 'easypaisa'],
+  payment_methods: ['cash'],
   max_item_quantity: 20,
   max_order_lines: 30,
 };
@@ -323,6 +325,15 @@ app.use(
 );
 app.use(express.json({ limit: '256kb' }));
 app.use(cookieParser());
+
+const uploadDirs = ensureUploadDirs(DATA_DIR);
+app.use(
+  '/uploads',
+  express.static(uploadDirs.root, {
+    maxAge: '7d',
+    immutable: true,
+  }),
+);
 
 app.get('/api/health', (_req, res) => {
   res.json({
@@ -565,6 +576,11 @@ app.post('/api/orders', requireAuth, (req, res) => {
     }
   }
 
+  const paymentMethod = String(body.payment_method || 'cash');
+  if (!STORE.payment_methods.includes(paymentMethod)) {
+    return err(res, 422, 'validation_failed', 'Payment method not available. Cash only for now.');
+  }
+
   const tax = 0;
   const total = subtotal + tax + deliveryFee;
   const id = randomUUID();
@@ -585,7 +601,7 @@ app.post('/api/orders', requireAuth, (req, res) => {
     id,
     orderNumber,
     req.customer.id,
-    body.payment_method || 'cash',
+    paymentMethod,
     body.fulfillment_type || 'dine_in',
     subtotal,
     tax,
@@ -624,6 +640,8 @@ app.get('/api/orders/:id', requireAuth, (req, res) => {
   res.json({ order: orderView(row) });
 });
 
+mountAdminRoutes(app, db, { dataDir: DATA_DIR });
+
 app.use((err, _req, res, _next) => {
   console.error('[ec2-api]', err);
   res.status(500).json({ error: { code: 'internal_error', message: 'Something went wrong.' } });
@@ -632,5 +650,6 @@ app.use((err, _req, res, _next) => {
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`[ec2-api] Ozzy Bites API listening on http://0.0.0.0:${PORT}`);
   console.log(`[ec2-api] SQLite: ${DB_PATH}`);
+  console.log(`[ec2-api] Uploads: ${uploadDirs.root}`);
   console.log(`[ec2-api] DEV OTP: ${DEV_OTP}`);
 });

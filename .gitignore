@@ -42,5 +42,6 @@ playwright-report/
 
 # EC2 demo local DB / build copies
 ec2/data/
+ec2/data-admin-test/
 ec2/api/menu.json
 ec2/api/node_modules/

@@ -12,7 +12,7 @@ import { formatMoney, type ApiOrder } from '@/lib/api';
 import PhoneLogin from '@/components/auth/PhoneLogin';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
-const FULFILLMENT_LABEL = { delivery: 'Delivery', pickup: 'Pickup', dine_in: 'Dine In' } as const;
+const FULFILLMENT_LABEL = { delivery: 'Delivery', pickup: 'Takeaway', dine_in: 'Dine in' } as const;
 
 export default function TrackOrderPage() {
   const router = useRouter();

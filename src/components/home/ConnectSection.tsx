@@ -73,10 +73,8 @@ const ConnectSection = () => {
                   <Phone className="w-5 h-5 text-your-orange mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-medium text-white">Phone</p>
-                    <a 
-                      href={`https://wa.me/${siteConfig.whatsappDigits}`} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
+                    <a
+                      href={`tel:${siteConfig.phoneE164}`}
                       className="text-gray-300 hover:text-your-orange transition-colors flex items-center gap-1 group"
                     >
                       <span>{siteConfig.phoneDisplay}</span>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { MessageCircle, ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Smartphone } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { ApiError } from '@/lib/api';
 
@@ -11,10 +11,10 @@ type Props = {
   onSuccess?: () => void;
 };
 
-/** Mobile number → WhatsApp code → signed in. Follows the checkout form styling. */
+/** Mobile number → OTP code → signed in. Follows the checkout form styling. */
 export default function PhoneLogin({
   title = 'Verify your number',
-  subtitle = 'We’ll send a 6-digit code to your WhatsApp. Verified numbers stay signed in on this device.',
+  subtitle = 'We’ll send a 6-digit code to your phone. Verified numbers stay signed in on this device.',
   onSuccess,
 }: Props) {
   const { requestOtp, verifyOtp } = useAuth();
@@ -26,7 +26,7 @@ export default function PhoneLogin({
   const [devCode, setDevCode] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState(0);
   // Temporary local pass-through: set NEXT_PUBLIC_DEV_OTP=123456 in .env.local
-  // while the API runs with WHATSAPP_PROVIDER=mock + DEV_FIXED_OTP=123456.
+  // while the API runs with DEV_FIXED_OTP=123456.
   const fixedDevOtp = process.env.NEXT_PUBLIC_DEV_OTP?.trim() || null;
 
   useEffect(() => {
@@ -49,12 +49,7 @@ export default function PhoneLogin({
       setCooldown(r.resend_in_seconds);
       // Prefer API-returned mock code; fall back to local fixed OTP for temporary pass-through.
       setDevCode(r.dev_otp ?? fixedDevOtp);
-      if (!r.dev_otp && fixedDevOtp) setCode(fixedDevOtp);
     } catch (err) {
-      if (err instanceof ApiError && err.code === 'rate_limited') {
-        const wait = (err.details as { retry_after_seconds?: number } | undefined)?.retry_after_seconds;
-        if (wait && stage === 'code') setCooldown(Math.ceil(wait));
-      }
       setError(err instanceof ApiError ? err.message : 'Could not send the code.');
     } finally {
       setBusy(false);
@@ -63,7 +58,7 @@ export default function PhoneLogin({
 
   const verify = async () => {
     setError('');
-    if (!/^\d{6}$/.test(code)) {
+    if (code.length < 6) {
       setError('Enter the 6-digit code');
       return;
     }
@@ -81,8 +76,8 @@ export default function PhoneLogin({
   return (
     <div className="rounded-xl border border-gray-100 p-4" data-testid="phone-login">
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366]/10 text-[#25D366]">
-          <MessageCircle size={20} />
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-your-orange/10 text-your-orange">
+          <Smartphone size={20} />
         </span>
         <div>
           <p className="font-bold text-your-black">{title}</p>
@@ -113,9 +108,9 @@ export default function PhoneLogin({
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-md bg-[#25D366] py-3 text-sm font-bold uppercase text-white hover:brightness-95 disabled:opacity-60"
+            className="w-full rounded-md bg-your-orange py-3 text-sm font-bold uppercase text-white hover:bg-your-red-dark disabled:opacity-60"
           >
-            {busy ? 'Sending…' : 'Send code on WhatsApp'}
+            {busy ? 'Sending…' : 'Send code'}
           </button>
         </form>
       ) : (
@@ -134,7 +129,7 @@ export default function PhoneLogin({
           </p>
           {(devCode || fixedDevOtp) && (
             <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950" data-testid="dev-otp">
-              Dev WhatsApp bypass — use code{' '}
+              Dev OTP bypass — use code{' '}
               <strong className="tracking-widest">{devCode || fixedDevOtp}</strong>
               {fixedDevOtp && !devCode ? ' (NEXT_PUBLIC_DEV_OTP)' : ''}
             </p>

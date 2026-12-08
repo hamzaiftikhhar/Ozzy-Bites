@@ -14,8 +14,15 @@ export const fromApiFulfillment = (f: ApiFulfillment): Fulfillment => (f === 'di
 
 export const FULFILLMENT_LABELS: Record<Fulfillment, string> = {
   delivery: 'Delivery',
-  dinein: 'Dine In',
-  pickup: 'Pickup',
+  dinein: 'Dine in',
+  pickup: 'Takeaway',
+};
+
+/** Short helper text shown at checkout / order UI. */
+export const FULFILLMENT_HINTS: Record<Fulfillment, string> = {
+  delivery: 'We bring the order to your address. Delivery fee may apply.',
+  dinein: 'Eat at the restaurant. We’ll call your name when the table order is ready.',
+  pickup: 'Order ahead and collect from the counter — no delivery fee.',
 };
 
 type OrderContextValue = {
@@ -82,6 +89,22 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
     }
   }, [authStatus, refreshOrders]);
 
+  // Keep "My Orders" in sync when kitchen/admin updates status.
+  useEffect(() => {
+    if (authStatus !== 'authenticated') return;
+    const tick = () => {
+      if (document.visibilityState === 'visible') void refreshOrders();
+    };
+    const t = window.setInterval(tick, 8_000);
+    window.addEventListener('focus', tick);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(t);
+      window.removeEventListener('focus', tick);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [authStatus, refreshOrders]);
+
   const rememberOrder = useCallback((order: ApiOrder) => {
     setOrders((prev) => [order, ...prev.filter((o) => o.id !== order.id)]);
   }, []);
@@ -132,8 +155,8 @@ export function posStatusNote(order: Pick<ApiOrder, 'pos_status' | 'status'>): s
     case 'pending':
       return 'Your order is saved and is being sent to our kitchen system.';
     case 'failed':
-      return 'Your order is saved. Our staff have been alerted to confirm it — you can also message us on WhatsApp.';
+      return 'Your order is saved. Our staff have been alerted to confirm it — call us if you need help.';
     default:
-      return 'Your order is saved. To make sure the kitchen sees it right away, send it to us on WhatsApp.';
+      return 'Your order is saved and our kitchen will confirm it shortly.';
   }
 }

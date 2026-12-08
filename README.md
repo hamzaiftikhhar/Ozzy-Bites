@@ -1,49 +1,60 @@
-# Ozzy-Bites
-# Ozzy Bites Website
+# Ozzy Bites
 
-Next.js restaurant site with online ordering: menu, bucket (cart), WhatsApp-OTP sign-in,
-checkout, order status and history. The ordering API lives in [`backend/`](backend/README.md)
-(Cloudflare Worker + D1 + Queues).
+Simple food ordering website for class / AWS EC2.
 
-## Stack
-
-Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion. Deploy on Vercel with `next build`.
-API: Cloudflare Workers, Hono, D1, Queues — see [backend/docs/SETUP.md](backend/docs/SETUP.md).
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js (React) |
+| Backend | Express (Node 22) |
+| Database | SQLite |
+| Host | AWS EC2 (no Docker, no Cloudflare) |
 
 ## Run locally
 
-Node 20+ (`nvm use`).
-
 ```bash
+# Node 22+
 npm install
-npm --prefix backend install
-cp backend/.dev.vars.example backend/.dev.vars
-npm run api:setup        # local database + menu (once)
-npm run api:dev          # API on http://localhost:8787   (terminal 1)
-npm run dev              # site on http://localhost:3000  (terminal 2)
+npm run api:install
+
+# Terminal 1 — API
+npm run api
+
+# Terminal 2 — Website
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8787 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). In development the WhatsApp code is
-shown on the login form (mock provider) — no Meta account needed.
-
-Tests: `npm run test:api` (API, Workers runtime) and `npm run test:e2e` (Playwright,
-full customer journey on desktop + mobile).
-
-Production build:
+Or both together:
 
 ```bash
-npm run build
-npm start
+npm run local
 ```
 
-## Configuration
+- Website: http://127.0.0.1:3000  
+- API health: http://127.0.0.1:8787/api/health  
+- Login OTP: **123456**
 
-1. Copy `.env.example` → `.env.local`
-2. Fill in every `NEXT_PUBLIC_*` variable (brand, contact, social, SEO, delivery links,
-   and `NEXT_PUBLIC_API_BASE_URL` — the public URL of the ordering API)
-3. Mirror the same variables in Vercel → Project → Settings → Environment Variables
+```bash
+npm run test:api    # API end-to-end smoke (API must be running)
+```
 
-See **TEMPLATE.md** for a full checklist of content to replace (menu data, about copy, images).
+## Deploy on AWS EC2
+
+See [`ec2/AWS_SETUP.md`](ec2/AWS_SETUP.md) and [`ec2/PRESENTATION.md`](ec2/PRESENTATION.md).
+
+```bash
+bash ec2/scripts/deploy-ec2-node.sh
+# Share http://PUBLIC_IP:3000 with Sir
+```
+
+## Project layout
+
+```
+src/           Frontend (Next.js)
+ec2/api/       Backend (Express + SQLite)
+ec2/seed/      Menu JSON seed
+ec2/scripts/   Local run, deploy, e2e smoke
+public/        Images
+```
 
 ## License
 

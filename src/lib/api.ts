@@ -1,5 +1,5 @@
 /**
- * Browser client for the Ozzy Bites ordering API (Cloudflare Worker).
+ * Browser client for the Ozzy Bites ordering API (Express + SQLite on EC2 / local).
  *
  * - Authentication is an HttpOnly session cookie set by the API; no token is ever
  *   stored in JavaScript or localStorage. Every request uses `credentials: 'include'`.
@@ -79,7 +79,7 @@ export function newIdempotencyKey(): string {
 }
 
 // ---------------------------------------------------------------------------
-// Response types (mirror backend/src/services/*)
+// Response types (mirror ec2/api/server.mjs)
 // ---------------------------------------------------------------------------
 export type ApiFulfillment = 'delivery' | 'pickup' | 'dine_in';
 

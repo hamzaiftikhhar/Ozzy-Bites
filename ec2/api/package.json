@@ -1,0 +1,19 @@
+{
+  "name": "ozzy-bites-ec2-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Simple Express + SQLite ordering API for AWS EC2 class demo",
+  "scripts": {
+    "start": "node --experimental-sqlite server.mjs",
+    "dev": "node --experimental-sqlite --watch server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
